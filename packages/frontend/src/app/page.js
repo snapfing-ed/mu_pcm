@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import { getAuth, onIdTokenChanged } from 'firebase/auth';
 import Link from 'next/link';
@@ -80,8 +80,8 @@ useEffect(() => {
 
       {/* Main content */}
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto py-20 text-white">
-        <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-full px-4 py-1.5 mb-8">
-          <span className="text-[11px] tracking-widest font-extrabold uppercase text-white/90">
+        <div className="inline-flex items-center gap-2 mb-8">
+          <span className="text-xl sm:text-2xl tracking-wide font-extrabold uppercase text-white">
             Mulungushi University Seventh‑day Adventist
           </span>
         </div>
@@ -246,9 +246,8 @@ export default function LandingPage() {
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-[#7C3AED]/15 rounded-full blur-[120px]" />
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto py-20 text-white">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-full px-4 py-1.5 mb-8 animate-fade-in">
-            <SparklesIcon className="w-4 h-4 text-[#2E6DE7]" />
-            <span className="text-[11px] tracking-widest font-extrabold uppercase text-white/90">
+          <div className="inline-flex items-center gap-2 mb-8">
+            <span className="text-xl sm:text-2xl tracking-wide font-extrabold uppercase text-white">
               Mulungushi University Seventh‑day Adventist
             </span>
           </div>
