@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import FileUpload from '@/app/ui/FileUpload';
 import { downloadMinutesText, downloadMinutesPDF } from '@/app/utils/exportMinutes';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 
 const inputStyle = {
   width: '100%',

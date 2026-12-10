@@ -31,7 +31,7 @@ export function AuthProvider({ children }) {
     const cred = await signInWithEmailAndPassword(auth, email, password);
     const idToken = await cred.user.getIdToken();
     
-    const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+    const API = process.env.NEXT_PUBLIC_API_URL || '';
     // Exchange idToken for server session cookie (httpOnly) so middleware can rely on it
     try {
       await fetch(`${API}/api/sessionLogin`, {
@@ -70,7 +70,7 @@ export function AuthProvider({ children }) {
   const logout = useCallback(async () => {
     const auth = getFirebaseAuth();
     if (auth) await signOut(auth);
-    try { await fetch((process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000") + '/api/sessionLogout', { method: 'POST', credentials: 'include' }); } catch (e) {}
+    try { await fetch((process.env.NEXT_PUBLIC_API_URL || '') + '/api/sessionLogout', { method: 'POST', credentials: 'include' }); } catch (e) {}
     setUser(null);
   }, []);
 
@@ -89,7 +89,7 @@ export function AuthProvider({ children }) {
       }
       try {
         const idToken = await fbUser.getIdToken();
-        const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+        const API = process.env.NEXT_PUBLIC_API_URL || '';
         const res = await fetch(`${API}/api/users/me`, {
           headers: { Authorization: `Bearer ${idToken}` },
         });

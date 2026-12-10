@@ -5,7 +5,7 @@ import { getFirebaseAuth } from '@/lib/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { validateEmail, validatePhone } from '@/app/utils/validation';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 
 export default function RegisterPage() {
   const [form, setForm] = useState({

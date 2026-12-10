@@ -13,7 +13,7 @@ import {
   Volume2Icon, GraduationCapIcon,
 } from '@/app/ui/Icon';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 
 function HeroCarousel() {
   const [slides, setSlides] = useState([]);

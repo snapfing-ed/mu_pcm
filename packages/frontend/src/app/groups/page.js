@@ -6,7 +6,7 @@ import Footer    from '@/app/ui/Footer';
 import { PageHeader } from '@/app/ui/PageHeader';
 import { useGroups }  from '@/app/context/DataContext';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 
 // ── Icons ──────────────────────────────────────────────────────────────────
 const Ico = ({ children, c = 'w-5 h-5' }) => (

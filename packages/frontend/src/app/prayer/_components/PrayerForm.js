@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Button from '@/app/ui/Button';
 import { CheckIcon } from '@/app/ui/Icon';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 const CATEGORIES = ['Personal Growth', 'Academic', 'Family', 'Health', 'Spiritual Guidance', 'Thanksgiving', 'Other'];
 
 export default function PrayerForm() {

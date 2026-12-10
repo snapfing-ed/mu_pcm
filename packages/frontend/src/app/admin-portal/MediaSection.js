@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useMedia } from '../context/DataContext';
 import FileUpload from '@/app/ui/FileUpload';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 
 const C = {
   primary: '#2E6DE7',

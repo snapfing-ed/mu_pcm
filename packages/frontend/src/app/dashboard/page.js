@@ -12,7 +12,7 @@ import { useEvents } from '@/app/context/DataContext';
 import { getFirebaseAuth } from '@/lib/firebase';
 import { onIdTokenChanged } from 'firebase/auth';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 
 // ── Icon wrappers (use shared Icon exports)
 import { ChevronRight as IconChevronRight, ChevronLeft as IconChevronLeft, CalendarIcon as IconCalendar, ClockIcon as IconClock, PinIcon as IconPin, BookIcon as IconBook, MediaIcon as IconMedia, StarIcon as IconStar, UsersIcon as IconUsers, CrossIcon as IconCross, CreditIcon as IconCredit, AlertIcon as IconAlert, BellIcon as IconBell, PaperclipIcon as IconPaperclip } from '@/app/ui/Icon';

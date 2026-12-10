@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 import { getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 
 // ── Sanitise raw backend error messages ──────────────────────────────────
 // Prevents internal Firebase / OAuth2 error strings from reaching the UI.
