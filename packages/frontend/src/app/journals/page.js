@@ -45,7 +45,7 @@ function JournalCard({ journal, idx, onRead }) {
           style={{ background: colors.bg, color: colors.text, border: `1px solid ${colors.text}30` }}>
           {category}
         </span>
-        <span style={{ fontSize: 11, color: '#94A3B8', fontWeight: 500, whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: 11, color: '#64748B', fontWeight: 500, whiteSpace: 'nowrap' }}>
           {fmtDate(date)}
         </span>
       </div>
@@ -101,7 +101,7 @@ function JournalModal({ journal, onClose }) {
               <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 24, fontWeight: 700, color: '#0F2A4A', lineHeight: 1.25, marginTop: 12 }}>
                 {title}
               </h2>
-              <p style={{ fontSize: 13, color: '#94A3B8', marginTop: 8 }}>
+              <p style={{ fontSize: 13, color: '#64748B', marginTop: 8 }}>
                 {author}{author && date ? ' · ' : ''}{fmtDate(date)}
               </p>
             </div>
@@ -148,7 +148,8 @@ export default function JournalsPage() {
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/journals" />
 
-        <PageHeader
+        <main id="main-content">
+<PageHeader
           eyebrow="Knowledge & Faith"
           title="Journals & Articles"
           subtitle="Thoughtful writing from our community — exploring faith, academics, and life on campus."
@@ -181,7 +182,7 @@ export default function JournalsPage() {
           </div>
 
           {filtered.length === 0 ? (
-            <p className="text-center py-20" style={{ color: '#94A3B8' }}>No articles found.</p>
+            <p className="text-center py-20" style={{ color: '#64748B' }}>No articles found.</p>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map((j, i) => <JournalCard key={j.id} journal={j} idx={i} onRead={setReading} />)}
@@ -191,6 +192,7 @@ export default function JournalsPage() {
         </div>
 
         {reading && <JournalModal journal={reading} onClose={() => setReading(null)} />}
+</main>
 
         <Footer />
       </div>

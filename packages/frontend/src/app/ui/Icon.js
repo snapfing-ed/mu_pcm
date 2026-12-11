@@ -12,8 +12,9 @@ export function Svg({ children, size = 16, className = '', title, ...props }) {
       strokeWidth={1.8}
       strokeLinecap="round"
       strokeLinejoin="round"
-      role={title ? 'img' : 'img'}
+      role={title ? 'img' : undefined}
       aria-label={title || undefined}
+      aria-hidden={title ? undefined : 'true'}
       {...props}
     >
       {title && <title>{title}</title>}

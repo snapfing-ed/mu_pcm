@@ -90,7 +90,8 @@ export default function HeroesPage() {
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/heroes" />
 
-        <PageHeader
+        <main id="main-content">
+<PageHeader
           eyebrow="Celebrating Excellence"
           title="Campus Heroes"
           subtitle="Honouring the students and leaders who have made a lasting impact on our ministry and community."
@@ -108,7 +109,7 @@ export default function HeroesPage() {
           </div>
 
           {sorted.length === 0 ? (
-            <p className="text-center py-20" style={{ color: '#94A3B8' }}>No heroes found.</p>
+            <p className="text-center py-20" style={{ color: '#64748B' }}>No heroes found.</p>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {sorted.map((hero, i) => <HeroCard key={hero.id} hero={hero} idx={i} />)}
@@ -116,6 +117,7 @@ export default function HeroesPage() {
           )}
 
         </div>
+</main>
         <Footer />
       </div>
     </>

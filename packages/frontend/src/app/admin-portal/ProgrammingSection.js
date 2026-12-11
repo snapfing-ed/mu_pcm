@@ -140,7 +140,7 @@ export default function ProgrammingSection({ token }) {
 
       {items.length === 0 ? (
         <div style={{ padding: '60px 24px', textAlign: 'center', background: 'white', border: `1px solid ${C.border}`, borderRadius: 16 }}>
-          <p style={{ color: '#94A3B8', fontSize: 14, fontWeight: 500 }}>No plans yet — create one to start scheduling the term.</p>
+          <p style={{ color: '#64748B', fontSize: 14, fontWeight: 500 }}>No plans yet — create one to start scheduling the term.</p>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -150,7 +150,7 @@ export default function ProgrammingSection({ token }) {
               <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
                 <div>
                   <p style={{ fontSize: 15, fontWeight: 700, color: C.navy }}>{plan.title || 'Untitled plan'}</p>
-                  {plan.termLabel && <p style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>{plan.termLabel}</p>}
+                  {plan.termLabel && <p style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>{plan.termLabel}</p>}
                 </div>
                 <div style={{ display: 'flex', gap: 6 }}>
                   <button onClick={() => openEdit(plan)}
@@ -202,7 +202,7 @@ export default function ProgrammingSection({ token }) {
                               disabled={promoting === row.id}
                               style={{
                                 padding: '5px 10px', borderRadius: 8, border: 'none',
-                                background: promoting === row.id ? '#94A3B8' : C.primary,
+                                background: promoting === row.id ? '#64748B' : C.primary,
                                 color: 'white', fontSize: 11, fontWeight: 600,
                                 cursor: promoting === row.id ? 'not-allowed' : 'pointer',
                               }}>
@@ -219,7 +219,7 @@ export default function ProgrammingSection({ token }) {
                                 style={{
                                   padding: '5px 10px', borderRadius: 8, border: `1px solid ${C.border}`,
                                   background: row.notifiedAt ? '#F5F7FF' : 'white',
-                                  color: notifying === row.id ? '#94A3B8' : C.primary,
+                                  color: notifying === row.id ? '#64748B' : C.primary,
                                   fontSize: 11, fontWeight: 600, cursor: notifying === row.id ? 'not-allowed' : 'pointer',
                                 }}>
                                 {notifying === row.id ? 'Sending…' : row.notifiedAt ? '✓ Notified' : 'Notify'}
@@ -252,7 +252,7 @@ export default function ProgrammingSection({ token }) {
               <h3 style={{ fontFamily: "'Playfair Display',serif", color: C.navy, fontSize: 17, fontWeight: 700 }}>
                 {modal === 'add' ? 'New Plan' : 'Edit Plan'}
               </h3>
-              <button onClick={close} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94A3B8', fontSize: 18 }}>✕</button>
+              <button onClick={close} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B', fontSize: 18 }}>✕</button>
             </div>
 
             <div style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -282,7 +282,7 @@ export default function ProgrammingSection({ token }) {
                 </div>
 
                 {(form.schedule || []).length === 0 && (
-                  <p style={{ fontSize: 12, color: '#94A3B8' }}>No slots yet — add one to start planning.</p>
+                  <p style={{ fontSize: 12, color: '#64748B' }}>No slots yet — add one to start planning.</p>
                 )}
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -319,7 +319,7 @@ export default function ProgrammingSection({ token }) {
                   Cancel
                 </button>
                 <button onClick={save} disabled={saving}
-                  style={{ padding: '9px 18px', borderRadius: 10, border: 'none', background: saving ? '#94A3B8' : C.primary, color: 'white', fontSize: 13, fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer' }}>
+                  style={{ padding: '9px 18px', borderRadius: 10, border: 'none', background: saving ? '#64748B' : C.primary, color: 'white', fontSize: 13, fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer' }}>
                   {saving ? 'Saving…' : 'Save Plan'}
                 </button>
               </div>

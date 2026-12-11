@@ -266,7 +266,7 @@ export default function StudentRegistrationsSection({ token }) {
 
       {/* ── Table ─────────────────────────────────────────────────────────── */}
       {loading ? (
-        <div style={{ padding: '60px 0', textAlign: 'center', color: '#94A3B8', fontSize: 14 }}>
+        <div style={{ padding: '60px 0', textAlign: 'center', color: '#64748B', fontSize: 14 }}>
           Loading registrations…
         </div>
       ) : visible.length === 0 ? (
@@ -275,7 +275,7 @@ export default function StudentRegistrationsSection({ token }) {
           border: `1px solid ${C.border}`, borderRadius: 16,
         }}>
           <div style={{ fontSize: 36, marginBottom: 12 }}>📭</div>
-          <p style={{ color: '#94A3B8', fontSize: 14, fontWeight: 500 }}>
+          <p style={{ color: '#64748B', fontSize: 14, fontWeight: 500 }}>
             {filter === 'pending' ? 'No pending registrations — all caught up!' : 'No registrations found.'}
           </p>
         </div>
@@ -319,7 +319,7 @@ export default function StudentRegistrationsSection({ token }) {
                         </div>
                         <div>
                           <div style={{ fontWeight: 600, color: C.navy }}>{s.name}</div>
-                          {s.phone && <div style={{ fontSize: 11, color: '#94A3B8' }}>{s.phone}</div>}
+                          {s.phone && <div style={{ fontSize: 11, color: '#64748B' }}>{s.phone}</div>}
                         </div>
                       </div>
                     </td>
@@ -441,7 +441,7 @@ export default function StudentRegistrationsSection({ token }) {
               </div>
               <button onClick={() => setSelected(null)}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 6, borderRadius: 8 }}>
-                <Icon d={ICONS.close} size={16} color='#94A3B8' />
+                <Icon d={ICONS.close} size={16} color='#64748B' />
               </button>
             </div>
 

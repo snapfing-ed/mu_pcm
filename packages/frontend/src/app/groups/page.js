@@ -104,7 +104,7 @@ function GroupCard({ group, idx, onJoin }) {
           className="w-full py-2.5 rounded-xl text-sm font-semibold transition-all"
           style={{
             background: isOpen ? accent : '#E2E8F7',
-            color: isOpen ? 'white' : '#94A3B8',
+            color: isOpen ? 'white' : '#64748B',
             cursor: isOpen ? 'pointer' : 'not-allowed',
           }}
           onMouseEnter={e => { if (isOpen) e.currentTarget.style.opacity = '0.88'; }}
@@ -187,7 +187,7 @@ function JoinModal({ group, onClose }) {
             <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 17, fontWeight: 700, color: '#0F2A4A' }}>
               Join {group.name}
             </h3>
-            <p style={{ fontSize: 11, color: '#94A3B8', marginTop: 2 }}>Led by {group.leader}</p>
+            <p style={{ fontSize: 11, color: '#64748B', marginTop: 2 }}>Led by {group.leader}</p>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-lg"
             style={{ background: '#F5F7FF' }}
@@ -213,7 +213,7 @@ function JoinModal({ group, onClose }) {
               <label style={{ display: 'block', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#0F2A4A', marginBottom: 6 }}>
                 {label.toUpperCase()}
                 {key === 'phone' && (
-                  <span style={{ fontWeight: 400, letterSpacing: 0, textTransform: 'none', color: '#94A3B8' }}> (optional — helps the group leader reach you faster)</span>
+                  <span style={{ fontWeight: 400, letterSpacing: 0, textTransform: 'none', color: '#64748B' }}> (optional — helps the group leader reach you faster)</span>
                 )}
               </label>
               <input type={type} value={form[key]} onChange={f(key)} placeholder={placeholder} style={inputStyle} disabled={submitting} />
@@ -234,7 +234,7 @@ function JoinModal({ group, onClose }) {
             </button>
             <button onClick={handleSubmit} disabled={submitting}
               className="flex-1 py-2.5 rounded-xl text-sm font-bold transition-all"
-              style={{ background: submitting ? '#94A3B8' : '#2E6DE7', color: 'white', cursor: submitting ? 'not-allowed' : 'pointer' }}
+              style={{ background: submitting ? '#64748B' : '#2E6DE7', color: 'white', cursor: submitting ? 'not-allowed' : 'pointer' }}
               onMouseEnter={e => { if (!submitting) e.currentTarget.style.background = '#1d5cd4'; }}
               onMouseLeave={e => { if (!submitting) e.currentTarget.style.background = '#2E6DE7'; }}>
               {submitting ? 'Submitting…' : 'Submit Request'}
@@ -271,7 +271,8 @@ export default function GroupsPage() {
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/groups" />
 
-        <PageHeader
+        <main id="main-content">
+<PageHeader
           eyebrow="MU SDA PCM"
           title="Campus Groups & Departments"
           subtitle="Find your place to serve. Every group is a family — discover where your gifts can shine for God's glory."
@@ -289,7 +290,7 @@ export default function GroupsPage() {
             ].map(({ value, label }) => (
               <div key={label}>
                 <p className="font-extrabold" style={{ fontSize: 'clamp(1.6rem,3vw,2.2rem)', color: '#0F2A4A' }}>{value}</p>
-                <p style={{ fontSize: 11, color: '#94A3B8', fontWeight: 600, letterSpacing: '0.1em' }} className="uppercase mt-1">{label}</p>
+                <p style={{ fontSize: 11, color: '#64748B', fontWeight: 600, letterSpacing: '0.1em' }} className="uppercase mt-1">{label}</p>
               </div>
             ))}
           </div>
@@ -324,7 +325,7 @@ export default function GroupsPage() {
           {filtered(inactive).length > 0 && (
             <section className="mb-16">
               <div className="mb-8">
-                <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#94A3B8' }} className="uppercase mb-2">Currently Inactive</p>
+                <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#64748B' }} className="uppercase mb-2">Currently Inactive</p>
                 <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.4rem,2.5vw,1.9rem)', fontWeight: 700, color: '#0F2A4A' }}>
                   Other Groups
                 </h2>
@@ -338,7 +339,7 @@ export default function GroupsPage() {
           )}
 
           {filtered(active).length === 0 && filtered(inactive).length === 0 && (
-            <p className="text-center py-20" style={{ color: '#94A3B8' }}>No groups found.</p>
+            <p className="text-center py-20" style={{ color: '#64748B' }}>No groups found.</p>
           )}
 
           {/* Propose CTA */}
@@ -362,6 +363,7 @@ export default function GroupsPage() {
         </div>
 
         {joining && <JoinModal group={joining} onClose={() => setJoining(null)} />}
+</main>
         <Footer />
       </div>
     </>

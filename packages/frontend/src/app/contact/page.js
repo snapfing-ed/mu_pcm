@@ -18,7 +18,7 @@ function InfoCard({ icon, label, value, href }) {
     <div className="flex items-start gap-4 p-5 rounded-2xl" style={{ background: 'white', border: `1px solid ${C.border}` }}>
       <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(46,109,231,0.08)', color: C.primary }}>{icon}</div>
       <div>
-        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#94A3B8', marginBottom: 3 }}>{label.toUpperCase()}</p>
+        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#64748B', marginBottom: 3 }}>{label.toUpperCase()}</p>
         <p style={{ fontSize: 14, color: C.navy, fontWeight: 500 }}>{value}</p>
       </div>
     </div>
@@ -105,7 +105,8 @@ export default function ContactPage() {
       <style>{`*, body { font-family: 'Noto Sans', sans-serif; }`}</style>
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/contact" />
-        <PageHeader eyebrow="Get in Touch" title="Contact Us" subtitle="Questions, ideas, or just want to connect? We're here and happy to hear from you." />
+        <main id="main-content">
+<PageHeader eyebrow="Get in Touch" title="Contact Us" subtitle="Questions, ideas, or just want to connect? We're here and happy to hear from you." />
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16">
           <div className="grid lg:grid-cols-5 gap-10">
             <div className="lg:col-span-2 flex flex-col gap-5">
@@ -118,7 +119,7 @@ export default function ContactPage() {
               <InfoCard icon={<MailIcon   c="w-5 h-5" />} label="Email"   value="mulungushisdapcmpublicity@gmail.com" href="mailto:mulungushisdapcmpublicity@gmail.com" />
               <InfoCard icon={<PhoneIcon  c="w-5 h-5" />} label="Phone"   value="+260 762 062 641" href="tel:+260762062641" />
               <div className="rounded-2xl p-5" style={{ background: 'white', border: `1px solid ${C.border}` }}>
-                <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#94A3B8', marginBottom: 14 }}>FOLLOW US</p>
+                <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#64748B', marginBottom: 14 }}>FOLLOW US</p>
                 <div className="flex gap-3">
                   {[{ label: 'Facebook', href: 'https://facebook.com', color: '#1877F2' }, { label: 'Instagram', href: 'https://instagram.com', color: '#E4405F' }, { label: 'WhatsApp', href: 'https://wa.me/260123456789', color: '#25D366' }].map(({ label, href, color }) => (
                     <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex-1 py-2 rounded-xl text-xs font-bold text-center"
@@ -130,6 +131,7 @@ export default function ContactPage() {
             <div className="lg:col-span-3"><ContactForm onSubmit={handleSubmit} /></div>
           </div>
         </div>
+</main>
         <Footer />
       </div>
     </>

@@ -144,7 +144,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: '#F5F7FF' }}>
+    <main id="main-content" className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: '#F5F7FF' }}>
       <div className="w-full max-w-4xl rounded-2xl p-8" style={{ background: 'white', boxShadow: '0 8px 30px rgba(0,0,0,0.08)' }}>
         <h2 className="text-2xl font-bold mb-2 text-center" style={{ color: '#0F2A4A' }}>Join the Community</h2>
         <p className="text-center mb-6" style={{ color: '#475569', fontSize: 13 }}>
@@ -300,7 +300,7 @@ export default function RegisterPage() {
             <button
               type="submit" disabled={loading}
               className="w-full py-3 rounded-xl text-sm font-bold text-white mt-4"
-              style={{ background: loading ? '#94A3B8' : '#2E6DE7', cursor: loading ? 'not-allowed' : 'pointer' }}
+              style={{ background: loading ? '#64748B' : '#2E6DE7', cursor: loading ? 'not-allowed' : 'pointer' }}
             >
               {loading ? 'Creating your account...' : 'Sign Up'}
             </button>
@@ -315,6 +315,6 @@ export default function RegisterPage() {
           <Link href="/dashboard" style={{ color: '#2E6DE7' }}>Continue as guest</Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

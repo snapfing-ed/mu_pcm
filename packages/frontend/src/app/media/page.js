@@ -152,7 +152,7 @@ function MediaCard({ item, idx, onPlay }) {
         {info.kind === 'none' && (
           <div className="flex flex-col items-center gap-2" style={{ color: accent }}>
             <PlayIcon />
-            <span style={{ fontSize: 11, color: '#94A3B8' }}>Coming Soon</span>
+            <span style={{ fontSize: 11, color: '#64748B' }}>Coming Soon</span>
           </div>
         )}
         <span className="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full"
@@ -164,7 +164,7 @@ function MediaCard({ item, idx, onPlay }) {
       <div className="p-5 flex flex-col gap-3 flex-1">
         <h3 className="font-bold leading-snug" style={{ color: '#0F2A4A', fontSize: 14 }}>{title}</h3>
         <div className="flex items-center justify-between mt-auto pt-3"
-          style={{ borderTop: '1px solid #F1F5F9', fontSize: 11, color: '#94A3B8' }}>
+          style={{ borderTop: '1px solid #F1F5F9', fontSize: 11, color: '#64748B' }}>
           <span>{presenter}</span>
           <span>{fmtDate(date)}</span>
         </div>
@@ -242,7 +242,7 @@ function HighlightsTile({ item, onPlay }) {
       )}
 
       {info.kind === 'none' && (
-        <div className="w-full h-full flex items-center justify-center" style={{ background: '#F5F7FF', color: '#94A3B8' }}>
+        <div className="w-full h-full flex items-center justify-center" style={{ background: '#F5F7FF', color: '#64748B' }}>
           <PlayIcon />
         </div>
       )}
@@ -297,7 +297,7 @@ function HighlightsGallery({ eventTitle, items, onPlay }) {
       <div className="flex items-center gap-3 mb-5">
         <span className="text-[10px] font-bold px-2.5 py-1 rounded-full" style={{ background: 'rgba(124,58,237,0.1)', color: '#7C3AED' }}>HIGHLIGHTS</span>
         <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.2rem,2vw,1.6rem)', fontWeight: 700, color: '#0F2A4A' }}>{eventTitle}</h3>
-        <span style={{ fontSize: 12, color: '#94A3B8' }}>{items.length} item{items.length !== 1 ? 's' : ''}</span>
+        <span style={{ fontSize: 12, color: '#64748B' }}>{items.length} item{items.length !== 1 ? 's' : ''}</span>
       </div>
       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
         {items.map((item, i) => (
@@ -459,7 +459,8 @@ export default function MediaPage() {
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/media" />
 
-        <PageHeader
+        <main id="main-content">
+<PageHeader
           eyebrow="Audio & Video"
           title="Media Library"
           subtitle="Sermons, worship nights, event recordings, and highlight galleries — all in one place."
@@ -482,7 +483,7 @@ export default function MediaPage() {
           </div>
 
           {filtered.length === 0 ? (
-            <p className="text-center py-20" style={{ color: '#94A3B8' }}>No media found.</p>
+            <p className="text-center py-20" style={{ color: '#64748B' }}>No media found.</p>
           ) : (
             <>
               {eventNames.map((name) => (
@@ -519,6 +520,7 @@ export default function MediaPage() {
             onNavigate={navigateLightbox}
           />
         )}
+</main>
         <Footer />
       </div>
     </>

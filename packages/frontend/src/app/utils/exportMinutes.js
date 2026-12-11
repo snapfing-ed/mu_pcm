@@ -117,7 +117,7 @@ export async function downloadMinutesPDF(minutes) {
   ensureSpace(20);
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(8.5);
-  doc.setTextColor('#94A3B8');
+  doc.setTextColor('#64748B');
   doc.text(
     `Generated ${new Date().toLocaleString('en-GB')} · MU SDA PCM Admin Portal`,
     marginX,

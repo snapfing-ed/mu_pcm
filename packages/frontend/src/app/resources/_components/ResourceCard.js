@@ -68,7 +68,7 @@ export default function ResourceCard({ resource, idx = 0 }) {
             {fileType === 'Link' ? 'Open Link' : 'Download'}
           </a>
         ) : (
-          <span className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: '#94A3B8' }}>
+          <span className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: '#64748B' }}>
             <DownloadIcon className="w-3.5 h-3.5" />
             No file yet
           </span>

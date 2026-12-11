@@ -63,7 +63,7 @@ export default function SabbathGreeting({ name = 'Friend' }) {
             <p className="font-semibold" style={{ fontSize: 13, color: '#2E6DE7' }}>
               {now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
-            <p style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>
+            <p style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>
               {now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} CAT
             </p>
           </>

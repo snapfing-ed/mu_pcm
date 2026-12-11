@@ -14,7 +14,8 @@ export default function AboutPage() {
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/about" />
 
-        {/* Hero */}
+        <main id="main-content">
+{/* Hero */}
         <div style={{ background: 'linear-gradient(135deg, #0F2A4A 0%, #2E6DE7 100%)', padding: 'clamp(4rem,10vw,7rem) 1.5rem', textAlign: 'center' }}>
           <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', color: 'rgba(255,255,255,0.55)', marginBottom: 16 }}>ABOUT US</p>
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(2rem,5vw,3.5rem)', fontWeight: 700, color: 'white', marginBottom: 20, lineHeight: 1.2 }}>
@@ -84,19 +85,19 @@ export default function AboutPage() {
                   <div className="grid sm:grid-cols-3 gap-4">
                     {about.address && (
                       <div className="rounded-2xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
-                        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#94A3B8', marginBottom: 8 }}>ADDRESS</p>
+                        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#64748B', marginBottom: 8 }}>ADDRESS</p>
                         <p style={{ fontSize: 14, color: '#0F2A4A', lineHeight: 1.6 }}>{about.address}</p>
                       </div>
                     )}
                     {about.email && (
                       <div className="rounded-2xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
-                        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#94A3B8', marginBottom: 8 }}>EMAIL</p>
+                        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#64748B', marginBottom: 8 }}>EMAIL</p>
                         <a href={`mailto:${about.email}`} style={{ fontSize: 14, color: '#2E6DE7', textDecoration: 'none' }}>{about.email}</a>
                       </div>
                     )}
                     {about.phone && (
                       <div className="rounded-2xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
-                        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#94A3B8', marginBottom: 8 }}>PHONE</p>
+                        <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#64748B', marginBottom: 8 }}>PHONE</p>
                         <a href={`tel:${about.phone}`} style={{ fontSize: 14, color: '#2E6DE7', textDecoration: 'none' }}>{about.phone}</a>
                       </div>
                     )}
@@ -119,12 +120,13 @@ export default function AboutPage() {
               {/* Empty state */}
               {!about.mission && !about.vision && !about.history && (
                 <div className="text-center py-20">
-                  <p style={{ color: '#94A3B8', fontSize: 15 }}>Information about our ministry is coming soon.</p>
+                  <p style={{ color: '#64748B', fontSize: 15 }}>Information about our ministry is coming soon.</p>
                 </div>
               )}
             </>
           )}
         </div>
+</main>
         <Footer />
       </div>
     </>

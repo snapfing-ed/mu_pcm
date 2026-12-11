@@ -312,7 +312,7 @@ export default function FileUpload({
             }}>
               {currentUrl.split('/').pop().split('?')[0]}
             </p>
-            <p style={{ fontSize: 11, color: '#94A3B8', marginTop: 2 }}>Current file</p>
+            <p style={{ fontSize: 11, color: '#64748B', marginTop: 2 }}>Current file</p>
           </div>
 
           <div style={{ display: 'flex', gap: 4 }}>
@@ -379,7 +379,7 @@ export default function FileUpload({
               <p style={{ fontSize: 13, fontWeight: 600, color: '#0F2A4A', marginBottom: 3 }}>
                 {drag ? 'Drop to upload' : 'Drag & drop or click to browse'}
               </p>
-              {hint && <p style={{ fontSize: 11, color: '#94A3B8' }}>{hint}</p>}
+              {hint && <p style={{ fontSize: 11, color: '#64748B' }}>{hint}</p>}
             </div>
           </>
         )}
@@ -423,7 +423,7 @@ export default function FileUpload({
                   {fileName}
                 </p>
                 {fileSize > 0 && (
-                  <p style={{ fontSize: 10, color: '#94A3B8', marginTop: 2 }}>
+                  <p style={{ fontSize: 10, color: '#64748B', marginTop: 2 }}>
                     {friendlySize(fileSize)}
                   </p>
                 )}
@@ -447,7 +447,7 @@ export default function FileUpload({
                 Uploaded successfully
               </p>
               <p style={{
-                fontSize: 11, color: '#94A3B8', maxWidth: 240,
+                fontSize: 11, color: '#64748B', maxWidth: 240,
                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
               }}>
                 {fileName}
@@ -496,7 +496,7 @@ export default function FileUpload({
 
       {/* Fallback hint below zone */}
       {!hint && state === 'idle' && (
-        <p style={{ fontSize: 11, color: '#94A3B8', marginTop: 5, textAlign: 'center' }}>
+        <p style={{ fontSize: 11, color: '#64748B', marginTop: 5, textAlign: 'center' }}>
           Max 10 MB
         </p>
       )}

@@ -1,6 +1,8 @@
 
 'use client';
 
+import { useState, useEffect } from 'react';
+
 const PASSAGES = [
   // Bible verses
   { text: 'I can do all things through Christ who strengthens me.', ref: 'Philippians 4:13' },
@@ -38,11 +40,13 @@ const PASSAGES = [
 ];
 
 export default function VerseDisplay({ theme = 'dark' }) {
-  // Rotate daily — same passage all day, new one each day
-  const now       = new Date();
-  const start     = new Date(now.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-  const passage   = PASSAGES[dayOfYear % PASSAGES.length];
+  const [dayOfYear, setDayOfYear] = useState(0);
+  useEffect(() => {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    setDayOfYear(Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+  }, []);
+  const passage = PASSAGES[dayOfYear % PASSAGES.length];
 
   const isDark     = theme === 'dark';
   const quoteColor = isDark ? 'rgba(255,255,255,0.2)'  : 'rgba(46,109,231,0.2)';

@@ -44,7 +44,7 @@ function ResourceCard({ resource, idx }) {
             {fileType === 'Link' ? 'Open Link' : 'Download'}
           </a>
         ) : (
-          <span className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: '#94A3B8' }}>
+          <span className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: '#64748B' }}>
             <DownloadIcon className="w-3.5 h-3.5" />
             No file yet
           </span>
@@ -69,7 +69,8 @@ export default function ResourcesPage() {
       <style>{`*, body { font-family: 'Noto Sans', sans-serif; }`}</style>
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/resources" />
-        <PageHeader eyebrow="Tools for Success" title="Student Resources" subtitle="Downloadable guides, planners and tools to help you thrive academically and spiritually." />
+        <main id="main-content">
+<PageHeader eyebrow="Tools for Success" title="Student Resources" subtitle="Downloadable guides, planners and tools to help you thrive academically and spiritually." />
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
             <div className="flex flex-wrap gap-2">
@@ -100,7 +101,7 @@ export default function ResourcesPage() {
                     <DocumentIcon className="w-7 h-7" />
                   </div>
                   <h3 className="font-bold text-lg mb-2" style={{ color: '#0F2A4A' }}>No resources published yet</h3>
-                  <p style={{ color: '#94A3B8', fontSize: 14, maxWidth: 340, margin: '0 auto' }}>
+                  <p style={{ color: '#64748B', fontSize: 14, maxWidth: 340, margin: '0 auto' }}>
                     Downloadable guides and files will appear here once published.
                   </p>
                 </div>
@@ -112,6 +113,7 @@ export default function ResourcesPage() {
             </ErrorBoundary>
           )}
         </div>
+</main>
         <Footer />
       </div>
     </>

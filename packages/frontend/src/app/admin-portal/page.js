@@ -267,7 +267,7 @@ function ResetPasswordHandler() {
             <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Min. 6 characters"
               style={{ width: "100%", padding: "11px 14px", borderRadius: 10, fontSize: 14, border: `1px solid ${C.border}`, background: C.white, color: C.navy, outline: "none", fontFamily: "'Noto Sans', sans-serif" }} />
           </div>
-          <button onClick={handleReset} disabled={loading} className="w-full py-3 rounded-xl text-sm font-bold text-white mt-2" style={{ background: loading ? "#94A3B8" : C.primary, cursor: loading ? "not-allowed" : "pointer" }}>
+          <button onClick={handleReset} disabled={loading} className="w-full py-3 rounded-xl text-sm font-bold text-white mt-2" style={{ background: loading ? "#64748B" : C.primary, cursor: loading ? "not-allowed" : "pointer" }}>
             {loading ? "Resetting..." : "Reset Password"}
           </button>
         </div>
@@ -326,13 +326,13 @@ function LoginGate({ onLogin }) {
             <label className="block text-xs font-semibold mb-1.5" style={{ color: C.navy, letterSpacing: "0.05em" }}>PASSWORD</label>
             <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Password" style={inputStyle} onKeyDown={(e) => e.key === "Enter" && handleLogin()} />
           </div>
-          <button onClick={handleLogin} disabled={loading} className="w-full py-3 rounded-xl text-sm font-bold text-white mt-2" style={{ background: loading ? "#94A3B8" : C.primary, cursor: loading ? "not-allowed" : "pointer" }}>
+          <button onClick={handleLogin} disabled={loading} className="w-full py-3 rounded-xl text-sm font-bold text-white mt-2" style={{ background: loading ? "#64748B" : C.primary, cursor: loading ? "not-allowed" : "pointer" }}>
             {loading ? "Signing in..." : "Sign In"}
           </button>
           <button onClick={handleForgotPassword} className="text-xs font-medium underline mt-2" style={{ color: C.primary, background: "none", border: "none", cursor: "pointer" }}>
             Forgot password?
           </button>
-          <p className="text-center text-xs mt-2" style={{ color: "#94A3B8" }}>Firebase admin authentication required.</p>
+          <p className="text-center text-xs mt-2" style={{ color: "#64748B" }}>Firebase admin authentication required.</p>
         </div>
       </div>
     </div>
@@ -397,7 +397,7 @@ const Sel = ({ options, ...p }) => (
 const MFooter = ({ onClose, onSave, saving = false }) => (
   <div className="flex justify-end gap-2 mt-4">
     <button onClick={onClose} className="px-4 py-2 rounded-xl text-sm border" style={{ borderColor: C.border, color: "#64748B" }}>Cancel</button>
-    <button onClick={onSave} disabled={saving} className="px-5 py-2 rounded-xl text-sm font-semibold text-white" style={{ background: saving ? '#94A3B8' : C.primary, cursor: saving ? 'not-allowed' : 'pointer' }}>
+    <button onClick={onSave} disabled={saving} className="px-5 py-2 rounded-xl text-sm font-semibold text-white" style={{ background: saving ? '#64748B' : C.primary, cursor: saving ? 'not-allowed' : 'pointer' }}>
       {saving ? 'Saving…' : 'Save'}
     </button>
   </div>
@@ -563,7 +563,7 @@ function AnnouncementsSection({ role, token }) {
                 <Input type="time" value={form.expiresTime || ""} onChange={f("expiresTime")} disabled={!form.expiresAt} />
               </div>
             </div>
-            <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>
+            <p className="text-xs mt-1" style={{ color: "#64748B" }}>
               After this exact date & time, the announcement automatically stops showing on the public
               dashboard. Time defaults to end of day (23:59) if left blank. Leave the date blank for it
               to never expire on its own.
@@ -613,11 +613,11 @@ function EventsSection({ role, token }) {
           <Field label="Venue"><Input value={form.venue} onChange={f("venue")} placeholder="Location / Hall" /></Field>
           <Field label="Contact Number (optional)">
             <Input type="tel" value={form.contactNumber} onChange={f("contactNumber")} placeholder="e.g. +260 977 123 456" />
-            <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>If set, a "Call" button appears on the event card.</p>
+            <p className="text-xs mt-1" style={{ color: "#64748B" }}>If set, a "Call" button appears on the event card.</p>
           </Field>
           <Field label="Map Location (optional)">
             <Input value={form.mapsQuery} onChange={f("mapsQuery")} placeholder="e.g. Mulungushi University, Kabwe" />
-            <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>Leave blank to use Venue. Be specific for best map results.</p>
+            <p className="text-xs mt-1" style={{ color: "#64748B" }}>Leave blank to use Venue. Be specific for best map results.</p>
           </Field>
           <Field label="Description"><Textarea value={form.description} onChange={f("description")} rows={3} placeholder="Event details…" /></Field>
           <FileUpload
@@ -795,7 +795,7 @@ function GroupsSection({ role }) {
                 <p className="text-sm font-semibold" style={{ color: C.navy }}>
                   {form.acceptingJoins !== false ? 'Open for joining' : 'Closed to new members'}
                 </p>
-                <p className="text-xs mt-0.5" style={{ color: "#94A3B8" }}>
+                <p className="text-xs mt-0.5" style={{ color: "#64748B" }}>
                   {form.acceptingJoins !== false
                     ? 'The public "Join This Group" button is active.'
                     : 'The public button is disabled — freeze joins until you re-open it.'}
@@ -913,7 +913,7 @@ function GroupRequestsSection() {
               </div>
               <div className="text-right">
                 <Badge text={viewing.status || "New"} />
-                <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>
+                <p className="text-xs mt-1" style={{ color: "#64748B" }}>
                   {viewing.submittedAt ? new Date(viewing.submittedAt).toLocaleDateString() : ''}
                 </p>
               </div>
@@ -921,13 +921,13 @@ function GroupRequestsSection() {
             <div className="grid grid-cols-2 gap-3 text-xs mb-3">
               {viewing.email && (
                 <div>
-                  <p style={{ color: "#94A3B8" }}>EMAIL</p>
+                  <p style={{ color: "#64748B" }}>EMAIL</p>
                   <p style={{ color: C.navy, fontWeight: 600 }}>{viewing.email}</p>
                 </div>
               )}
               {viewing.phone && (
                 <div>
-                  <p style={{ color: "#94A3B8" }}>PHONE</p>
+                  <p style={{ color: "#64748B" }}>PHONE</p>
                   <p style={{ color: C.navy, fontWeight: 600 }}>
                     {viewing.phone}
                     {" "}
@@ -944,20 +944,20 @@ function GroupRequestsSection() {
               )}
               {viewing.studentId && (
                 <div>
-                  <p style={{ color: "#94A3B8" }}>STUDENT ID</p>
+                  <p style={{ color: "#64748B" }}>STUDENT ID</p>
                   <p style={{ color: C.navy, fontWeight: 600 }}>{viewing.studentId}</p>
                 </div>
               )}
               {viewing.year && (
                 <div>
-                  <p style={{ color: "#94A3B8" }}>YEAR</p>
+                  <p style={{ color: "#64748B" }}>YEAR</p>
                   <p style={{ color: C.navy, fontWeight: 600 }}>{viewing.year}</p>
                 </div>
               )}
             </div>
             {viewing.motivation && (
               <>
-                <p className="text-xs font-semibold mb-1" style={{ color: "#94A3B8" }}>MOTIVATION</p>
+                <p className="text-xs font-semibold mb-1" style={{ color: "#64748B" }}>MOTIVATION</p>
                 <p className="text-sm leading-relaxed" style={{ color: "#334155" }}>{viewing.motivation}</p>
               </>
             )}
@@ -976,7 +976,7 @@ function GroupRequestsSection() {
                 placeholder={`Write a reply to ${viewing.name} about joining ${viewing.groupName}…`} />
             </Field>
           ) : (
-            <p className="text-xs mb-4" style={{ color: "#94A3B8" }}>
+            <p className="text-xs mb-4" style={{ color: "#64748B" }}>
               {viewing.name} didn't share an email address
               {viewing.phone ? ' — reach out via WhatsApp or phone instead.' : '.'}
             </p>
@@ -987,7 +987,7 @@ function GroupRequestsSection() {
             {viewing.email && (
               <button onClick={sendReply} disabled={sendingReply || !replyText.trim()}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white"
-                style={{ background: sendingReply || !replyText.trim() ? "#94A3B8" : C.primary, cursor: sendingReply || !replyText.trim() ? "not-allowed" : "pointer" }}>
+                style={{ background: sendingReply || !replyText.trim() ? "#64748B" : C.primary, cursor: sendingReply || !replyText.trim() ? "not-allowed" : "pointer" }}>
                 <Icon d={Icons.reply} size={14} className="text-white" /> {sendingReply ? "Sending…" : "Send Reply"}
               </button>
             )}
@@ -1111,7 +1111,7 @@ function PrayerSection() {
                 <p className="text-sm font-semibold" style={{ color: C.navy }}>{viewing.name}</p>
                 {viewing.email && <p className="text-xs" style={{ color: "#64748B" }}>{viewing.email}</p>}
               </div>
-              <div className="text-right"><Badge text={viewing.status} /><p className="text-xs mt-1" style={{ color: "#94A3B8" }}>{viewing.date}</p></div>
+              <div className="text-right"><Badge text={viewing.status} /><p className="text-xs mt-1" style={{ color: "#64748B" }}>{viewing.date}</p></div>
             </div>
             <p className="text-sm leading-relaxed" style={{ color: "#334155" }}>{viewing.request}</p>
           </div>
@@ -1126,7 +1126,7 @@ function PrayerSection() {
               <Textarea rows={3} value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder={`Write an encouraging reply to ${viewing.name}…`} />
             </Field>
           ) : (
-            <p className="text-xs mb-4" style={{ color: "#94A3B8" }}>{viewing.name} didn't share an email address — please pray and follow up in person if possible.</p>
+            <p className="text-xs mb-4" style={{ color: "#64748B" }}>{viewing.name} didn't share an email address — please pray and follow up in person if possible.</p>
           )}
           <div className="flex justify-end gap-2">
             <button onClick={closeView} className="px-4 py-2 rounded-xl text-sm border" style={{ borderColor: C.border, color: "#64748B" }}>Close</button>
@@ -1136,7 +1136,7 @@ function PrayerSection() {
             {viewing.email && (
               <button onClick={sendReply} disabled={sendingReply || !replyText.trim()}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white"
-                style={{ background: sendingReply || !replyText.trim() ? "#94A3B8" : C.primary, cursor: sendingReply || !replyText.trim() ? "not-allowed" : "pointer" }}>
+                style={{ background: sendingReply || !replyText.trim() ? "#64748B" : C.primary, cursor: sendingReply || !replyText.trim() ? "not-allowed" : "pointer" }}>
                 <Icon d={Icons.reply} size={14} className="text-white" /> {sendingReply ? "Sending…" : "Send Reply"}
               </button>
             )}
@@ -1192,19 +1192,19 @@ function ContactSection({ role }) {
           <div className="rounded-xl p-4 mb-4" style={{ background: C.white, border: `1px solid ${C.border}` }}>
             <div className="grid grid-cols-2 gap-4 mb-3 pb-3 border-b" style={{ borderColor: C.border }}>
               <div>
-                <p className="text-xs mb-0.5" style={{ color: "#94A3B8" }}>FROM</p>
+                <p className="text-xs mb-0.5" style={{ color: "#64748B" }}>FROM</p>
                 <p className="text-sm font-semibold" style={{ color: C.navy }}>{viewing.name}</p>
                 <p className="text-xs" style={{ color: "#64748B" }}>{viewing.email}</p>
               </div>
               <div className="text-right">
-                <p className="text-xs mb-0.5" style={{ color: "#94A3B8" }}>DATE</p>
+                <p className="text-xs mb-0.5" style={{ color: "#64748B" }}>DATE</p>
                 <p className="text-sm" style={{ color: C.navy }}>{viewing.date}</p>
                 <Badge text={viewing.status} />
               </div>
             </div>
-            <p className="text-xs font-semibold mb-1" style={{ color: "#94A3B8" }}>SUBJECT</p>
+            <p className="text-xs font-semibold mb-1" style={{ color: "#64748B" }}>SUBJECT</p>
             <p className="text-sm font-semibold mb-3" style={{ color: C.navy }}>{viewing.subject}</p>
-            <p className="text-xs font-semibold mb-1" style={{ color: "#94A3B8" }}>MESSAGE</p>
+            <p className="text-xs font-semibold mb-1" style={{ color: "#64748B" }}>MESSAGE</p>
             <p className="text-sm leading-relaxed" style={{ color: "#334155" }}>{viewing.message}</p>
           </div>
           {viewing.email ? (
@@ -1212,14 +1212,14 @@ function ContactSection({ role }) {
               <Textarea rows={3} value={replyText} onChange={(e) => setReplyText(e.target.value)} placeholder={`Write a reply to ${viewing.name}…`} />
             </Field>
           ) : (
-            <p className="text-xs mb-4" style={{ color: "#94A3B8" }}>No email address was provided.</p>
+            <p className="text-xs mb-4" style={{ color: "#64748B" }}>No email address was provided.</p>
           )}
           <div className="flex justify-end gap-2 mt-2">
             <button onClick={closeView} className="px-4 py-2 rounded-xl text-sm border" style={{ borderColor: C.border, color: "#64748B" }}>Close</button>
             {viewing.email && (
               <button onClick={sendReply} disabled={sendingReply || !replyText.trim()}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white"
-                style={{ background: sendingReply || !replyText.trim() ? "#94A3B8" : C.primary, cursor: sendingReply || !replyText.trim() ? "not-allowed" : "pointer" }}>
+                style={{ background: sendingReply || !replyText.trim() ? "#64748B" : C.primary, cursor: sendingReply || !replyText.trim() ? "not-allowed" : "pointer" }}>
                 <Icon d={Icons.reply} size={14} className="text-white" />
                 {sendingReply ? "Sending…" : "Send Reply"}
               </button>
@@ -1642,7 +1642,7 @@ export default function AdminPage() {
           {nav.map((item) => {
             const active = section === item.key;
             return (
-              <div key={item.key}>
+    <main id="main-content" key={item.key}>
                 {item.divider && <div className="my-1.5 mx-3 border-t" style={{ borderColor: "rgba(255,255,255,0.07)" }} />}
                 <button
                   onClick={() => { setSection(item.key); if (isMobile) setOpen(false); }}
@@ -1707,11 +1707,11 @@ export default function AdminPage() {
                 <span className="text-xs" style={{ color: "#EF4444" }}>{totalUnread} unread</span>
               </div>
             )}
-            <span className="text-xs hidden sm:inline" style={{ color: "#94A3B8" }}>Leaders' Control Panel</span>
+            <span className="text-xs hidden sm:inline" style={{ color: "#64748B" }}>Leaders' Control Panel</span>
           </div>
         </header>
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">{sectionMap[section]}</div>
       </div>
-    </div>
+    </main>
   );
 }

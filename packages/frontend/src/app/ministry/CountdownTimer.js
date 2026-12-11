@@ -60,7 +60,7 @@ export default function CountdownTimer({ targetDate, label = 'Starting in' }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <p style={{ fontSize: 11, fontWeight: 600, color: '#94A3B8', letterSpacing: '0.05em' }}>{label}</p>
+      <p style={{ fontSize: 11, fontWeight: 600, color: '#64748B', letterSpacing: '0.05em' }}>{label}</p>
       <div className="flex items-center gap-2">
         {units.map(({ label: u, value }, i) => (
           <div key={u} className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export default function CountdownTimer({ targetDate, label = 'Starting in' }) {
               <span className="font-extrabold leading-none" style={{ fontSize: 20, color: '#0F2A4A', fontVariantNumeric: 'tabular-nums' }}>
                 {value}
               </span>
-              <span style={{ fontSize: 9, color: '#94A3B8', fontWeight: 600, letterSpacing: '0.08em', marginTop: 2 }}>
+              <span style={{ fontSize: 9, color: '#64748B', fontWeight: 600, letterSpacing: '0.08em', marginTop: 2 }}>
                 {u}
               </span>
             </div>

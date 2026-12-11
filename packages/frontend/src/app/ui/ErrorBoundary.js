@@ -25,7 +25,7 @@ export default class ErrorBoundary extends Component {
             <AlertIcon className="w-6 h-6" />
           </div>
           <h3 className="font-bold text-base mb-1" style={{ color: '#0F2A4A' }}>Something went wrong</h3>
-          <p style={{ color: '#94A3B8', fontSize: 14 }}>Please refresh the page or try again later.</p>
+          <p style={{ color: '#64748B', fontSize: 14 }}>Please refresh the page or try again later.</p>
         </div>
       );
     }

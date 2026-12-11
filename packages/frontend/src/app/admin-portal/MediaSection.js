@@ -26,7 +26,7 @@ function Field({ label, hint, children }) {
     <div className="mb-4">
       <label style={labelStyle}>{label}</label>
       {children}
-      {hint && <p className="text-xs mt-1" style={{ color: '#94A3B8' }}>{hint}</p>}
+      {hint && <p className="text-xs mt-1" style={{ color: '#64748B' }}>{hint}</p>}
     </div>
   );
 }
@@ -104,7 +104,7 @@ function MediaModal({ modal, form, setForm, token, onClose, onSave, saving }) {
 
           <div className="flex justify-end gap-2 mt-2">
             <button onClick={onClose} className="px-4 py-2 rounded-xl text-sm border" style={{ borderColor: C.border, color: '#64748B' }}>Cancel</button>
-            <button onClick={onSave} disabled={saving} className="px-5 py-2 rounded-xl text-sm font-semibold text-white" style={{ background: saving ? '#94A3B8' : C.primary, cursor: saving ? 'not-allowed' : 'pointer' }}>
+            <button onClick={onSave} disabled={saving} className="px-5 py-2 rounded-xl text-sm font-semibold text-white" style={{ background: saving ? '#64748B' : C.primary, cursor: saving ? 'not-allowed' : 'pointer' }}>
               {saving ? 'Saving…' : 'Save'}
             </button>
           </div>
@@ -239,7 +239,7 @@ function BulkUploadModal({ token, onClose, onComplete }) {
               disabled={uploading || !eventTitle.trim() || files.length === 0}
               className="px-5 py-2 rounded-xl text-sm font-semibold text-white"
               style={{
-                background: uploading || !eventTitle.trim() || files.length === 0 ? '#94A3B8' : C.primary,
+                background: uploading || !eventTitle.trim() || files.length === 0 ? '#64748B' : C.primary,
                 cursor: uploading || !eventTitle.trim() || files.length === 0 ? 'not-allowed' : 'pointer',
               }}
             >
@@ -323,7 +323,7 @@ export default function MediaSection({ role, token }) {
                 <td className="px-4 py-3" style={{ color: '#334155' }}>
                   {row.eventTitle ? (
                     <span className="px-2 py-0.5 rounded-full text-xs font-semibold" style={{ background: 'rgba(124,58,237,0.08)', color: C.purple }}>{row.eventTitle}</span>
-                  ) : <span style={{ color: '#94A3B8' }}>—</span>}
+                  ) : <span style={{ color: '#64748B' }}>—</span>}
                 </td>
                 <td className="px-4 py-3" style={{ color: '#334155' }}>{row.presenter || '—'}</td>
                 <td className="px-4 py-3" style={{ color: '#334155' }}>{row.date || '—'}</td>

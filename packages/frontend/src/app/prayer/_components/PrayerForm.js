@@ -52,7 +52,7 @@ export default function PrayerForm() {
       {form.email && !form.anonymous && (
         <p style={{ fontSize: 13, color: '#64748B' }}>A short confirmation has been sent to <strong>{form.email}</strong>.</p>
       )}
-      <p style={{ fontSize: 13, fontStyle: 'italic', color: '#94A3B8' }}>"The prayer of a righteous person is powerful and effective." — James 5:16</p>
+      <p style={{ fontSize: 13, fontStyle: 'italic', color: '#64748B' }}>"The prayer of a righteous person is powerful and effective." — James 5:16</p>
       <Button onClick={() => { setSubmitted(false); setForm({ name: '', email: '', anonymous: false, category: '', request: '' }); }} variant="primary" size="md" className="mt-2">Submit Another Request</Button>
     </div>
   );
@@ -68,7 +68,7 @@ export default function PrayerForm() {
       )}
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
         <div className="flex-1 flex flex-col gap-1.5">
-          <label style={{ fontSize: 12, fontWeight: 600, color: '#475569' }}>Your Name <span style={{ color: '#94A3B8', fontWeight: 400 }}>(optional)</span></label>
+          <label style={{ fontSize: 12, fontWeight: 600, color: '#475569' }}>Your Name <span style={{ color: '#64748B', fontWeight: 400 }}>(optional)</span></label>
           <input type="text" placeholder="e.g. John Mwanza"
             value={form.anonymous ? '' : form.name} disabled={form.anonymous}
             onChange={e => set('name', e.target.value)}
@@ -88,7 +88,7 @@ export default function PrayerForm() {
 
       <div className="flex flex-col gap-1.5">
         <label style={{ fontSize: 12, fontWeight: 600, color: '#475569' }}>
-          Your Email <span style={{ color: '#94A3B8', fontWeight: 400 }}>(optional — to receive a confirmation and any reply from our prayer team)</span>
+          Your Email <span style={{ color: '#64748B', fontWeight: 400 }}>(optional — to receive a confirmation and any reply from our prayer team)</span>
         </label>
         <input type="email" placeholder="e.g. you@example.com"
           value={form.anonymous ? '' : form.email} disabled={form.anonymous}
@@ -115,12 +115,12 @@ export default function PrayerForm() {
           value={form.request} onChange={e => set('request', e.target.value)}
           className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none resize-none"
           style={{ background: '#F5F7FF', border: '1px solid #E2E8F7', color: '#1E293B', lineHeight: 1.7 }} />
-        <p style={{ fontSize: 11, color: '#94A3B8', textAlign: 'right' }}>{form.request.length} characters</p>
+        <p style={{ fontSize: 11, color: '#64748B', textAlign: 'right' }}>{form.request.length} characters</p>
       </div>
       <Button onClick={handleSubmit} variant={loading || !form.category || !form.request.trim() ? 'subtle' : 'primary'} size="md" className="w-full" disabled={loading || !form.category || !form.request.trim()}>
         {loading ? 'Submitting...' : 'Submit Prayer Request'}
       </Button>
-      <p style={{ fontSize: 12, color: '#94A3B8', textAlign: 'center', lineHeight: 1.6 }}>All requests are handled with care and confidentiality by our prayer team.</p>
+      <p style={{ fontSize: 12, color: '#64748B', textAlign: 'center', lineHeight: 1.6 }}>All requests are handled with care and confidentiality by our prayer team.</p>
     </div>
   );
 }

@@ -148,14 +148,14 @@ function EventModal({ event, onClose }) {
 
           {description && (
             <div>
-              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#94A3B8', marginBottom: 8 }}>ABOUT THIS EVENT</p>
+              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#64748B', marginBottom: 8 }}>ABOUT THIS EVENT</p>
               <p style={{ fontSize: 14, color: '#334155', lineHeight: 1.8 }}>{description}</p>
             </div>
           )}
 
           {query && (
             <div>
-              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#94A3B8', marginBottom: 8 }}>LOCATION</p>
+              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#64748B', marginBottom: 8 }}>LOCATION</p>
               <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #E2E8F7', height: 200 }}>
                 <iframe
                   src={mapEmbedSrc(query)}

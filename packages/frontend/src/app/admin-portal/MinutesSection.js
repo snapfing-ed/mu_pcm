@@ -232,7 +232,7 @@ export default function MinutesSection({ token }) {
                     onClick={save}
                     disabled={saving}
                     className="px-5 py-2 rounded-xl text-sm font-semibold text-white"
-                    style={{ background: saving ? '#94A3B8' : '#2E6DE7', cursor: saving ? 'not-allowed' : 'pointer' }}
+                    style={{ background: saving ? '#64748B' : '#2E6DE7', cursor: saving ? 'not-allowed' : 'pointer' }}
                   >
                     {saving ? 'Saving…' : 'Save'}
                   </button>

@@ -29,7 +29,8 @@ export default function EventsPage() {
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/events" />
 
-        <PageHeader
+        <main id="main-content">
+<PageHeader
           eyebrow="What's On"
           title="Events & Gatherings"
           subtitle="Come together in worship, prayer, and fellowship. There's always something happening at MU PCM."
@@ -89,7 +90,7 @@ export default function EventsPage() {
                       <CalendarIcon className="w-7 h-7" />
                     </div>
                   <h3 className="font-bold text-lg mb-2" style={{ color: '#0F2A4A' }}>No events yet</h3>
-                  <p style={{ color: '#94A3B8', fontSize: 14, maxWidth: 320, margin: '0 auto' }}>
+                  <p style={{ color: '#64748B', fontSize: 14, maxWidth: 320, margin: '0 auto' }}>
                     Check back soon — the ministry team adds new events regularly.
                   </p>
                 </div>
@@ -98,6 +99,7 @@ export default function EventsPage() {
           )}
 
         </div>
+</main>
         <Footer />
       </div>
     </>

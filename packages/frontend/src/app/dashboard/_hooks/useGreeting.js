@@ -1,14 +1,23 @@
-/**
- * dashboard/_hooks/useGreeting.js
- *
- * FIX: This file was named "userGreeting.js" — renamed to "useGreeting.js"
- * (React hook naming convention: hooks must start with "use").
- *
- * Extracts the day/time greeting logic from SabbathGreeting.
- * Returns { heading, subline, badge, badgeStyle }
- */
+'use client';
+
+import { useState, useEffect } from 'react';
+
 export function useGreeting(name = 'Friend') {
-  const now  = new Date();
+  const [now, setNow] = useState(null);
+
+  useEffect(() => {
+    setNow(new Date());
+  }, []);
+
+  if (!now) {
+    return {
+      heading:    `Welcome, ${name}!`,
+      subline:    'Welcome to your MU SDA PCM Companion. May this day draw you closer to Jesus.',
+      badge:      'MU SDA PCM',
+      badgeStyle: { background: 'rgba(15,42,74,0.07)', color: '#0F2A4A', border: '1px solid rgba(15,42,74,0.15)' },
+    };
+  }
+
   const day  = now.getDay();
   const hour = now.getHours();
 

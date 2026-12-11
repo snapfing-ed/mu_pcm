@@ -227,7 +227,7 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="bg-white min-h-screen">
+    <main id="main-content" className="bg-white min-h-screen">
       {/* ── Fonts ──────────────────────────────────────────────────────── */}
       <style>{`
         *, body { font-family: 'Noto Sans', sans-serif; }
@@ -757,6 +757,6 @@ export default function LandingPage() {
       </section>
 
       <Footer />
-    </div>
+    </main>
   );
 }
