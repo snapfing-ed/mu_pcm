@@ -7,6 +7,18 @@ const { verifyToken, requireRole, requireSuperAdmin } = require('../middleware/a
 
 const COL = 'admin_users';
 
+async function buildAdminResetLink(email, frontendUrl) {
+  const rawLink = await admin.auth().generatePasswordResetLink(email, {
+    url: `${frontendUrl}/admin-portal`,
+  });
+  const oobCode = new URL(rawLink).searchParams.get("oobCode");
+  return oobCode
+    ? `${frontendUrl}/admin-portal?mode=resetPassword&oobCode=${encodeURIComponent(oobCode)}`
+    : rawLink;
+}
+
+
+
 // ── GET /api/users ────────────────────────────────────────────────────────
 // List all admin users. Requires admin+.
 router.get('/', verifyToken, requireRole('admin'), async (req, res) => {
@@ -91,9 +103,7 @@ router.post('/invite', requireSuperAdmin, async (req, res) => {
 
     // Send password-reset / set-password email
     const frontendUrl = (process.env.FRONTEND_URL || process.env.CORS_ORIGIN?.split(",")?.[0] || "https://mupcm.vercel.app").trim().replace(/\/$/, "");
-    const resetLink = await admin.auth().generatePasswordResetLink(email, {
-      url: `${frontendUrl}/admin-portal`,
-    });
+    const resetLink = await buildAdminResetLink(email, frontendUrl);
 
     await sendEmail({
       to: email,
@@ -275,9 +285,7 @@ router.post('/:uid/reset-password', requireSuperAdmin, async (req, res) => {
     const { email, displayName } = doc.data();
 
     const frontendUrl = (process.env.FRONTEND_URL || process.env.CORS_ORIGIN?.split(",")?.[0] || "https://mupcm.vercel.app").trim().replace(/\/$/, "");
-    const resetLink = await admin.auth().generatePasswordResetLink(email, {
-      url: `${frontendUrl}/admin-portal`,
-    });
+    const resetLink = await buildAdminResetLink(email, frontendUrl);
 
     await sendEmail({
       to: email,
