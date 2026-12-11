@@ -28,6 +28,8 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(require('cookie-parser')());
+const { auditLog } = require('./middleware/auditLog');
+app.use(auditLog);
 
 // ── Health ────────────────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => {
@@ -65,6 +67,7 @@ app.use('/api/prayers',       require('./routes/prayers'));
 app.use('/api/contacts',      require('./routes/contacts'));
 app.use('/api/about',         require('./routes/about'));
 app.use('/api/users',         require('./routes/users'));
+app.use('/api/logs',          require('./routes/logs'));
 app.use('/api/minutes',       require('./routes/minutes'));
 app.use('/api/students',      require('./routes/students'));
 app.use('/api/uploads',       require('./routes/uploads')); 

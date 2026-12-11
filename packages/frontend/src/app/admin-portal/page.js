@@ -14,6 +14,7 @@ const MinutesSection = dynamic(() => import('./MinutesSection'), { loading: TabL
 import FileUpload from '@/app/ui/FileUpload';
 const MediaSection = dynamic(() => import('./MediaSection'), { loading: TabLoader });
 const ProgrammingSection = dynamic(() => import("./ProgrammingSection"), { loading: TabLoader });
+const ActivityLogsSection = dynamic(() => import("./ActivityLogsSection"), { loading: TabLoader });
 
 import { 
   getAuth, 
@@ -1561,7 +1562,12 @@ export default function AdminPage() {
       );
     }
     base.push({ key: "about", label: "About Editor", icon: Icons.about });
-    if (user?.role === "super_admin") base.push({ key: "users", label: "Manage Users", icon: Icons.users, divider: true });
+    if (user?.role === "super_admin") {
+      base.push(
+        { key: "users", label: "Manage Users", icon: Icons.users, divider: true },
+        { key: "activity-logs", label: "Activity Logs", icon: Icons.about }
+      );
+    }
     return base;
   }, [user, unreadPrayers, unreadContacts]);
 
@@ -1580,6 +1586,7 @@ export default function AdminPage() {
     contact:                <ContactSection role={user?.role} />,
     about:                  <AboutSection />,
     users:                  <UsersSection token={token} />,
+    'activity-logs':        <ActivityLogsSection token={token} />,
     'student-registrations': <StudentRegistrationsSection token={token} />,
     'members-register':      <MemberRegistersSection token={token} />,
     'minutes':               <MinutesSection token={token} />,
