@@ -1642,7 +1642,7 @@ export default function AdminPage() {
           {nav.map((item) => {
             const active = section === item.key;
             return (
-    <main id="main-content" key={item.key}>
+    <div key={item.key}>
                 {item.divider && <div className="my-1.5 mx-3 border-t" style={{ borderColor: "rgba(255,255,255,0.07)" }} />}
                 <button
                   onClick={() => { setSection(item.key); if (isMobile) setOpen(false); }}
@@ -1710,8 +1710,8 @@ export default function AdminPage() {
             <span className="text-xs hidden sm:inline" style={{ color: "#64748B" }}>Leaders' Control Panel</span>
           </div>
         </header>
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">{sectionMap[section]}</div>
+        <main id="main-content" className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">{sectionMap[section]}</main>
       </div>
-    </main>
+    </div>
   );
 }
