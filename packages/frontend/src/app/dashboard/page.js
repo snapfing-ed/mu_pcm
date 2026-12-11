@@ -590,7 +590,7 @@ export default function Dashboard() {
 
         {/* Hero */}
         <section className="relative flex items-center justify-center overflow-hidden" style={{ height: 'clamp(480px, 78vh, 700px)' }}>
-          <img src="/img0.jpg" alt="MU Campus Worship" className="absolute inset-0 w-full h-full object-cover" />
+          <img src="/pcm_church.jpg" alt="MU Campus Worship" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(15,42,74,0.4) 0%, rgba(15,42,74,0.75) 50%, rgba(15,42,74,0.95) 100%)' }} />
           <div className="relative z-10 text-center px-5 sm:px-8 w-full max-w-4xl mx-auto">
             <h2 className="serif font-bold text-white leading-[1.08] mb-5" style={{ fontSize: 'clamp(2.2rem, 6vw, 4.5rem)' }}>Mulungushi University Public Campus Ministry</h2>
