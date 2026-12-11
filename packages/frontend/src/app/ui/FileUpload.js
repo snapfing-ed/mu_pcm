@@ -125,6 +125,54 @@ function ProgressRing({ pct = 0, size = 52, stroke = 3, color = '#2E6DE7' }) {
   );
 }
 
+async function compressImageIfNeeded(file) {
+  if (!file || !file.type.startsWith("image/") || file.type === "image/gif" || file.type === "image/svg+xml") {
+    return file;
+  }
+  if (file.size <= 220 * 1024) return file; // Already small (< 220 KB)
+
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const MAX_DIM = 1400;
+      let { width, height } = img;
+      if (width > MAX_DIM || height > MAX_DIM) {
+        if (width > height) {
+          height = Math.round((height * MAX_DIM) / width);
+          width = MAX_DIM;
+        } else {
+          width = Math.round((width * MAX_DIM) / height);
+          height = MAX_DIM;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const outType = file.type === "image/png" ? "image/webp" : "image/jpeg";
+      const outExt = outType === "image/webp" ? ".webp" : ".jpg";
+      canvas.toBlob(
+        (blob) => {
+          if (!blob || blob.size >= file.size) return resolve(file);
+          const cleanName = file.name.replace(/\.[^.]+$/, "") + outExt;
+          resolve(new File([blob], cleanName, { type: outType, lastModified: Date.now() }));
+        },
+        outType,
+        0.80
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(file);
+    };
+    img.src = objectUrl;
+  });
+}
+
 // ── FileUpload ─────────────────────────────────────────────────────────────
 export default function FileUpload({
   token,
@@ -148,8 +196,9 @@ export default function FileUpload({
   const imgPreview = isImageUrl(currentUrl);
 
   // ── XHR upload (real progress) ───────────────────────────────────────
-  const handleFile = useCallback(async (file) => {
-    if (!file || disabled) return;
+  const handleFile = useCallback(async (rawFile) => {
+    if (!rawFile || disabled) return;
+    const file = await compressImageIfNeeded(rawFile);
     setFileName(file.name);
     setFileSize(file.size);
     setState('uploading');

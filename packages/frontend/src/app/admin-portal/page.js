@@ -3,12 +3,17 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { initializeApp, getApps } from "firebase/app";
 import { useRouter } from "next/navigation";
-import StudentRegistrationsSection from './StudentRegistrationsSection';
-import MemberRegistersSection from './MemberRegistersSection';
-import MinutesSection from './MinutesSection';
+import dynamic from "next/dynamic";
+
+const TabLoader = () => (
+  <div className="py-16 text-center text-sm" style={{ color: "#64748B" }}>Loading section…</div>
+);
+const StudentRegistrationsSection = dynamic(() => import('./StudentRegistrationsSection'), { loading: TabLoader });
+const MemberRegistersSection = dynamic(() => import('./MemberRegistersSection'), { loading: TabLoader });
+const MinutesSection = dynamic(() => import('./MinutesSection'), { loading: TabLoader });
 import FileUpload from '@/app/ui/FileUpload';
-import MediaSection from './MediaSection';
-import ProgrammingSection from "./ProgrammingSection";
+const MediaSection = dynamic(() => import('./MediaSection'), { loading: TabLoader });
+const ProgrammingSection = dynamic(() => import("./ProgrammingSection"), { loading: TabLoader });
 
 import { 
   getAuth, 
