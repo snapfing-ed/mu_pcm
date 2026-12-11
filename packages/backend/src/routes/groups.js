@@ -8,6 +8,7 @@ const { escapeHtml } = require('../utils/escapeHtml');
 const COL = 'groups';
 
 router.get('/', async (req, res) => {
+  res.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   try {
     const snap = await db.collection(COL).orderBy('name', 'asc').get();
     res.json(snap.docs.map((d) => ({ id: d.id, ...d.data() })));

@@ -5,16 +5,30 @@ import { getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const API = process.env.NEXT_PUBLIC_API_URL || '';
+const CACHE_PREFIX = "mupcm_cache_v1_";
 
-// ── Sanitise raw backend error messages ──────────────────────────────────
-// Prevents internal Firebase / OAuth2 error strings from reaching the UI.
-// Returns a clean, user-facing message instead.
+function readCache(key) {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(CACHE_PREFIX + key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(key, value) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(value));
+  } catch {
+    // Ignore quota errors on private browsing
+  }
+}
+
 function sanitiseError(raw) {
   if (!raw || typeof raw !== "string") return "Something went wrong. Please try again.";
-
   const lower = raw.toLowerCase();
-
-  // Firebase Admin / Google credential errors
   if (
     lower.includes("oauth2") ||
     lower.includes("credential") ||
@@ -25,25 +39,19 @@ function sanitiseError(raw) {
   ) {
     return "The server is temporarily unavailable. Please try again in a moment.";
   }
-
-  // Network / fetch errors
   if (
     lower.includes("fetch failed") ||
     lower.includes("econnrefused") ||
     lower.includes("network") ||
-    lower.includes("enotfound")
+    lower.includes("enotfound") ||
+    lower.includes("abort")
   ) {
     return "Cannot reach the server. Check your connection and try again.";
   }
-
-  // Generic Firebase errors — surface these as-is (they're already readable)
   if (lower.includes("auth/")) return raw;
-
-  // Anything else — return as-is (it's a known application error)
   return raw;
 }
 
-// ── Auth headers ─────────────────────────────────────────────────────────
 async function authHeaders() {
   const requestHeaders = { "Content-Type": "application/json" };
   try {
@@ -76,11 +84,13 @@ async function readJson(res) {
   }
 }
 
-// ── requestJson ───────────────────────────────────────────────────────────
 export async function requestJson(url, options = {}) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), options.timeout || 12000);
   try {
     const res = await fetch(url, {
       ...options,
+      signal: controller.signal,
       headers: { ...(await authHeaders()), ...(options.headers || {}) },
     });
     const data = await readJson(res);
@@ -97,13 +107,14 @@ export async function requestJson(url, options = {}) {
 
     return { ok: true, status: res.status, data };
   } catch (err) {
-    // Network-level failure (backend not running, DNS failure, etc.)
     return {
       ok: false,
       status: 0,
       error: sanitiseError(err.message || "Network error"),
       data: null,
     };
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -111,11 +122,21 @@ function hasFirebaseUser() {
   return getApps().length && getAuth().currentUser;
 }
 
-// ── useCollectionState ────────────────────────────────────────────────────
+// ── useCollectionState (Stale-While-Revalidate) ───────────────────────────
 function useCollectionState(key, { requiresAuthToLoad = false } = {}) {
   const [items, setItems]     = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState("");
+
+  // Hydrate immediately from localStorage on client mount
+  useEffect(() => {
+    if (requiresAuthToLoad) return;
+    const cached = readCache(key);
+    if (Array.isArray(cached) && cached.length > 0) {
+      setItems(cached);
+      setLoading(false);
+    }
+  }, [key, requiresAuthToLoad]);
 
   const load = useCallback(async () => {
     try {
@@ -126,24 +147,28 @@ function useCollectionState(key, { requiresAuthToLoad = false } = {}) {
         return { ok: true, skipped: true };
       }
 
-      setLoading(true);
-      const result = await requestJson(`${API}/api/${key}`, { cache: "no-store" });
+      const cached = !requiresAuthToLoad ? readCache(key) : null;
+      if (!cached || cached.length === 0) setLoading(true);
+
+      const result = await requestJson(`${API}/api/${key}`);
       if (!result.ok) {
         console.warn(`[${key}] fetch failed:`, result.error);
-        // Store the sanitised error (never the raw Firebase string)
-        setError(result.error);
-        setItems([]);
+        // Keep cached items visible on slow/offline networks instead of wiping UI
+        if (!cached || cached.length === 0) {
+          setError(result.error);
+          setItems([]);
+        }
         return result;
       }
 
+      const fresh = Array.isArray(result.data) ? result.data : [];
       setError("");
-      setItems(Array.isArray(result.data) ? result.data : []);
+      setItems(fresh);
+      if (!requiresAuthToLoad) writeCache(key, fresh);
       return result;
     } catch (err) {
       const message = sanitiseError(err.message || "Unable to load items.");
-      console.warn(`[${key}] fetch error:`, err);
       setError(message);
-      setItems([]);
       return { ok: false, error: message };
     } finally {
       setLoading(false);
@@ -160,13 +185,17 @@ function useCollectionState(key, { requiresAuthToLoad = false } = {}) {
       });
       if (!result.ok) return { ok: false, error: result.error || "Unable to add item." };
       const created = { ...item, id: result.data?.id };
-      setItems((prev) => [created, ...prev]);
+      setItems((prev) => {
+        const next = [created, ...prev];
+        if (!requiresAuthToLoad) writeCache(key, next);
+        return next;
+      });
       await load();
       return { ok: true, item: created };
     } catch (err) {
       return { ok: false, error: sanitiseError(err.message) || "Unable to add item." };
     }
-  }, [key, load]);
+  }, [key, load, requiresAuthToLoad]);
 
   const update = useCallback(async (item) => {
     try {
@@ -178,45 +207,64 @@ function useCollectionState(key, { requiresAuthToLoad = false } = {}) {
       });
       if (!result.ok) return { ok: false, error: result.error || "Unable to update item." };
       const updated = { ...payload, id };
-      setItems((prev) => prev.map((x) => (x.id === id ? { ...x, ...updated } : x)));
+      setItems((prev) => {
+        const next = prev.map((x) => (x.id === id ? { ...x, ...updated } : x));
+        if (!requiresAuthToLoad) writeCache(key, next);
+        return next;
+      });
       await load();
       return { ok: true, item: updated };
     } catch (err) {
       return { ok: false, error: sanitiseError(err.message) || "Unable to update item." };
     }
-  }, [key, load]);
+  }, [key, load, requiresAuthToLoad]);
 
   const remove = useCallback(async (id) => {
     try {
       if (!id) return { ok: false, error: "Missing item id." };
       const result = await requestJson(`${API}/api/${key}/${id}`, { method: "DELETE" });
       if (!result.ok) return { ok: false, error: result.error || "Unable to delete item." };
-      setItems((prev) => prev.filter((x) => x.id !== id));
+      setItems((prev) => {
+        const next = prev.filter((x) => x.id !== id);
+        if (!requiresAuthToLoad) writeCache(key, next);
+        return next;
+      });
       return { ok: true };
     } catch (err) {
       return { ok: false, error: sanitiseError(err.message) || "Unable to delete item." };
     }
-  }, [key]);
+  }, [key, requiresAuthToLoad]);
 
   return { items, loading, error, load, add, update, remove };
 }
 
-// ── useAboutState ─────────────────────────────────────────────────────────
+// ── useAboutState (Stale-While-Revalidate) ────────────────────────────────
 function useAboutState() {
   const [about, setAboutLocal] = useState(emptyAbout);
   const [loading, setLoading]  = useState(true);
   const [error, setError]      = useState("");
 
+  useEffect(() => {
+    const cached = readCache("about");
+    if (cached && typeof cached === "object") {
+      setAboutLocal({ ...emptyAbout, ...cached });
+      setLoading(false);
+    }
+  }, []);
+
   const load = useCallback(async () => {
     try {
-      setLoading(true);
+      const cached = readCache("about");
+      if (!cached) setLoading(true);
       setError("");
-      const result = await requestJson(`${API}/api/about`, { cache: "no-store" });
+      const result = await requestJson(`${API}/api/about`);
       if (!result.ok) {
-        setError(result.error);
+        if (!cached) setError(result.error);
         return result;
       }
-      setAboutLocal({ ...emptyAbout, ...(result.data || {}) });
+      const next = { ...emptyAbout, ...(result.data || {}) };
+      setAboutLocal(next);
+      writeCache("about", next);
       return result;
     } catch (err) {
       const message = sanitiseError(err.message || "Unable to load about content.");
@@ -236,7 +284,9 @@ function useAboutState() {
         body: JSON.stringify(data),
       });
       if (!result.ok) return { ok: false, error: result.error || "Unable to update about content." };
-      setAboutLocal({ ...emptyAbout, ...data });
+      const next = { ...emptyAbout, ...data };
+      setAboutLocal(next);
+      writeCache("about", next);
       return { ok: true };
     } catch (err) {
       return { ok: false, error: sanitiseError(err.message) || "Unable to update about content." };
@@ -246,7 +296,6 @@ function useAboutState() {
   return { about, setAbout, loading, error, load };
 }
 
-// ── DataProvider ──────────────────────────────────────────────────────────
 export function DataProvider({ children }) {
   const announcements = useCollectionState("announcements");
   const events        = useCollectionState("events");
@@ -261,9 +310,15 @@ export function DataProvider({ children }) {
   const aboutState    = useAboutState();
   const programming   = useCollectionState("programming", { requiresAuthToLoad: true });
 
+  useEffect(() => {
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  }, []);
+
   const reset = () => window.location.reload();
 
-    return (
+  return (
     <DataContext.Provider value={{
       reset,
       announcements, events, journals, media,
@@ -278,7 +333,6 @@ export function DataProvider({ children }) {
   );
 }
 
-// ── Hooks ─────────────────────────────────────────────────────────────────
 export const useAnnouncements = () => useContext(DataContext).announcements;
 export const useEvents        = () => useContext(DataContext).events;
 export const useJournals      = () => useContext(DataContext).journals;

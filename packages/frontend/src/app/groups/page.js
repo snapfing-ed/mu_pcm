@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 
 import { useState } from 'react';
 import Navbar    from '@/app/ui/Navbar';
@@ -351,12 +352,12 @@ export default function GroupsPage() {
             <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.65)', maxWidth: 420, margin: '0 auto 24px' }}>
               Have a vision for a ministry that doesn't exist yet? Reach out and we'll help you start it.
             </p>
-            <a href="/contact" className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-bold transition-all"
+            <Link href="/contact" className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-bold transition-all"
               style={{ background: 'white', color: '#2E6DE7' }}
               onMouseEnter={e => e.currentTarget.style.background = '#F5F7FF'}
               onMouseLeave={e => e.currentTarget.style.background = 'white'}>
               Contact Us <ChevronR c="w-4 h-4" />
-            </a>
+            </Link>
           </div>
 
         </div>

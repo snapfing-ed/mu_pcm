@@ -7,6 +7,7 @@
  */
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { getFirebaseAuth } from '@/lib/firebase';
 import { onIdTokenChanged, signOut } from 'firebase/auth';
 import Button from '@/app/ui/Button';
@@ -81,7 +82,7 @@ export default function Navbar({ activePath = '' }) {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
 
           {/* Logo */}
-          <a href="/dashboard" className="flex items-center gap-3 shrink-0">
+          <Link href="/dashboard" className="flex items-center gap-3 shrink-0">
             <img src="/logo.png" alt="MU SDA PCM"
               style={{ height: 38, width: 'auto', objectFit: 'contain' }}
               onError={e => e.currentTarget.style.display = 'none'} />
@@ -91,14 +92,14 @@ export default function Navbar({ activePath = '' }) {
                 Mulungushi University
               </p>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop links */}
           <div className="hidden lg:flex items-center gap-0.5" role="navigation" aria-label="Main navigation">
             {navLinks.map(({ label, href }) => {
               const isActive = activePath === href;
               return (
-                <a key={href} href={href}
+                <Link key={href} href={href}
                   className="nav-link px-3.5 py-2 rounded-lg text-[13px] font-medium transition-all relative"
                   style={{ color: isActive ? 'white' : 'rgba(255,255,255,0.72)', background: isActive ? 'rgba(46,109,231,0.28)' : 'transparent' }}
                   aria-current={isActive ? 'page' : undefined}>
@@ -107,7 +108,7 @@ export default function Navbar({ activePath = '' }) {
                     <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full"
                       style={{ background: '#2E6DE7' }} />
                   )}
-                </a>
+                </Link>
               );
             })}
           </div>
@@ -194,7 +195,7 @@ export default function Navbar({ activePath = '' }) {
           {navLinks.map(({ label, href }) => {
             const isActive = activePath === href;
             return (
-              <a key={href} href={href} onClick={() => setOpen(false)}
+              <Link key={href} href={href} onClick={() => setOpen(false)}
                 className="drawer-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all"
                 style={{
                   color:      isActive ? 'white' : 'rgba(255,255,255,0.65)',
@@ -202,7 +203,7 @@ export default function Navbar({ activePath = '' }) {
                   borderLeft: isActive ? '2px solid #2E6DE7' : '2px solid transparent',
                 }}>
                 {label}
-              </a>
+                </Link>
             );
           })}
         </nav>

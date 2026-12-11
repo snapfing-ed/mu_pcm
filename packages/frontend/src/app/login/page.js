@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getFirebaseAuth } from '@/lib/firebase';
@@ -157,10 +158,10 @@ export default function LoginPage() {
 
         <p className="text-center text-xs mt-4" style={{ color: '#64748B' }}>
           Don't have an account?{' '}
-          <a href="/register" className="font-semibold" style={{ color: '#2E6DE7' }}>Sign up</a>
+          <Link href="/register" className="font-semibold" style={{ color: '#2E6DE7' }}>Sign up</Link>
         </p>
         <p className="text-center text-xs mt-2">
-          <a href="/dashboard" style={{ color: '#2E6DE7' }}>Continue as guest</a>
+          <Link href="/dashboard" style={{ color: '#2E6DE7' }}>Continue as guest</Link>
         </p>
       </div>
     </div>

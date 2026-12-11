@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import Navbar from '@/app/ui/Navbar';
 import Footer from '@/app/ui/Footer';
@@ -8,7 +9,7 @@ import SabbathGreeting from '@/app/ministry/SabbathGreeting';
 import VerseDisplay from '@/app/ministry/VerseDisplay';
 import CountdownTimer from '@/app/ministry/CountdownTimer';
 import { downloadICS } from '@/app/utils/calendar';
-import { useEvents } from '@/app/context/DataContext';
+import { useEvents, useAnnouncements } from '@/app/context/DataContext';
 import { getFirebaseAuth } from '@/lib/firebase';
 import { onIdTokenChanged } from 'firebase/auth';
 
@@ -99,9 +100,9 @@ function VerseCard() {
         <VerseDisplay theme="light" />
       </div>
       <div className="px-6 py-4">
-        <a href="/resources" className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: '#2E6DE7' }}>
+        <Link href="/resources" className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: '#2E6DE7' }}>
           More devotional resources <IconChevronRight className="w-3.5 h-3.5" />
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -132,7 +133,7 @@ function EventCard({ nextEvent }) {
           <p style={{ fontSize: 14, color: '#94A3B8' }}>No upcoming events</p>
         </div>
         <div className="px-6 py-4 flex justify-end" style={{ borderTop: '1px solid #E2E8F7', background: '#FAFBFF' }}>
-          <a href="/events" className="text-xs font-semibold" style={{ color: '#2E6DE7' }}>View all events <IconChevronRight className="w-3.5 h-3.5" /></a>
+          <Link href="/events" className="text-xs font-semibold" style={{ color: '#2E6DE7' }}>View all events <IconChevronRight className="w-3.5 h-3.5" /></Link>
         </div>
       </div>
     );
@@ -330,57 +331,40 @@ function InfoCarousel({ nextEvent }) {
 
 // ── Live Announcements + Events Section ────────────────────────────────────
 function WhatsHappeningSection() {
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { items: announcements, loading: annLoading } = useAnnouncements();
+  const { items: events, loading: evtLoading } = useEvents();
+  const loading = annLoading && evtLoading && announcements.length === 0 && events.length === 0;
 
-  useEffect(() => {
-    async function load() {
-      try {
-        const [annRes, evtRes] = await Promise.all([
-          fetch(`${API}/api/announcements`),
-          fetch(`${API}/api/events`),
-        ]);
-        const announcements = await annRes.json();
-        const events = await evtRes.json();
+  const taggedAnn = (Array.isArray(announcements) ? announcements : [])
+    .filter(a => a.status === 'Active')
+    .filter(a => {
+      if (!a.expiresAt) return true;
+      const cutoff = new Date(`${a.expiresAt}T${a.expiresTime || '23:59'}:00`);
+      return cutoff.getTime() >= Date.now();
+    })
+    .slice(0, 3)
+    .map((a, i) => ({
+      ...a,
+      _kind: 'announcement',
+      accentColor: ACCENTS[i % ACCENTS.length],
+      tag: a.type || 'Announcement',
+      displayDate: fmtDate(a.date),
+    }));
 
-        const taggedAnn = (Array.isArray(announcements) ? announcements : [])
-          .filter(a => a.status === 'Active')
-          .filter(a => {
-            if (!a.expiresAt) return true;
-            const cutoff = new Date(`${a.expiresAt}T${a.expiresTime || '23:59'}:00`);
-            return cutoff.getTime() >= Date.now();
-          })
-          .slice(0, 3)
-          .map((a, i) => ({
-            ...a,
-            _kind: 'announcement',
-            accentColor: ACCENTS[i % ACCENTS.length],
-            tag: a.type || 'Announcement',
-            displayDate: fmtDate(a.date),
-          }));
+  const today = new Date().toISOString().split('T')[0];
+  const taggedEvt = (Array.isArray(events) ? events : [])
+    .filter(e => e.status === 'Upcoming' || (e.date && e.date >= today))
+    .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+    .slice(0, 3)
+    .map((e, i) => ({
+      ...e,
+      _kind: 'event',
+      accentColor: ACCENTS[(i + 2) % ACCENTS.length],
+      tag: 'Upcoming Event',
+      displayDate: fmtDate(e.date),
+    }));
 
-        const today = new Date().toISOString().split('T')[0];
-        const taggedEvt = (Array.isArray(events) ? events : [])
-          .filter(e => e.status === 'Upcoming' || (e.date && e.date >= today))
-          .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
-          .slice(0, 3)
-          .map((e, i) => ({
-            ...e,
-            _kind: 'event',
-            accentColor: ACCENTS[(i + 2) % ACCENTS.length],
-            tag: 'Upcoming Event',
-            displayDate: fmtDate(e.date),
-          }));
-
-        setItems([...taggedAnn, ...taggedEvt].slice(0, 6));
-      } catch (err) {
-        console.error('WhatsHappening fetch error:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, []);
+  const items = [...taggedAnn, ...taggedEvt].slice(0, 6);
 
   if (loading) return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -590,7 +574,7 @@ export default function Dashboard() {
 
         {/* Hero */}
         <section className="relative flex items-center justify-center overflow-hidden" style={{ height: 'clamp(480px, 78vh, 700px)' }}>
-          <img src="/pcm_church.jpeg" alt="MU Campus Worship" className="absolute inset-0 w-full h-full object-cover" />
+          <img src="/pcm_church.jpeg" alt="MU Campus Worship" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(15,42,74,0.4) 0%, rgba(15,42,74,0.75) 50%, rgba(15,42,74,0.95) 100%)' }} />
           <div className="relative z-10 text-center px-5 sm:px-8 w-full max-w-4xl mx-auto">
             <h2 className="serif font-bold text-white leading-[1.08] mb-5" style={{ fontSize: 'clamp(2.2rem, 6vw, 4.5rem)' }}>Mulungushi University Public Campus Ministry</h2>
@@ -634,9 +618,9 @@ export default function Dashboard() {
                 <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#7C3AED' }} className="uppercase mb-2">What's Happening</p>
                 <h2 className="serif font-bold" style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', color: '#0F2A4A' }}>Announcements & Events</h2>
               </div>
-              <a href="/events" className="flex items-center gap-1 text-sm font-semibold whitespace-nowrap" style={{ color: '#2E6DE7' }}>
+              <Link href="/events" className="flex items-center gap-1 text-sm font-semibold whitespace-nowrap" style={{ color: '#2E6DE7' }}>
                 All events <ChevronRight c="w-4 h-4" />
-              </a>
+              </Link>
             </div>
             <WhatsHappeningSection />
           </section>
@@ -649,14 +633,14 @@ export default function Dashboard() {
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
               {quickLinks.map(({ href, Icon, label }, i) => (
-                <a key={href} href={href} className="rounded-2xl p-5 flex flex-col items-center gap-3 transition-all duration-200 hover:-translate-y-0.5"
+                <Link key={href} href={href} className="rounded-2xl p-5 flex flex-col items-center gap-3 transition-all duration-200 hover:-translate-y-0.5"
                   style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 3px rgba(46,109,231,0.05)' }}>
                   <div className="w-11 h-11 rounded-xl flex items-center justify-center"
                     style={{ background: i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(124,58,237,0.08)', color: i % 2 === 0 ? '#2E6DE7' : '#7C3AED' }}>
                     <Icon c="w-5 h-5" />
                   </div>
                   <span className="text-xs font-semibold text-center" style={{ color: '#64748B' }}>{label}</span>
-                </a>
+                </Link>
               ))}
             </div>
           </section>

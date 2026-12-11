@@ -8,6 +8,7 @@ const FOUNDING_YEAR = 2018;
 
 // live collection of numbers 
 router.get('/', async (req, res) => {
+  res.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   try {
     const [studentsSnap, groupsSnap, eventsSnap] = await Promise.all([
       db.collection('students').count().get(),  
