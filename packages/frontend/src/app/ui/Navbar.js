@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * ui/Navbar.js
  * - Transparent overlay on dashboard hero, solid navy on scroll
@@ -83,9 +84,7 @@ export default function Navbar({ activePath = '' }) {
 
           {/* Logo */}
           <Link href="/dashboard" className="flex items-center gap-3 shrink-0">
-            <img src="/logo.png" alt="MU SDA PCM"
-              style={{ height: 38, width: 'auto', objectFit: 'contain' }}
-              onError={e => e.currentTarget.style.display = 'none'} />
+            <Image src="/logo.png" alt="MU SDA PCM" width={38} height={38} className="object-contain" />
             <div className="hidden sm:block leading-tight">
               <p className="font-extrabold text-sm text-white tracking-wide">MU SDA PCM</p>
               <p style={{ fontSize: 9, color: 'rgba(255,255,255,0.45)', letterSpacing: '0.15em' }} className="uppercase">
@@ -176,12 +175,10 @@ export default function Navbar({ activePath = '' }) {
         <div className="flex items-center justify-between px-5 py-4"
           style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', height: 64 }}>
           <div className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="PCM"
-              style={{ height: 28, width: 'auto' }}
-              onError={e => e.currentTarget.style.display = 'none'} />
+            <Image src="/logo.png" alt="PCM" width={28} height={28} className="object-contain" />
             <span className="font-bold text-white text-sm">Menu</span>
           </div>
-          <button onClick={() => setOpen(false)}
+          <button aria-label="Close navigation menu" onClick={() => setOpen(false)}
             className="w-8 h-8 rounded-lg flex items-center justify-center text-white transition-all"
             style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.1)' }}
             onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.18)'}

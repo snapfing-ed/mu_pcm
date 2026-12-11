@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import React from 'react';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
@@ -93,7 +94,7 @@ function VerseCard() {
         </div>
         <div>
           <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', color: '#2E6DE7' }} className="uppercase">Morning Watch</p>
-          <p style={{ fontSize: 11, color: '#94A3B8' }}>Today's devotion</p>
+          <p style={{ fontSize: 11, color: '#64748B' }}>Today's devotion</p>
         </div>
       </div>
       <div className="flex-1 px-6 py-4" style={{ background: 'linear-gradient(160deg, rgba(46,109,231,0.04) 0%, rgba(46,109,231,0.01) 100%)', borderTop: '1px solid #E2E8F7', borderBottom: '1px solid #E2E8F7' }}>
@@ -126,11 +127,11 @@ function EventCard({ nextEvent }) {
           </div>
           <div>
             <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', color: '#0F2A4A' }} className="uppercase">Next Gathering</p>
-            <p style={{ fontSize: 11, color: '#94A3B8' }}>Coming up soon</p>
+            <p style={{ fontSize: 11, color: '#64748B' }}>Coming up soon</p>
           </div>
         </div>
         <div className="flex-1 px-6 py-4 flex items-center justify-center" style={{ borderTop: '1px solid #E2E8F7' }}>
-          <p style={{ fontSize: 14, color: '#94A3B8' }}>No upcoming events</p>
+          <p style={{ fontSize: 14, color: '#64748B' }}>No upcoming events</p>
         </div>
         <div className="px-6 py-4 flex justify-end" style={{ borderTop: '1px solid #E2E8F7', background: '#FAFBFF' }}>
           <Link href="/events" className="text-xs font-semibold" style={{ color: '#2E6DE7' }}>View all events <IconChevronRight className="w-3.5 h-3.5" /></Link>
@@ -150,7 +151,7 @@ function EventCard({ nextEvent }) {
         </div>
         <div>
           <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', color: '#0F2A4A' }} className="uppercase">Next Gathering</p>
-          <p style={{ fontSize: 11, color: '#94A3B8' }}>Coming up soon</p>
+          <p style={{ fontSize: 11, color: '#64748B' }}>Coming up soon</p>
         </div>
       </div>
 
@@ -232,7 +233,7 @@ function MembershipCard() {
         </div>
         <div>
           <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', color: '#7C3AED' }} className="uppercase">Membership</p>
-          <p style={{ fontSize: 11, color: '#94A3B8' }}>Semester contribution</p>
+          <p style={{ fontSize: 11, color: '#64748B' }}>Semester contribution</p>
         </div>
       </div>
       <div className="flex-1 px-6 py-4 flex flex-col gap-3" style={{ borderTop: '1px solid #E2E8F7' }}>
@@ -250,13 +251,13 @@ function MembershipCard() {
           { label: 'Please ensure you get your receipt upon any payments' },
         ].map(({ label, value }) => (
           <div key={label} className="flex items-start justify-between gap-3 pb-2.5" style={{ borderBottom: '1px solid #F1F5F9' }}>
-            <span style={{ fontSize: 11, color: '#94A3B8', fontWeight: 600, flexShrink: 0 }}>{label}</span>
+            <span style={{ fontSize: 11, color: '#64748B', fontWeight: 600, flexShrink: 0 }}>{label}</span>
             <span style={{ fontSize: 12, color: '#0F2A4A', fontWeight: 600, textAlign: 'right' }}>{value}</span>
           </div>
         ))}
       </div>
       <div className="px-6 py-4 flex justify-between items-center" style={{ borderTop: '1px solid #E2E8F7', background: '#FAFBFF' }}>
-        <span style={{ fontSize: 11, color: '#94A3B8' }}>Questions? Contact treasurer</span>
+        <span style={{ fontSize: 11, color: '#64748B' }}>Questions? Contact treasurer</span>
         <Button href="/contact" variant="primary" size="sm" className="px-4 py-1.5">Contact Us</Button>
       </div>
     </div>
@@ -317,10 +318,10 @@ function InfoCarousel({ nextEvent }) {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={prev} className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: '#F5F7FF', color: '#64748B', border: '1px solid #E2E8F7' }}>
+          <button aria-label="Previous update" onClick={prev} className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: '#F5F7FF', color: '#64748B', border: '1px solid #E2E8F7' }}>
             <ChevronLeft c="w-4 h-4" />
           </button>
-          <button onClick={next} className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: '#2E6DE7', color: 'white' }}>
+          <button aria-label="Next update" onClick={next} className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: '#2E6DE7', color: 'white' }}>
             <ChevronRight c="w-4 h-4" />
           </button>
         </div>
@@ -375,7 +376,7 @@ function WhatsHappeningSection() {
   );
 
   if (items.length === 0) return (
-    <p style={{ color: '#94A3B8', fontSize: 14 }}>No announcements or upcoming events yet.</p>
+    <p style={{ color: '#64748B', fontSize: 14 }}>No announcements or upcoming events yet.</p>
   );
 
   return (
@@ -408,7 +409,7 @@ function WhatsHappeningSection() {
                   {item._kind === 'event' ? <CalIcon c="w-3 h-3" /> : <BellIcon c="w-3 h-3" />}
                   {item.tag}
                 </span>
-                <span style={{ fontSize: 10, color: '#94A3B8', fontWeight: 500 }}>{item.displayDate}</span>
+                <span style={{ fontSize: 10, color: '#64748B', fontWeight: 500 }}>{item.displayDate}</span>
               </div>
               <h3 className="font-bold leading-snug" style={{ color: '#0F2A4A' }}>{item.title}</h3>
               <p className="text-sm leading-relaxed flex-1" style={{ color: '#64748B' }}>
@@ -424,7 +425,7 @@ function WhatsHappeningSection() {
               )}
 
               {item._kind === 'event' && (item.venue || item.time) && (
-                <div className="flex flex-wrap gap-3 pt-3" style={{ borderTop: '1px solid #F1F5F9', fontSize: 10, color: '#94A3B8' }}>
+                <div className="flex flex-wrap gap-3 pt-3" style={{ borderTop: '1px solid #F1F5F9', fontSize: 10, color: '#64748B' }}>
                   {item.venue && <span className="flex items-center gap-1"><PrayIcon c="w-3 h-3" />{item.venue}</span>}
                   {item.time  && <span className="flex items-center gap-1"><ClockIcon c="w-3 h-3" />{item.time}</span>}
                 </div>
@@ -514,7 +515,7 @@ function StatsSection() {
             <p className="font-extrabold leading-none mb-1" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', color: '#0F2A4A' }}>
               {stats ? <StatCounter value={value} suffix={suffix} start={inView} /> : '—'}
             </p>
-            <p style={{ fontSize: 11, color: '#94A3B8', fontWeight: 600, letterSpacing: '0.1em' }} className="uppercase">{label}</p>
+            <p style={{ fontSize: 11, color: '#64748B', fontWeight: 600, letterSpacing: '0.1em' }} className="uppercase">{label}</p>
           </div>
         ))}
       </div>
@@ -564,7 +565,6 @@ export default function Dashboard() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap');
         *, body { font-family: 'Noto Sans', sans-serif; }
         .serif { font-family: 'Playfair Display', Georgia, serif; }
         html { scroll-behavior: smooth; }
@@ -584,11 +584,11 @@ export default function Dashboard() {
               <div style={{ height: 1, width: 48, background: 'rgba(46,109,231,0.7)', borderRadius: 9999 }} />
             </div>
             <p className="font-semibold text-white mb-3" style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.6rem)' }}>Follow Jesus. Embrace His Mission.</p>
-            <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.6)', maxWidth: 420, margin: '0 auto 2.5rem' }}>A community of faith, purpose, and excellence — right here on campus.</p>
+            <p style={{ fontSize: 14, color: 'rgba(255, 255, 255, 0.85)', maxWidth: 420, margin: '0 auto 2.5rem' }}>A community of faith, purpose, and excellence — right here on campus.</p>
           </div>
         </section>
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <main id="main-content" className="max-w-7xl mx-auto px-5 sm:px-8">
 
           {/* Sabbath Greeting */}
           <div className="py-10" style={{ borderBottom: '1px solid #E2E8F7' }}>
@@ -664,8 +664,8 @@ export default function Dashboard() {
               </div>
             </div>
           </section>
-        </div>
-        <Footer />
+      </main>
+      <Footer />
       </div>
     </>
   );

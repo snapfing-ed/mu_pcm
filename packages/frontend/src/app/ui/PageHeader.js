@@ -11,7 +11,6 @@
 export function PageHeader({ eyebrow, title, subtitle, bg }) {
   return (
     <>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap');`}</style>
       <section
         className="py-16 sm:py-20 text-center"
         style={{

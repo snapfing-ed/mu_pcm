@@ -453,7 +453,6 @@ export default function MediaPage() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
         *, body { font-family: 'Noto Sans', sans-serif; }
       `}</style>
 

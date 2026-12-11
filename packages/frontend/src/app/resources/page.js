@@ -66,7 +66,7 @@ export default function ResourcesPage() {
   );
   return (
     <>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap'); *, body { font-family: 'Noto Sans', sans-serif; }`}</style>
+      <style>{`*, body { font-family: 'Noto Sans', sans-serif; }`}</style>
       <div style={{ minHeight: '100vh', background: '#FFFFFF', color: '#1E293B' }}>
         <Navbar activePath="/resources" />
         <PageHeader eyebrow="Tools for Success" title="Student Resources" subtitle="Downloadable guides, planners and tools to help you thrive academically and spiritually." />

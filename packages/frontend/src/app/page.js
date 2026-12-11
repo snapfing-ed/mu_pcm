@@ -230,7 +230,6 @@ export default function LandingPage() {
     <div className="bg-white min-h-screen">
       {/* ── Fonts ──────────────────────────────────────────────────────── */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
         *, body { font-family: 'Noto Sans', sans-serif; }
       `}</style>
 
