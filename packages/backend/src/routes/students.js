@@ -98,7 +98,7 @@ router.post('/', accountCreationLimiter, async (req, res) => {
       const { sendEmail } = require('../utils/email');
       const notifyEmail = process.env.NOTIFY_EMAIL || process.env.EMAIL_USER;
       if (notifyEmail) {
-        sendEmail({
+        await sendEmail({
           to: notifyEmail,
           subject: `🆕 New student registration – ${name}`,
           html: `<p>${escapeHtml(name)} (${escapeHtml(decoded.email)}) has registered and is waiting for approval.</p>`,
@@ -182,7 +182,7 @@ router.post('/:uid/approve', verifyToken, requireAnyRole('admin', 'secretary'), 
       if (student?.email) {
         const { sendEmail } = require('../utils/email');
         const frontendUrl = process.env.FRONTEND_URL || 'https://mu-pcm.vercel.app/';
-        sendEmail({
+        await sendEmail({
           to: student.email,
           subject: '🎉 Your MU SDA PCM account has been approved!',
           html: `<p>Dear ${escapeHtml(student.name)},</p>

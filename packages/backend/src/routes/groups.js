@@ -86,7 +86,7 @@ router.post('/:id/join', publicSubmitLimiter, async (req, res) => {
     const { sendEmail } = require('../utils/email');
     const notifyEmail = process.env.NOTIFY_EMAIL || process.env.EMAIL_USER || 'mulungushisdapcmpublicity@gmail.com';
 
-    sendEmail({
+    await sendEmail({
       to: notifyEmail,
       subject: `👥 New join request for ${group.name}`,
       html: `

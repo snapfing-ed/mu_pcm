@@ -1488,7 +1488,7 @@ export default function AdminPage() {
   const [section, setSection]   = useState("overview");
   const [open, setOpen]         = useState(true);
   const [isMobile, setIsMobile] = useState(false);
-  const [isResetLink, setIsResetLink] = useState(false);
+  const [isResetLink, setIsResetLink] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("mode") === "resetPassword");
 
   const { items: prayers,  load: loadPrayers  } = usePrayers();
   const { items: contacts, load: loadContacts } = useContacts();

@@ -90,12 +90,12 @@ router.post('/invite', requireSuperAdmin, async (req, res) => {
     );
 
     // Send password-reset / set-password email
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const frontendUrl = (process.env.FRONTEND_URL || process.env.CORS_ORIGIN?.split(",")?.[0] || "https://mupcm.vercel.app").trim().replace(/\/$/, "");
     const resetLink = await admin.auth().generatePasswordResetLink(email, {
       url: `${frontendUrl}/admin-portal`,
     });
 
-    sendEmail({
+    await sendEmail({
       to: email,
       subject: `You've been invited as a ${role} – MU SDA PCM Admin Portal`,
       html: `
@@ -133,7 +133,7 @@ router.post('/invite', requireSuperAdmin, async (req, res) => {
 router.post('/:uid/claims', requireSuperAdmin, async (req, res) => {
   const { uid } = req.params;
   const { role } = req.body || {};
-  const VALID_ROLES = ['editor', 'admin', 'super_admin', 'secretary', 'prayer_band_leader', 'publicity_secretary'];
+  const VALID_ROLES = ['editor', 'admin', 'super_admin', 'secretary', 'prayer_band_leader', 'publicity_secretary', 'programming_committee'];
   if (!VALID_ROLES.includes(role)) {
     return res.status(400).json({ error: `invalid role: ${VALID_ROLES.join(', ')}` });
   }
@@ -159,7 +159,7 @@ router.patch('/:uid/role', requireSuperAdmin, async (req, res) => {
   const { uid } = req.params;
   const { role } = req.body;
 
-  const VALID_ROLES = ['editor', 'admin', 'super_admin', 'secretary', 'prayer_band_leader', 'publicity_secretary'];
+  const VALID_ROLES = ['editor', 'admin', 'super_admin', 'secretary', 'prayer_band_leader', 'publicity_secretary', 'programming_committee'];
   if (!VALID_ROLES.includes(role)) {
     return res.status(400).json({ error: `invalid privileges: ${VALID_ROLES.join(', ')}` });
   }
@@ -274,12 +274,12 @@ router.post('/:uid/reset-password', requireSuperAdmin, async (req, res) => {
     if (!doc.exists) return res.status(404).json({ error: 'User not found' });
     const { email, displayName } = doc.data();
 
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const frontendUrl = (process.env.FRONTEND_URL || process.env.CORS_ORIGIN?.split(",")?.[0] || "https://mupcm.vercel.app").trim().replace(/\/$/, "");
     const resetLink = await admin.auth().generatePasswordResetLink(email, {
       url: `${frontendUrl}/admin-portal`,
     });
 
-    sendEmail({
+    await sendEmail({
       to: email,
       subject: 'Password reset – MU SDA PCM Admin Portal',
       html: `

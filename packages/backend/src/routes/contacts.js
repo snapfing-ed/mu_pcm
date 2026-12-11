@@ -38,7 +38,7 @@ router.post('/', publicSubmitLimiter, async (req, res) => {
     // ── Email notification (fire-and-forget) ───────────────────────────────
     // User-submitted fields are escaped before interpolation to avoid HTML
     // injection in the outbound notification email.
-    sendEmail({
+    await sendEmail({
       to:      NOTIFY,
       subject: `📬 New Contact Message: ${subject || '(no subject)'}`,
       replyTo: email,
