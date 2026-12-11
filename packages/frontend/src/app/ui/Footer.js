@@ -119,7 +119,7 @@ export default function Footer() {
                 style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', color: 'white' }}
               />
               <div>
-                <Button href="/newsletter" className="w-full" variant="primary" size="md">Subscribe</Button>
+                <Button href="/contact" className="w-full" variant="primary" size="md">Subscribe</Button>
               </div>
             </div>
           </div>
