@@ -126,7 +126,7 @@ export default function Navbar({ activePath = '' }) {
               <Button href="/register" variant="primary" size="md" className="hidden sm:inline-flex">Join Us</Button>
             )}
 
-            <button onClick={() => setOpen(!open)}
+            <button aria-label="Toggle navigation menu" aria-expanded={open} onClick={() => setOpen(!open)}
               className="ham-btn lg:hidden w-9 h-9 flex items-center justify-center rounded-lg transition-all text-white"
               style={{
                 background:     open ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.08)',

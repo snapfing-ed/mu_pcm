@@ -307,14 +307,20 @@ function InfoCarousel({ nextEvent }) {
           {Array.from({ length: TOTAL }).map((_, i) => (
             <button
               key={i}
+              type="button"
+              aria-label={`Show update ${i + 1}`}
               onClick={() => { setIndex(i); startTimer(); }}
-              className="rounded-full transition-all duration-300"
-              style={{
-                width:  index === i ? 22 : 7,
-                height: 7,
-                background: index === i ? '#2E6DE7' : '#CBD5E1',
-              }}
-            />
+              className="p-2 flex items-center justify-center"
+            >
+              <span
+                className="block rounded-full transition-all duration-300"
+                style={{
+                  width: index === i ? 22 : 7,
+                  height: 7,
+                  background: index === i ? '#2E6DE7' : '#475569',
+                }}
+              />
+            </button>
           ))}
         </div>
         <div className="flex items-center gap-2">
@@ -574,10 +580,10 @@ export default function Dashboard() {
 
         {/* Hero */}
         <section className="relative flex items-center justify-center overflow-hidden" style={{ height: 'clamp(480px, 78vh, 700px)' }}>
-          <Image src="/pcm_church.jpeg" alt="MU Campus Worship" fill priority sizes="100vw" className="object-cover" />
+          <Image src="/pcm_church.webp" fetchPriority="high" alt="MU Campus Worship" fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(15,42,74,0.4) 0%, rgba(15,42,74,0.75) 50%, rgba(15,42,74,0.95) 100%)' }} />
           <div className="relative z-10 text-center px-5 sm:px-8 w-full max-w-4xl mx-auto">
-            <h2 className="serif font-bold text-white leading-[1.08] mb-5" style={{ fontSize: 'clamp(2.2rem, 6vw, 4.5rem)' }}>Mulungushi University Public Campus Ministry</h2>
+            <h1 className="serif font-bold text-white leading-[1.08] mb-5" style={{ fontSize: 'clamp(2.2rem, 6vw, 4.5rem)' }}>Mulungushi University Public Campus Ministry</h1>
             <div className="flex items-center justify-center gap-3 mb-6">
               <div style={{ height: 1, width: 48, background: 'rgba(46,109,231,0.7)', borderRadius: 9999 }} />
               <div style={{ width: 6, height: 6, borderRadius: 9999, background: '#2E6DE7' }} />
