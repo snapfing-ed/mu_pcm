@@ -12,6 +12,7 @@ const StudentRegistrationsSection = dynamic(() => import('./StudentRegistrations
 const MemberRegistersSection = dynamic(() => import('./MemberRegistersSection'), { loading: TabLoader });
 const MinutesSection = dynamic(() => import('./MinutesSection'), { loading: TabLoader });
 import FileUpload from '@/app/ui/FileUpload';
+import { AdminFeedbackProvider, useAdminFeedback, StatusBadge, SectionHeader, DataTable } from './AdminUI';
 const MediaSection = dynamic(() => import('./MediaSection'), { loading: TabLoader });
 const ProgrammingSection = dynamic(() => import("./ProgrammingSection"), { loading: TabLoader });
 const ActivityLogsSection = dynamic(() => import("./ActivityLogsSection"), { loading: TabLoader });
@@ -110,6 +111,12 @@ const Icons = {
   shield:     "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
   menu:       "M3 12h18 M3 6h18 M3 18h18",
   programming: "M8 2v4 M16 2v4 M3 10h18 M21 8a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V8z M8 14h.01 M12 14h.01 M16 14h.01",
+  minutes:     "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2 M9 5a2 2 0 002 2h2a2 2 0 002-2 M9 5a2 2 0 012-2h2a2 2 0 012 2 M9 12h6 M9 16h4",
+  register:    "M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M8.5 7a4 4 0 100 8 4 4 0 000-8z M20 8v6 M23 11h-6",
+  inbox:       "M22 12h-6l-2 3h-4l-2-3H2 M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z",
+  logs:        "M12 8v4l3 3 M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5",
+  external:    "M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6 M15 3h6v6 M10 14L21 3",
+  eyeOff:      "M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24 M1 1l22 22",
 };
 
 // ── Palette ────────────────────────────────────────────────────────────────
@@ -216,6 +223,7 @@ function useAdminAuth() {
 // PASSWORD RESET
 // ═══════════════════════════════════════════════════════════════════════════
 function ResetPasswordHandler() {
+  const { toast } = useAdminFeedback();
   const [oobCode, setOobCode]         = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [message, setMessage]         = useState("");
@@ -239,7 +247,7 @@ function ResetPasswordHandler() {
     setLoading(true); setError("");
     try {
       await confirmPasswordReset(getFirebaseAuth(), oobCode, newPassword);
-      alert("Password changed successfully! You can now log in.");
+      toast("Password changed successfully! You can now log in.");
       window.location.href = "/admin-portal";
     } catch (err) {
       setError(err.message || "Password reset failed.");
@@ -281,8 +289,10 @@ function ResetPasswordHandler() {
 // LOGIN GATE
 // ═══════════════════════════════════════════════════════════════════════════
 function LoginGate({ onLogin }) {
+  const { toast } = useAdminFeedback();
   const [email, setEmail]   = useState("");
   const [pass, setPass]     = useState("");
+  const [showPass, setShowPass] = useState(false);
   const [error, setError]   = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -295,13 +305,13 @@ function LoginGate({ onLogin }) {
   };
 
   const handleForgotPassword = async () => {
-    if (!email) return alert("Enter your email first");
+    if (!email) { setError("Enter your email address first to receive a reset link."); return; }
     const auth = getFirebaseAuth();
     if (!auth) return;
     try {
       const resetUrl = typeof window !== "undefined" ? `${window.location.origin}/admin-portal` : "/admin-portal";
       await sendPasswordResetEmail(auth, email, { url: resetUrl });
-      alert("Password reset email sent to " + email);
+      toast("Password reset link sent to " + email);
     } catch (err) { setError(err.message || "Failed to send reset email"); }
   };
 
@@ -325,7 +335,12 @@ function LoginGate({ onLogin }) {
           </div>
           <div>
             <label className="block text-xs font-semibold mb-1.5" style={{ color: C.navy, letterSpacing: "0.05em" }}>PASSWORD</label>
-            <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Password" style={inputStyle} onKeyDown={(e) => e.key === "Enter" && handleLogin()} />
+            <div className="relative">
+              <input type={showPass ? "text" : "password"} value={pass} onChange={(e) => setPass(e.target.value)} placeholder="••••••••" style={{ ...inputStyle, paddingRight: 40 }} onKeyDown={(e) => e.key === "Enter" && handleLogin()} />
+              <button type="button" aria-label={showPass ? "Hide password" : "Show password"} onClick={() => setShowPass(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                <Icon d={showPass ? Icons.eyeOff : Icons.eye} size={16} />
+              </button>
+            </div>
           </div>
           <button onClick={handleLogin} disabled={loading} className="w-full py-3 rounded-xl text-sm font-bold text-white mt-2" style={{ background: loading ? "#64748B" : C.primary, cursor: loading ? "not-allowed" : "pointer" }}>
             {loading ? "Signing in..." : "Sign In"}
@@ -340,27 +355,7 @@ function LoginGate({ onLogin }) {
   );
 }
 
-// ── Badge ──────────────────────────────────────────────────────────────────
-const Badge = ({ text }) => {
-  const m = {
-    Published: "bg-emerald-100 text-emerald-700",
-    Active:    "bg-blue-100 text-blue-700",
-    Draft:     "bg-amber-100 text-amber-700",
-    Archived:  "bg-slate-100 text-slate-500",
-    Featured:  "bg-purple-100 text-purple-700",
-    Past:      "bg-slate-100 text-slate-500",
-    Upcoming:  "bg-blue-100 text-blue-700",
-    Inactive:  "bg-red-100 text-red-500",
-    Unread:    "bg-orange-100 text-orange-700",
-    Prayed:    "bg-emerald-100 text-emerald-700",
-    Read:      "bg-slate-100 text-slate-500",
-    Replied:   "bg-blue-100 text-blue-700",
-    editor:    "bg-blue-100 text-blue-700",
-    admin:     "bg-purple-100 text-purple-700",
-    super_admin: "bg-emerald-100 text-emerald-700",
-  };
-  return <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${m[text] || "bg-gray-100 text-gray-600"}`}>{text}</span>;
-};
+const Badge = ({ text }) => <StatusBadge text={text} />;
 
 // ── Modal ──────────────────────────────────────────────────────────────────
 const Modal = ({ title, children, onClose, wide = false }) => (
@@ -404,81 +399,21 @@ const MFooter = ({ onClose, onSave, saving = false }) => (
   </div>
 );
 
-const saveAndClose = async ({ modal, form, add, update, setModal }) => {
+const saveAndClose = async ({ modal, form, add, update, setModal, toast }) => {
   const result = modal === "add" ? await add(form) : await update({ ...form, id: modal.id });
-  if (result?.ok) setModal(null);
-  else alert(result?.error || "The change could not be saved.");
+  if (result?.ok) {
+    setModal(null);
+    if (toast) toast(modal === "add" ? "Created successfully." : "Changes saved.");
+  } else if (toast) {
+    toast(result?.error || "The change could not be saved.", "error");
+  }
   return result;
 };
 
-// ── Table ──────────────────────────────────────────────────────────────────
-const Table = ({ cols, rows, onEdit, onDelete, extra }) => (
-  <div className="overflow-x-auto rounded-xl border" style={{ borderColor: C.border }}>
-    <table className="w-full text-sm" style={{ fontFamily: "'Noto Sans',sans-serif" }}>
-      <thead>
-        <tr style={{ background: C.white }}>
-          {cols.map((c) => (
-            <th key={c.key} className="text-left px-4 py-3 text-xs font-semibold whitespace-nowrap" style={{ color: C.navy, letterSpacing: "0.04em" }}>
-              {c.label.toUpperCase()}
-            </th>
-          ))}
-          <th className="text-right px-4 py-3 text-xs font-semibold" style={{ color: C.navy }}>ACTIONS</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row, i) => (
-          <tr key={row.id} className="border-t hover:bg-blue-50 transition-colors"
-            style={{ borderColor: C.border, background: i % 2 === 0 ? "white" : "#FAFBFF" }}>
-            {cols.map((c) => (
-              <td key={c.key} className="px-4 py-3" style={{ color: "#334155" }}>
-                {c.key === "status" || c.key === "active" || c.key === "role"
-                  ? <Badge text={row[c.key]} />
-                  : c.clip
-                  ? <span className="block max-w-xs truncate">{row[c.key]}</span>
-                  : row[c.key]}
-              </td>
-            ))}
-            <td className="px-4 py-3">
-              <div className="flex justify-end gap-1.5">
-                {extra && extra(row)}
-                {onEdit   && <button onClick={() => onEdit(row)}      className="p-1.5 rounded-lg hover:bg-blue-100 transition-colors"><Icon d={Icons.edit}  size={14} className="text-blue-600" /></button>}
-                {onDelete && <button onClick={() => onDelete(row.id)} className="p-1.5 rounded-lg hover:bg-red-100  transition-colors"><Icon d={Icons.trash} size={14} className="text-red-500"  /></button>}
-              </div>
-            </td>
-          </tr>
-        ))}
-        {rows.length === 0 && (
-          <tr><td colSpan={cols.length + 1} className="px-4 py-10 text-center text-slate-400 text-sm">No records found.</td></tr>
-        )}
-      </tbody>
-    </table>
-  </div>
-);
+const Table = (props) => <DataTable {...props} />;
 
 // ── Section Header ─────────────────────────────────────────────────────────
-const SHead = ({ title, sub, onAdd, search, onSearch }) => (
-  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-    <div>
-      <h2 style={{ fontFamily: "'Playfair Display',serif", color: C.navy, fontSize: 22, fontWeight: 700 }}>{title}</h2>
-      {sub && <p className="text-xs mt-0.5" style={{ color: "#64748B" }}>{sub}</p>}
-    </div>
-    <div className="flex items-center gap-2">
-      {onSearch !== undefined && (
-        <div className="relative">
-          <Icon d={Icons.search} size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input value={search} onChange={(e) => onSearch(e.target.value)} placeholder="Search…"
-            className="pl-8 pr-3 py-1.5 text-sm rounded-lg border outline-none"
-            style={{ borderColor: C.border, background: C.white, color: C.navy, width: 165 }} />
-        </div>
-      )}
-      {onAdd && (
-        <button onClick={onAdd} className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white hover:opacity-90 active:scale-95 transition-all" style={{ background: C.primary }}>
-          <Icon d={Icons.plus} size={14} className="text-white" />Add New
-        </button>
-      )}
-    </div>
-  </div>
-);
+const SHead = (props) => <SectionHeader {...props} />;
 
 // ═══════════════════════════════════════════════════════════════════════════
 // SECTION COMPONENTS
@@ -486,6 +421,7 @@ const SHead = ({ title, sub, onAdd, search, onSearch }) => (
 
 // ── Announcements (UPDATED: adds admin-defined expiry with date + time) ────
 function AnnouncementsSection({ role, token }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, add, update, remove } = useAnnouncements();
   const [modal, setModal] = useState(null);
   const [search, setSearch] = useState("");
@@ -519,7 +455,7 @@ function AnnouncementsSection({ role, token }) {
     try {
       const result = modal === "add" ? await add(form) : await update({ ...form, id: modal.id });
       if (result?.ok) setModal(null);
-      else alert(result?.error || "The change could not be saved.");
+      else toast(result?.error || "The change could not be saved.", "error");
     } finally { setSaving(false); }
   };
 
@@ -544,7 +480,7 @@ function AnnouncementsSection({ role, token }) {
         ]}
         rows={filtered}
         onEdit={openEdit}
-        onDelete={role !== "editor" ? remove : null}
+        onDelete={role !== "editor" ? async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } } : null}
       />
       {modal && (
         <Modal title={modal === "add" ? "New Announcement" : "Edit Announcement"} onClose={() => setModal(null)}>
@@ -588,6 +524,7 @@ function AnnouncementsSection({ role, token }) {
 
 // ── Events ─────────────────────────────────────────────────────────────────
 function EventsSection({ role, token }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, add, update, remove } = useEvents();
   const [modal, setModal] = useState(null);
   const [search, setSearch] = useState("");
@@ -595,14 +532,14 @@ function EventsSection({ role, token }) {
   const [form, setForm] = useState(blank);
   const f = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
   const filtered = items.filter((x) => x.title.toLowerCase().includes(search.toLowerCase()));
-  const save = () => saveAndClose({ modal, form, add, update, setModal });
+  const save = () => saveAndClose({ modal, form, add, update, setModal, toast });
 
   return (
     <div>
       <SHead title="Events" sub={`${items.length} events`} onAdd={() => { setForm(blank); setModal("add"); }} search={search} onSearch={setSearch} />
       <Table
         cols={[{ key: "title", label: "Title", clip: true }, { key: "date", label: "Date" }, { key: "time", label: "Time" }, { key: "venue", label: "Venue" }, { key: "status", label: "Status" }]}
-        rows={filtered} onEdit={(r) => { setForm({ ...r }); setModal(r); }} onDelete={role !== "editor" ? remove : null}
+        rows={filtered} onEdit={(r) => { setForm({ ...r }); setModal(r); }} onDelete={role !== "editor" ? async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } } : null}
       />
       {modal && (
         <Modal title={modal === "add" ? "Create Event" : "Edit Event"} onClose={() => setModal(null)}>
@@ -646,6 +583,7 @@ function EventsSection({ role, token }) {
 
 // ── Journals ───────────────────────────────────────────────────────────────
 function JournalsSection({ role }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, add, update, remove } = useJournals();
   const [modal, setModal] = useState(null);
   const [search, setSearch] = useState("");
@@ -658,7 +596,7 @@ function JournalsSection({ role }) {
   const save = async () => {
     setSaving(true);
     try {
-      const result = await saveAndClose({ modal, form, add, update, setModal });
+      const result = await saveAndClose({ modal, form, add, update, setModal, toast });
       if (result?.ok) setForm(blank);
     } finally { setSaving(false); }
   };
@@ -668,7 +606,7 @@ function JournalsSection({ role }) {
       <SHead title="Journals & Articles" sub={`${items.length} entries`} onAdd={() => { setForm(blank); setModal("add"); }} search={search} onSearch={setSearch} />
       <Table
         cols={[{ key: "title", label: "Title", clip: true }, { key: "author", label: "Author" }, { key: "category", label: "Category" }, { key: "date", label: "Date" }, { key: "status", label: "Status" }]}
-        rows={filtered} onEdit={(r) => { setForm({ ...r }); setModal(r); }} onDelete={role !== "editor" ? remove : null}
+        rows={filtered} onEdit={(r) => { setForm({ ...r }); setModal(r); }} onDelete={role !== "editor" ? async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } } : null}
       />
       {modal && (
         <Modal title={modal === "add" ? "Add Article" : "Edit Article"} onClose={() => setModal(null)}>
@@ -690,6 +628,7 @@ function JournalsSection({ role }) {
 
 // ── Heroes ─────────────────────────────────────────────────────────────────
 function HeroesSection({ role, token }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, add, update, remove } = useHeroes();
   const [modal, setModal] = useState(null);
   const [search, setSearch] = useState("");
@@ -697,14 +636,14 @@ function HeroesSection({ role, token }) {
   const [form, setForm] = useState(blank);
   const f = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
   const filtered = items.filter((x) => x.name.toLowerCase().includes(search.toLowerCase()));
-  const save = () => saveAndClose({ modal, form, add, update, setModal });
+  const save = () => saveAndClose({ modal, form, add, update, setModal, toast });
 
   return (
     <div>
       <SHead title="Campus Heroes" sub={`${items.length} heroes`} onAdd={() => { setForm(blank); setModal("add"); }} search={search} onSearch={setSearch} />
       <Table
         cols={[{ key: "name", label: "Name" }, { key: "role", label: "Role", clip: true }, { key: "year", label: "Year" }, { key: "bio", label: "Bio", clip: true }, { key: "status", label: "Status" }]}
-        rows={filtered} onEdit={(r) => { setForm({ ...r }); setModal(r); }} onDelete={role !== "editor" ? remove : null}
+        rows={filtered} onEdit={(r) => { setForm({ ...r }); setModal(r); }} onDelete={role !== "editor" ? async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } } : null}
       />
       {modal && (
         <Modal title={modal === "add" ? "Add Hero" : "Edit Hero"} onClose={() => setModal(null)}>
@@ -733,6 +672,7 @@ function HeroesSection({ role, token }) {
 
 // ── Groups ─────────────────────────────────────────────────────────────────
 function GroupsSection({ role }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, add, update, remove } = useGroups();
   const [modal, setModal] = useState(null);
   const [search, setSearch] = useState("");
@@ -766,7 +706,7 @@ function GroupsSection({ role }) {
         ]}
         rows={filtered.map(g => ({ ...g, acceptingJoinsLabel: g.acceptingJoins === false ? 'Closed' : 'Open' }))}
         onEdit={(r) => { setForm({ ...r, schedule: r.schedule || [], acceptingJoins: r.acceptingJoins !== false }); setModal(r); }}
-        onDelete={role !== "editor" ? remove : null}
+        onDelete={role !== "editor" ? async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } } : null}
       />
       {modal && (
         <Modal title={modal === "add" ? "Create Group" : "Edit Group"} onClose={() => setModal(null)}>
@@ -826,6 +766,7 @@ function GroupsSection({ role }) {
 
 // ── Group Join Requests 
 function GroupRequestsSection() {
+  const { toast, confirm } = useAdminFeedback();
   const [requests, setRequests] = useState([]);
   const [loading, setLoading]   = useState(true);
   const [viewing, setViewing]   = useState(null);
@@ -853,10 +794,10 @@ function GroupRequestsSection() {
   const closeView = () => { setViewing(null); setReplyText(""); };
 
   const remove = async (id) => {
-    if (!confirm("Delete this join request?")) return;
+    if (!(await confirm({ title: "Delete Join Request", message: "Are you sure you want to permanently remove this group join request?", confirmLabel: "Delete Request" }))) return;
     const result = await requestJson(`${API}/api/groups/requests/${id}`, { method: "DELETE" });
     if (result.ok) load();
-    else alert(result.error || "Could not delete this request.");
+    else toast(result.error || "Could not delete this request.", "error");
   };
 
   const sendReply = async () => {
@@ -867,7 +808,7 @@ function GroupRequestsSection() {
         method: "POST",
         body: JSON.stringify({ message: replyText.trim() }),
       });
-      if (!result.ok) { alert(result.error || "Could not send the reply."); return; }
+      if (!result.ok) { toast(result.error || "Could not send the reply.", "error"); return; }
       await load();
       closeView();
     } finally {
@@ -896,7 +837,7 @@ function GroupRequestsSection() {
           status: r.status || "New",
           submittedAtLabel: r.submittedAt ? new Date(r.submittedAt).toLocaleDateString() : '—',
         }))}
-        onDelete={remove}
+        onDelete={async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } }}
         extra={(row) => (
           <button onClick={() => openView(row)} className="p-1.5 rounded-lg hover:bg-blue-100 transition-colors" title="View">
             <Icon d={Icons.eye} size={14} className="text-blue-500" />
@@ -1001,6 +942,7 @@ function GroupRequestsSection() {
 
 // ── Resources ──────────────────────────────────────────────────────────────
 function ResourcesSection({ role, token }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, add, update, remove } = useResources();
   const [modal, setModal] = useState(null);
   const [search, setSearch] = useState("");
@@ -1012,7 +954,7 @@ function ResourcesSection({ role, token }) {
   const save = async () => {
     const result = modal === "add" ? await add(form) : await update({ ...form, id: modal.id });
     if (result?.ok) { setModal(null); setForm(blank); }
-    else alert(result?.error || "The change could not be saved.");
+    else toast(result?.error || "The change could not be saved.", "error");
   };
 
   return (
@@ -1020,7 +962,7 @@ function ResourcesSection({ role, token }) {
       <SHead title="Resources" sub="Downloadable files & guides" onAdd={() => { setForm(blank); setModal("add"); }} search={search} onSearch={setSearch} />
       <Table
         cols={[{ key: "title", label: "Title", clip: true }, { key: "description", label: "Description", clip: true }, { key: "category", label: "Category" }, { key: "fileType", label: "Type" }, { key: "status", label: "Status" }]}
-        rows={filtered} onEdit={(r) => { setForm({ ...r }); setModal(r); }} onDelete={role !== "editor" ? remove : null}
+        rows={filtered} onEdit={(r) => { setForm({ ...r }); setModal(r); }} onDelete={role !== "editor" ? async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } } : null}
         extra={(r) => r.fileUrl ? (
           <a href={r.fileUrl} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg hover:bg-emerald-100 transition-colors" title="Download file">
             <Icon d={Icons.download} size={14} className="text-emerald-600" />
@@ -1063,6 +1005,7 @@ function ResourcesSection({ role, token }) {
 
 // ── Prayer Requests ────────────────────────────────────────────────────────
 function PrayerSection() {
+  const { toast, confirm } = useAdminFeedback();
   const { items, update, remove, load } = usePrayers();
   const [viewing, setViewing]       = useState(null);
   const [replyText, setReplyText]   = useState("");
@@ -1083,7 +1026,7 @@ function PrayerSection() {
     setSendingReply(true);
     try {
       const result = await requestJson(`${API}/api/prayers/${viewing.id}/reply`, { method: "POST", body: JSON.stringify({ message: replyText.trim() }) });
-      if (!result.ok) { alert(result.error || "Could not send the reply."); return; }
+      if (!result.ok) { toast(result.error || "Could not send the reply.", "error"); return; }
       await load(); closeView();
     } finally { setSendingReply(false); }
   };
@@ -1094,7 +1037,7 @@ function PrayerSection() {
       <Table
         cols={[{ key: "name", label: "From" }, { key: "email", label: "Email", clip: true }, { key: "request", label: "Request", clip: true }, { key: "date", label: "Date" }, { key: "status", label: "Status" }]}
         rows={filtered.map((r) => ({ ...r, email: r.email || "—" }))}
-        onDelete={remove}
+        onDelete={async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } }}
         extra={(row) => (<>
           <button onClick={() => update({ ...row, status: row.status === "Unread" ? "Prayed" : "Unread" })} className="p-1.5 rounded-lg hover:bg-emerald-100 transition-colors" title="Toggle Prayed">
             <Icon d={Icons.check} size={14} className={row.status === "Prayed" ? "text-emerald-600" : "text-slate-300"} />
@@ -1150,6 +1093,7 @@ function PrayerSection() {
 
 // ── Contact Inbox ──────────────────────────────────────────────────────────
 function ContactSection({ role }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, update, remove, load } = useContacts();
   const [viewing, setViewing]       = useState(null);
   const [replyText, setReplyText]   = useState("");
@@ -1170,7 +1114,7 @@ function ContactSection({ role }) {
     setSendingReply(true);
     try {
       const result = await requestJson(`${API}/api/contacts/${viewing.id}/reply`, { method: "POST", body: JSON.stringify({ reply: replyText.trim() }) });
-      if (!result.ok) { alert(result.error || "Could not send the reply."); return; }
+      if (!result.ok) { toast(result.error || "Could not send the reply.", "error"); return; }
       await load(); closeView();
     } finally { setSendingReply(false); }
   };
@@ -1181,7 +1125,7 @@ function ContactSection({ role }) {
       <Table
         cols={[{ key: "name", label: "From" }, { key: "email", label: "Email", clip: true }, { key: "subject", label: "Subject", clip: true }, { key: "date", label: "Date" }, { key: "status", label: "Status" }]}
         rows={filtered.map((r) => ({ ...r, email: r.email || "—" }))}
-        onDelete={role !== "editor" ? remove : null}
+        onDelete={role !== "editor" ? async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } } : null}
         extra={(row) => (
           <button onClick={() => openMsg(row)} className="p-1.5 rounded-lg hover:bg-blue-100 transition-colors" title="View">
             <Icon d={Icons.eye} size={14} className="text-blue-500" />
@@ -1234,6 +1178,7 @@ function ContactSection({ role }) {
 
 // ── About Editor ───────────────────────────────────────────────────────────
 function AboutSection() {
+  const { toast, confirm } = useAdminFeedback();
   const { about, setAbout } = useAbout();
   return <AboutEditor key={JSON.stringify(about || {})} about={about} setAbout={setAbout} />;
 }
@@ -1244,7 +1189,7 @@ function AboutEditor({ about, setAbout }) {
   const f = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
   const save = async () => {
     const result = await setAbout(form);
-    if (!result?.ok) { alert(result?.error || "The about page could not be saved."); return; }
+    if (!result?.ok) { toast(result?.error || "The about page could not be saved.", "error"); return; }
     setSaved(true); setTimeout(() => setSaved(false), 2500);
   };
 
@@ -1283,6 +1228,7 @@ function AboutEditor({ about, setAbout }) {
 
 // ── Users Management ───────────────────────────────────────────────────────
 function UsersSection({ token }) {
+  const { toast, confirm } = useAdminFeedback();
   const [users, setUsers]   = useState([]);
   const [loading, setLoading] = useState(true);
   const [modal, setModal]   = useState(null);
@@ -1302,29 +1248,29 @@ function UsersSection({ token }) {
   const handleInvite = async () => {
     if (!form.email || !form.role) return;
     const res = await fetch(`${API}/api/users/invite`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(form) });
-    if (res.ok) { setModal(null); fetchUsers(); alert('Invitation sent successfully.'); }
-    else { const err = await res.json().catch(() => ({})); alert(err.error || "Invitation failed"); }
+    if (res.ok) { setModal(null); fetchUsers(); toast("Invitation sent! Status will remain Pending Invite until they sign in."); }
+    else { const err = await res.json().catch(() => ({})); toast(err.error || "Invitation failed", "error"); }
   };
 
   const handleRoleChange = async (uid, newRole) => {
-    if (!confirm(`Change role to ${newRole}?`)) return;
+    if (!(await confirm({ title: "Change Administrator Role", message: `Update this user's access level to ${newRole.replace(/_/g, " ")}?`, confirmLabel: "Update Role", tone: "primary" }))) return;
     const res = await fetch(`${API}/api/users/${uid}/role`, { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ role: newRole }) });
     if (res.ok) { fetchUsers(); setModal(null); }
-    else { const err = await res.json().catch(() => ({})); alert(err.error || "Failed to change role"); }
+    else { const err = await res.json().catch(() => ({})); toast(err.error || "Failed to change role", "error"); }
   };
 
   const handleStatus = async (uid, active) => {
-    if (!confirm(`Are you sure you want to ${active ? "activate" : "deactivate"} this user?`)) return;
+    if (!(await confirm({ title: active ? "Activate Account" : "Deactivate Account", message: `Are you sure you want to ${active ? "restore portal access for" : "suspend portal access for"} this administrator?`, confirmLabel: active ? "Activate" : "Deactivate", tone: active ? "primary" : "danger" }))) return;
     const res = await fetch(`${API}/api/users/${uid}/status`, { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ active }) });
     if (res.ok) fetchUsers();
-    else { const err = await res.json().catch(() => ({})); alert(err.error || "Status update failed"); }
+    else { const err = await res.json().catch(() => ({})); toast(err.error || "Status update failed", "error"); }
   };
 
   const handleDelete = async (uid) => {
-    if (!confirm("Permanently delete this user?")) return;
+    if (!(await confirm({ title: "Delete Administrator", message: "Permanently delete this administrator from both Firebase Auth and the Admin Portal? This cannot be undone.", confirmLabel: "Delete User" }))) return;
     const res = await fetch(`${API}/api/users/${uid}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
     if (res.ok) fetchUsers();
-    else { const err = await res.json().catch(() => ({})); alert(err.error || "Delete failed"); }
+    else { const err = await res.json().catch(() => ({})); toast(err.error || "Delete failed", "error"); }
   };
 
   if (loading) return <div className="p-8 text-center text-slate-400">Loading users...</div>;
@@ -1344,11 +1290,11 @@ function UsersSection({ token }) {
             <Icon d={row.active !== "Inactive" ? Icons.close : Icons.check} size={14} />
           </button>
           <button onClick={async () => {
-            if (!confirm(`Send password reset email to ${row.email}?`)) return;
+            if (!(await confirm({ title: "Send Password Reset", message: `Send a direct password reset link to ${row.email}?`, confirmLabel: "Send Reset Link", tone: "primary" }))) return;
             const res = await fetch(`${API}/api/users/${row.uid}/reset-password`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
             const data = await res.json().catch(() => ({}));
-            if (res.ok) alert(`Reset email sent to ${row.email}`);
-            else alert(data.error || 'Failed to send reset email');
+            if (res.ok) toast(`Password reset link sent to ${row.email}`);
+            else toast(data.error || "Failed to send reset email", "error");
           }} className="p-1.5 rounded-lg hover:bg-blue-100" title="Send password reset email">
             <Icon d={Icons.reset} size={14} className="text-blue-500" />
           </button>
@@ -1435,12 +1381,13 @@ function OverviewSection({ setSection, role }) {
 
 // ── Banners ────────────────────────────────────────────────────────────────
 function BannersSection({ token }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, add, update, remove } = useBanners();
   const [modal, setModal] = useState(null);
   const blank = { caption: '', status: 'Active', order: items.length + 1, image: '' };
   const [form, setForm]   = useState(blank);
   const f = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
-  const save = () => saveAndClose({ modal, form, add, update, setModal });
+  const save = () => saveAndClose({ modal, form, add, update, setModal, toast });
 
   return (
     <div>
@@ -1453,7 +1400,7 @@ function BannersSection({ token }) {
           image: r.image ? <img src={r.image} alt="slide" className="w-16 h-10 object-cover rounded" /> : <span className="text-xs text-slate-400">No image</span>,
         }))}
         onEdit={(r) => { setForm({ ...r }); setModal(r); }}
-        onDelete={remove}
+        onDelete={async (id, row) => { if (await confirm({ title: "Delete Record", message: `Permanently delete "${row?.title || row?.name || "this item"}"? This action cannot be undone.`, confirmLabel: "Delete" })) { const r = await remove(id); if (r?.ok) toast("Deleted successfully."); else toast(r?.error || "Delete failed.", "error"); } }}
       />
       {modal && (
         <Modal title={modal === 'add' ? 'Add Banner Slide' : 'Edit Banner Slide'} onClose={() => setModal(null)}>
@@ -1483,7 +1430,7 @@ function BannersSection({ token }) {
 // ═══════════════════════════════════════════════════════════════════════════
 // ROOT ADMIN PAGE
 // ═══════════════════════════════════════════════════════════════════════════
-export default function AdminPage() {
+function AdminPortalContent() {
   const router = useRouter();
   const { user, token, loading, login, logout, unauthorized } = useAdminAuth();
   const [section, setSection]   = useState("overview");
@@ -1522,50 +1469,50 @@ export default function AdminPage() {
   const unreadContacts = contacts.filter(x => x.status === "Unread").length;
   const totalUnread    = unreadPrayers + unreadContacts;
 
-  const nav = useMemo(() => {
+    const nav = useMemo(() => {
     const isSecretary = user?.role === 'secretary';
     if (isSecretary) {
       return [
-        { key: "student-registrations", label: "Student Registrations", icon: Icons.users },
-        { key: "members-register",      label: "Members Register",      icon: Icons.journals },
-        { key: "minutes",               label: "Meeting Minutes",       icon: Icons.about },
+        { key: "student-registrations", label: "Student Registrations", icon: Icons.register, group: "Governance" },
+        { key: "members-register",      label: "Members Register",      icon: Icons.users,    group: "Governance" },
+        { key: "minutes",               label: "Meeting Minutes",       icon: Icons.minutes,  group: "Governance" },
       ];
     }
- 
+
     const isProgramming = user?.role === 'programming_committee';
     if (isProgramming) {
       return [
-        { key: "programming", label: "Programming Workspace", icon: Icons.programming },
+        { key: "programming", label: "Programming Workspace", icon: Icons.programming, group: "Planning" },
       ];
     }
- 
+
     const base = [
-      { key: "overview",      label: "Overview",       icon: Icons.dashboard },
-      { key: "announcements", label: "Announcements",  icon: Icons.announce  },
-      { key: "events",        label: "Events",         icon: Icons.events    },
-      { key: "journals",      label: "Journals",       icon: Icons.journals  },
-      { key: "media",         label: "Media",          icon: Icons.media     },
-      { key: "heroes",        label: "Heroes",         icon: Icons.heroes    },
-      { key: "banners",       label: "Banner Slides",  icon: Icons.media     },
-      { key: "groups",        label: "Groups",         icon: Icons.groups, divider: true },
-      ...(user?.role !== 'editor' ? [{ key: "group-requests", label: "Group Requests", icon: Icons.users, badge: 0 }] : []),
-      { key: "resources",     label: "Resources",      icon: Icons.resources },
+      { key: "overview",      label: "Overview",       icon: Icons.dashboard, group: "Overview" },
+      { key: "announcements", label: "Announcements",  icon: Icons.announce,  group: "Content Studio" },
+      { key: "events",        label: "Events",         icon: Icons.events,    group: "Content Studio" },
+      { key: "journals",      label: "Journals",       icon: Icons.journals,  group: "Content Studio" },
+      { key: "media",         label: "Media Library",  icon: Icons.media,     group: "Content Studio" },
+      { key: "heroes",        label: "Honoured Heroes",icon: Icons.heroes,    group: "Content Studio" },
+      { key: "banners",       label: "Banner Slides",  icon: Icons.heroes,    group: "Content Studio" },
+      { key: "resources",     label: "Resources",      icon: Icons.resources, group: "Content Studio" },
+      { key: "about",         label: "About Page",     icon: Icons.about,     group: "Content Studio" },
+      { key: "groups",        label: "Groups & Bands", icon: Icons.groups,    group: "Community & Inbox" },
+      ...(user?.role !== 'editor' ? [{ key: "group-requests", label: "Group Requests", icon: Icons.inbox, badge: 0, group: "Community & Inbox" }] : []),
     ];
     if (user?.role !== 'editor') {
       base.push(
-        { key: "prayer",  label: "Prayer Requests",      icon: Icons.prayer,  badge: unreadPrayers  },
-        { key: "contact", label: "Contact Inbox",         icon: Icons.contact, badge: unreadContacts, divider: true },
-        { key: "student-registrations", label: "Student Registrations", icon: Icons.users    },
-        { key: "members-register",      label: "Members Register",      icon: Icons.journals },
-        { key: "minutes",               label: "Meeting Minutes",       icon: Icons.about    },
-        { key: "programming",           label: "Programming Workspace", icon: Icons.programming },
+        { key: "prayer",  label: "Prayer Requests",      icon: Icons.prayer,  badge: unreadPrayers,  group: "Community & Inbox" },
+        { key: "contact", label: "Contact Inbox",         icon: Icons.contact, badge: unreadContacts, group: "Community & Inbox" },
+        { key: "student-registrations", label: "Student Registrations", icon: Icons.register,    group: "Governance & Planning" },
+        { key: "members-register",      label: "Members Register",      icon: Icons.users,       group: "Governance & Planning" },
+        { key: "minutes",               label: "Meeting Minutes",       icon: Icons.minutes,     group: "Governance & Planning" },
+        { key: "programming",           label: "Programming Workspace", icon: Icons.programming, group: "Governance & Planning" },
       );
     }
-    base.push({ key: "about", label: "About Editor", icon: Icons.about });
     if (user?.role === "super_admin") {
       base.push(
-        { key: "users", label: "Manage Users", icon: Icons.users, divider: true },
-        { key: "activity-logs", label: "Activity Logs", icon: Icons.about }
+        { key: "users",         label: "Manage Users",  icon: Icons.shield, group: "Administration" },
+        { key: "activity-logs", label: "Activity Logs", icon: Icons.logs,   group: "Administration" }
       );
     }
     return base;
@@ -1646,11 +1593,17 @@ export default function AdminPage() {
         </div>
 
         <nav className="flex-1 py-2 overflow-y-auto overflow-x-hidden">
-          {nav.map((item) => {
+          {nav.map((item, idx) => {
             const active = section === item.key;
+            const prevGroup = idx > 0 ? nav[idx - 1].group : null;
+            const showGroup = item.group && item.group !== prevGroup;
             return (
-    <div key={item.key}>
-                {item.divider && <div className="my-1.5 mx-3 border-t" style={{ borderColor: "rgba(255,255,255,0.07)" }} />}
+              <div key={item.key}>
+                {showGroup && (
+                  open
+                    ? <div className="px-4 pt-3.5 pb-1 text-[10px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.34)" }}>{item.group}</div>
+                    : idx > 0 && <div className="my-2 mx-3 border-t" style={{ borderColor: "rgba(255,255,255,0.08)" }} />
+                )}
                 <button
                   onClick={() => { setSection(item.key); if (isMobile) setOpen(false); }}
                   className="w-full flex items-center gap-2.5 px-3 py-2 transition-all relative text-left"
@@ -1680,7 +1633,7 @@ export default function AdminPage() {
         <div className="px-3 py-3.5 border-t flex-shrink-0" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: C.primary }}>
-              <span style={{ color: "white", fontSize: 12, fontWeight: 700 }}>A</span>
+              <span style={{ color: "white", fontSize: 12, fontWeight: 700 }}>{(user?.displayName || user?.email || "A").charAt(0).toUpperCase()}</span>
             </div>
             {open && (<>
               <div className="flex-1 min-w-0">
@@ -1714,11 +1667,23 @@ export default function AdminPage() {
                 <span className="text-xs" style={{ color: "#EF4444" }}>{totalUnread} unread</span>
               </div>
             )}
-            <span className="text-xs hidden sm:inline" style={{ color: "#64748B" }}>Leaders' Control Panel</span>
+            <StatusBadge text={user?.role} />
+            <a href="/dashboard" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white hover:bg-slate-50 transition-colors" style={{ borderColor: C.border, color: C.navy }}>
+              View Live Site <Icon d={Icons.external} size={12} />
+            </a>
           </div>
         </header>
         <main id="main-content" className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">{sectionMap[section]}</main>
       </div>
     </div>
+  );
+}
+
+
+export default function AdminPage() {
+  return (
+    <AdminFeedbackProvider>
+      <AdminPortalContent />
+    </AdminFeedbackProvider>
   );
 }

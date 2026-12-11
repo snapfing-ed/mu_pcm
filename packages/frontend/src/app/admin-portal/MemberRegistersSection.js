@@ -1,8 +1,10 @@
+import { useAdminFeedback } from './AdminUI';
 import { useState, useEffect, useCallback } from 'react';
 
 const API = process.env.NEXT_PUBLIC_API_URL || '';
 
 export default function MembersRegisterSection({ token }) {
+  const { toast, confirm } = useAdminFeedback();
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -121,14 +123,14 @@ export default function MembersRegisterSection({ token }) {
                       onClick={async () => {
                         const freeze = !m.frozen;
                         const action = freeze ? 'freeze' : 'unfreeze';
-                        if (!confirm(`${action.charAt(0).toUpperCase() + action.slice(1)} ${m.name}?`)) return;
+                        if (!(await confirm({ title: `${action.charAt(0).toUpperCase() + action.slice(1)} Member`, message: `Are you sure you want to ${action} ${m.name}?`, confirmLabel: action.charAt(0).toUpperCase() + action.slice(1), tone: freeze ? 'danger' : 'primary' }))) return;
                         const res = await fetch(`${API}/api/students/${m.id}/freeze`, {
                           method: 'PATCH',
                           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
                           body: JSON.stringify({ disabled: freeze }),
                         });
-                        if (res.ok) load();
-                        else { const d = await res.json().catch(() => ({})); alert(d.error || 'Failed'); }
+                        if (res.ok) { toast(`Member ${freeze ? 'frozen' : 'unfrozen'}.`); load(); }
+                        else { const d = await res.json().catch(() => ({})); toast(d.error || 'Action failed', 'error'); }
                       }}
                       className="text-xs font-semibold hover:underline"
                       style={{ color: m.frozen ? '#059669' : '#F59E0B' }}
@@ -139,12 +141,12 @@ export default function MembersRegisterSection({ token }) {
                     {/* Delete */}
                     <button
                       onClick={async () => {
-                        if (!confirm(`Permanently delete ${m.name}? This cannot be undone.`)) return;
+                        if (!(await confirm({ title: 'Delete Member Record', message: `Permanently delete ${m.name}? This cannot be undone.`, confirmLabel: 'Delete Member' }))) return;
                         const res = await fetch(`${API}/api/students/${m.id}`, {
                           method: 'DELETE',
                           headers: { Authorization: `Bearer ${token}` },
                         });
-                        if (res.ok) load();
+                        if (res.ok) { toast('Member record deleted.'); load(); }
                         else { const d = await res.json().catch(() => ({})); alert(d.error || 'Failed'); }
                       }}
                       className="text-xs font-semibold text-red-500 hover:underline"

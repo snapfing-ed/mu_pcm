@@ -1,4 +1,5 @@
 'use client';
+import { useAdminFeedback } from './AdminUI';
 
 import { useState } from 'react';
 import { useProgramming, useEvents } from '../context/DataContext';
@@ -40,6 +41,7 @@ function emptyRow() {
 }
 
 export default function ProgrammingSection({ token }) {
+  const { confirm } = useAdminFeedback();
   const { items, add, update, remove } = useProgramming();
   const { add: addEvent } = useEvents();
 
@@ -68,7 +70,7 @@ export default function ProgrammingSection({ token }) {
   };
 
   const removePlan = async (id) => {
-    if (!confirm('Delete this plan? This cannot be undone.')) return;
+    if (!(await confirm({ title: 'Delete Programming Plan', message: 'Delete this programming plan? This cannot be undone.', confirmLabel: 'Delete Plan' }))) return;
     const result = await remove(id);
     if (result?.ok) showToast('Plan deleted');
     else showToast(result?.error || 'Could not delete.', false);
@@ -85,7 +87,7 @@ export default function ProgrammingSection({ token }) {
   // ── Promote a draft row to a real public Event ───────────────────────
   const promoteRow = async (plan, row) => {
     if (!row.date) { showToast('Set a date on this row before promoting it.', false); return; }
-    if (!confirm(`Create a public Event for "${row.band}" on ${row.date}?`)) return;
+    if (!(await confirm({ title: 'Publish to Events', message: `Create a public Event for "${row.band}" on ${row.date}?`, confirmLabel: 'Create Event', tone: 'primary' }))) return;
     setPromoting(row.id);
     try {
       const result = await addEvent({

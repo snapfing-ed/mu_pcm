@@ -1,4 +1,5 @@
 'use client';
+import { useAdminFeedback } from './AdminUI';
 import { useState, useEffect, useCallback } from 'react';
 
 const API = process.env.NEXT_PUBLIC_API_URL || '';
@@ -66,6 +67,7 @@ function DetailRow({ label, value }) {
 // MAIN COMPONENT
 // ═══════════════════════════════════════════════════════════════════════════
 export default function StudentRegistrationsSection({ token }) {
+  const { confirm } = useAdminFeedback();
   const [students,  setStudents]  = useState([]);
   const [loading,   setLoading]   = useState(true);
   const [selected,  setSelected]  = useState(null);   // student in detail modal
@@ -107,7 +109,7 @@ export default function StudentRegistrationsSection({ token }) {
 
   // ── Approve ───────────────────────────────────────────────────────────────
   const approve = async (student) => {
-    if (!confirm(`Approve ${student.name}? They will receive a welcome email and can log in immediately.`)) return;
+    if (!(await confirm({ title: 'Approve Registration', message: `Approve ${student.name}? They will receive a welcome email and can log in immediately.`, confirmLabel: 'Approve Student', tone: 'primary' }))) return;
     setActing(student.id);
     try {
       const res  = await fetch(`${API}/api/students/${student.id}/approve`, {
@@ -130,7 +132,7 @@ export default function StudentRegistrationsSection({ token }) {
 
   // ── Reject / delete ───────────────────────────────────────────────────────
   const reject = async (student) => {
-    if (!confirm(`Permanently reject and delete ${student.name}? This cannot be undone.`)) return;
+    if (!(await confirm({ title: 'Reject Registration', message: `Permanently reject and delete ${student.name}? This cannot be undone.`, confirmLabel: 'Reject & Delete' }))) return;
     setActing(student.id);
     try {
       const res  = await fetch(`${API}/api/students/${student.id}`, {

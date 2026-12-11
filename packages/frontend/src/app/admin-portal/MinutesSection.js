@@ -1,3 +1,4 @@
+import { useAdminFeedback } from './AdminUI';
 import { useState, useEffect, useCallback } from 'react';
 import FileUpload from '@/app/ui/FileUpload';
 import { downloadMinutesText, downloadMinutesPDF } from '@/app/utils/exportMinutes';
@@ -18,6 +19,7 @@ const inputStyle = {
 };
 
 export default function MinutesSection({ token }) {
+  const { toast, confirm } = useAdminFeedback();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(null);
@@ -60,7 +62,7 @@ export default function MinutesSection({ token }) {
         await load();
       } else {
         const data = await res.json().catch(() => ({}));
-        alert(data?.error || 'Failed to save');
+        toast(data?.error || 'Failed to save minutes', 'error');
       }
     } finally {
       setSaving(false);
@@ -69,7 +71,7 @@ export default function MinutesSection({ token }) {
 
   const handleDelete = async () => {
     if (modal === 'add' || !modal?.id) return;
-    if (!confirm(`Permanently delete "${modal.title || 'these minutes'}"? This cannot be undone.`)) return;
+    if (!(await confirm({ title: 'Delete Meeting Minutes', message: `Permanently delete "${modal.title || 'these minutes'}"? This cannot be undone.`, confirmLabel: 'Delete Minutes' }))) return;
     setDeleting(true);
     try {
       const res = await fetch(`${API}/api/minutes/${modal.id}`, {
@@ -81,7 +83,7 @@ export default function MinutesSection({ token }) {
         await load();
       } else {
         const data = await res.json().catch(() => ({}));
-        alert(data?.error || 'Failed to delete');
+        toast(data?.error || 'Failed to delete minutes', 'error');
       }
     } finally {
       setDeleting(false);

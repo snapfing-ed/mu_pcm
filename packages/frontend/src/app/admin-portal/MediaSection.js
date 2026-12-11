@@ -1,4 +1,5 @@
 'use client';
+import { useAdminFeedback } from './AdminUI';
 
 import { useState } from 'react';
 import { useMedia } from '../context/DataContext';
@@ -254,6 +255,7 @@ function BulkUploadModal({ token, onClose, onComplete }) {
 
 // ── Main section ─────────────────────────────────────────────────────────
 export default function MediaSection({ role, token }) {
+  const { toast, confirm } = useAdminFeedback();
   const { items, add, update, remove, load } = useMedia();
   const [modal, setModal] = useState(null);
   const [bulkOpen, setBulkOpen] = useState(false);
@@ -273,7 +275,7 @@ export default function MediaSection({ role, token }) {
     try {
       const result = modal === 'add' ? await add(form) : await update({ ...form, id: modal.id });
       if (result?.ok) setModal(null);
-      else alert(result?.error || 'The change could not be saved.');
+      else toast(result?.error || 'The change could not be saved.', 'error');
     } finally {
       setSaving(false);
     }
