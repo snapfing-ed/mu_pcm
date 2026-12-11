@@ -1349,7 +1349,7 @@ function UsersSection({ token }) {
         </>)}
       />
 
-      // Invitation and role change modals
+      
       {modal === "invite" && (
         <Modal title="Invite New Admin" onClose={() => setModal(null)}>
           <Field label="Email"><Input type="email" value={form.email} onChange={(e) => setForm(f => ({ ...f, email: e.target.value }))} placeholder="user@example.com" /></Field>
