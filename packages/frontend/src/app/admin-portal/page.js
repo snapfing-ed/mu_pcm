@@ -1333,14 +1333,14 @@ function UsersSection({ token }) {
       <SHead title="Manage Administrators" sub={`${users.length} admin users`} onAdd={() => { setForm({ email: "", displayName: "", role: "editor" }); setModal("invite"); }} />
       <Table
         cols={[{ key: "email", label: "Email" }, { key: "displayName", label: "Name" }, { key: "role", label: "Role" }, { key: "active", label: "Active" }, { key: "createdAt", label: "Added" }]}
-        rows={users.map(u => ({ ...u, active: u.active ? "Active" : "Inactive", createdAt: u.createdAt?.slice(0,10) || "" }))}
+        rows={users.map(u => ({ ...u, active: !u.active ? "Inactive" : !u.lastLogin ? "Pending Invite" : "Active", createdAt: u.createdAt?.slice(0,10) || "" }))}
         onDelete={(id) => handleDelete(id)}
         extra={(row) => (<>
           <button onClick={() => setModal({ uid: row.uid, currentRole: row.role })} className="p-1.5 rounded-lg hover:bg-blue-100" title="Change role">
             <Icon d={Icons.edit} size={14} className="text-blue-600" />
           </button>
-          <button onClick={() => handleStatus(row.uid, row.active === "Active" ? false : true)} className={`p-1.5 rounded-lg hover:bg-amber-100 ${row.active === "Active" ? "text-red-500" : "text-emerald-600"}`} title={row.active === "Active" ? "Deactivate" : "Activate"}>
-            <Icon d={row.active === "Active" ? Icons.close : Icons.check} size={14} />
+          <button onClick={() => handleStatus(row.uid, row.active === "Inactive" ? true : false)} className={`p-1.5 rounded-lg hover:bg-amber-100 ${row.active !== "Inactive" ? "text-red-500" : "text-emerald-600"}`} title={row.active !== "Inactive" ? "Deactivate" : "Activate"}>
+            <Icon d={row.active !== "Inactive" ? Icons.close : Icons.check} size={14} />
           </button>
           <button onClick={async () => {
             if (!confirm(`Send password reset email to ${row.email}?`)) return;
