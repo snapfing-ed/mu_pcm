@@ -10,7 +10,7 @@ const CATEGORIES = ['All', 'Academic', 'Spiritual Growth', 'Personal Development
 
 const CAT_COLORS = {
   'Academic':            { bg: 'rgba(46,109,231,0.08)',  text: '#2E6DE7'  },
-  'Spiritual Growth':    { bg: 'rgba(124,58,237,0.08)', text: '#7C3AED'  },
+  'Spiritual Growth':    { bg: 'rgba(46, 109, 231,0.08)', text: '#2E6DE7'  },
   'Personal Development':{ bg: 'rgba(15,42,74,0.08)',   text: '#0F2A4A'  },
   'Community':           { bg: 'rgba(5,150,105,0.08)',  text: '#059669'  },
 };
@@ -32,11 +32,11 @@ function fmtDate(dateStr) {
 function JournalCard({ journal, idx, onRead }) {
   const { title, author, category, date, body } = journal;
   const colors = CAT_COLORS[category] || { bg: 'rgba(46,109,231,0.08)', text: '#2E6DE7' };
-  const accent = idx % 2 === 0 ? '#2E6DE7' : '#7C3AED';
+  const accent = idx % 2 === 0 ? '#2E6DE7' : '#2E6DE7';
 
   return (
     <div className="rounded-xl p-6 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: `3px solid ${accent}` }}>
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
 
       <div className="flex items-start justify-between gap-3">
         <span className="text-[10px] font-bold px-2.5 py-1 rounded-full"

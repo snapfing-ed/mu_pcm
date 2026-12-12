@@ -104,8 +104,8 @@ function mediaKind(item) {
 
 function MediaCard({ item, idx, onPlay }) {
   const { title, type, presenter, date } = item;
-  const accent   = idx % 2 === 0 ? '#2E6DE7' : '#7C3AED';
-  const accentBg = idx % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(124,58,237,0.08)';
+  const accent   = idx % 2 === 0 ? '#2E6DE7' : '#2E6DE7';
+  const accentBg = idx % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(46, 109, 231,0.08)';
   const info = mediaKind(item);
   const [thumbIdx, setThumbIdx] = useState(0);
   const candidates = info.thumbCandidates || [];
@@ -293,7 +293,7 @@ function HighlightsGallery({ eventTitle, items, onPlay }) {
   return (
     <section className="mb-14">
       <div className="flex items-center gap-3 mb-5">
-        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full" style={{ background: 'rgba(124,58,237,0.1)', color: '#7C3AED' }}>HIGHLIGHTS</span>
+        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full" style={{ background: 'rgba(46, 109, 231,0.1)', color: '#2E6DE7' }}>HIGHLIGHTS</span>
         <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.2rem,2vw,1.6rem)', fontWeight: 700, color: '#0F2A4A' }}>{eventTitle}</h3>
         <span style={{ fontSize: 12, color: '#64748B' }}>{items.length} item{items.length !== 1 ? 's' : ''}</span>
       </div>

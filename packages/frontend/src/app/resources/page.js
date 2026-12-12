@@ -12,7 +12,7 @@ import Skeleton, { CardSkeleton } from '@/app/ui/Skeleton';
 const CATEGORIES = ['All', 'Planning', 'Study', 'Spiritual', 'Health', 'General'];
 const CAT_COLORS = {
   Planning:  { bg: 'rgba(46,109,231,0.08)',  text: '#2E6DE7'  },
-  Study:     { bg: 'rgba(124,58,237,0.08)', text: '#7C3AED'  },
+  Study:     { bg: 'rgba(46, 109, 231,0.08)', text: '#2E6DE7'  },
   Spiritual: { bg: 'rgba(5,150,105,0.08)',  text: '#059669'  },
   Health:    { bg: 'rgba(239,68,68,0.08)',  text: '#EF4444'  },
   General:   { bg: 'rgba(15,42,74,0.08)',   text: '#0F2A4A'  },
@@ -20,12 +20,12 @@ const CAT_COLORS = {
 
 function ResourceCard({ resource, idx }) {
   const { title, description, category, fileType, fileUrl } = resource;
-  const accent = idx % 2 === 0 ? '#2E6DE7' : '#7C3AED';
+  const accent = idx % 2 === 0 ? '#2E6DE7' : '#2E6DE7';
   const catColors = CAT_COLORS[category] || CAT_COLORS.General;
-  const fileColor = { PDF: '#EF4444', DOCX: '#2E6DE7', XLSX: '#059669', Link: '#7C3AED' }[fileType] || '#64748B';
+  const fileColor = { PDF: '#EF4444', DOCX: '#2E6DE7', XLSX: '#059669', Link: '#2E6DE7' }[fileType] || '#64748B';
   return (
     <div className="rounded-xl p-6 flex gap-4 transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', borderLeft: `3px solid ${accent}` }}>
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
       <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={{ background: `${fileColor}18`, color: fileColor }}>
         <DocumentIcon className="w-5 h-5" />
       </div>

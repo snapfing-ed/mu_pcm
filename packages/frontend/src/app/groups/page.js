@@ -20,8 +20,8 @@ const CalIcon    = ({ c }) => <Ico c={c}><rect x="3" y="4" width="18" height="18
 const ChevronR   = ({ c }) => <Ico c={c}><path d="M9 18l6-6-6-6"/></Ico>;
 const LockIcon   = ({ c }) => <Ico c={c}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></Ico>;
 
-const ACCENT = (i) => i % 2 === 0 ? '#2E6DE7' : '#7C3AED';
-const ACCENT_BG = (i) => i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(124,58,237,0.08)';
+const ACCENT = (i) => i % 2 === 0 ? '#2E6DE7' : '#2E6DE7';
+const ACCENT_BG = (i) => i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(46, 109, 231,0.08)';
 
 // ── Normalize the "acceptingJoins" flag no matter what type it comes in as ──
 // Handles a real boolean false, the string "false"/"no"/"closed", or 0 — all
@@ -45,7 +45,7 @@ function GroupCard({ group, idx, onJoin }) {
 
   return (
     <div className="rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: `3px solid ${accent}` }}>
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
 
       <div className="p-6 flex flex-col gap-4 flex-1">
         {/* Header */}

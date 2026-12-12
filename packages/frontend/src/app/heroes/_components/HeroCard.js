@@ -40,9 +40,9 @@ export default function HeroCard({ hero }) {
         {badge && (
           <span className="self-start text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wide"
             style={{
-              background: isBlue ? "rgba(46,109,231,0.1)" : "rgba(124,58,237,0.1)",
-              color: isBlue ? "#2E6DE7" : "#7C3AED",
-              border: `1px solid ${isBlue ? "rgba(46,109,231,0.25)" : "rgba(124,58,237,0.25)"}`,
+              background: isBlue ? "rgba(46,109,231,0.1)" : "rgba(46, 109, 231,0.1)",
+              color: isBlue ? "#2E6DE7" : "#2E6DE7",
+              border: `1px solid ${isBlue ? "rgba(46,109,231,0.25)" : "rgba(46, 109, 231,0.25)"}`,
             }}>
             {badge.label}
           </span>

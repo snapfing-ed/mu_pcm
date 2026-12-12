@@ -44,7 +44,7 @@ const quickLinks = [
 ];
 
 // ── Accent colors cycle ────────────────────────────────────────────────────
-const ACCENTS = ['#2E6DE7', '#7C3AED', '#0F2A4A', '#059669', '#F59E0B'];
+const ACCENTS = ['#2E6DE7', '#2E6DE7', '#0F2A4A', '#059669', '#F59E0B'];
 
 // ── Format date ────────────────────────────────────────────────────────────
 function fmtDate(dateStr) {
@@ -87,7 +87,7 @@ function isImageUrl(url) {
 function VerseCard() {
   return (
     <div className="rounded-xl overflow-hidden flex flex-col h-full"
-      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: '3px solid #2E6DE7' }}>
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
       <div className="px-6 pt-5 pb-3 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(46,109,231,0.1)', color: '#2E6DE7' }}>
           <BookIcon c="w-4 h-4" />
@@ -120,7 +120,7 @@ function EventCard({ nextEvent }) {
   if (!nextEvent) {
     return (
       <div className="rounded-xl overflow-hidden flex flex-col h-full"
-        style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: '3px solid #0F2A4A' }}>
+        style={{ background: 'white', border: '1px solid #E2E8F7' }}>
         <div className="px-6 pt-5 pb-3 flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(15,42,74,0.08)', color: '#0F2A4A' }}>
             <CalIcon c="w-4 h-4" />
@@ -144,7 +144,7 @@ function EventCard({ nextEvent }) {
 
   return (
     <div className="rounded-xl overflow-hidden flex flex-col h-full"
-      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: '3px solid #0F2A4A' }}>
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
       <div className="px-6 pt-5 pb-3 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(15,42,74,0.08)', color: '#0F2A4A' }}>
           <CalIcon c="w-4 h-4" />
@@ -226,18 +226,18 @@ function EventCard({ nextEvent }) {
 function MembershipCard() {
   return (
     <div className="rounded-xl overflow-hidden flex flex-col h-full"
-      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: '3px solid #7C3AED' }}>
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
       <div className="px-6 pt-5 pb-3 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(124,58,237,0.1)', color: '#7C3AED' }}>
+        <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(46, 109, 231,0.1)', color: '#2E6DE7' }}>
           <CreditIcon c="w-4 h-4" />
         </div>
         <div>
-          <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', color: '#7C3AED' }} className="uppercase">Membership</p>
+          <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', color: '#2E6DE7' }} className="uppercase">Membership</p>
           <p style={{ fontSize: 11, color: '#64748B' }}>Semester contribution</p>
         </div>
       </div>
       <div className="flex-1 px-6 py-4 flex flex-col gap-3" style={{ borderTop: '1px solid #E2E8F7' }}>
-        <div className="flex items-start gap-2 rounded-xl p-3" style={{ background: 'rgba(124,58,237,0.06)', border: '1px solid rgba(124,58,237,0.15)' }}>
+        <div className="flex items-start gap-2 rounded-xl p-3" style={{ background: 'rgba(46, 109, 231,0.06)', border: '1px solid rgba(46, 109, 231,0.15)' }}>
           <AlertIcon />
           <p style={{ fontSize: 12, color: '#5b21b6', lineHeight: 1.55 }}>
             <strong>Due 31 March 2026.</strong> Keep your membership active to access all PCM events.
@@ -394,7 +394,7 @@ function WhatsHappeningSection() {
         return (
           <div key={item.id || idx}
             className="rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
-            style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: `3px solid ${item.accentColor}` }}>
+            style={{ background: 'white', border: '1px solid #E2E8F7' }}>
 
             {showImage && (
               <img
@@ -513,7 +513,7 @@ function StatsSection() {
         {items.map(({ value, suffix, label, Icon }, i) => (
           <div key={label} className="text-center">
             <div className="rounded-xl flex items-center justify-center mx-auto mb-4"
-              style={{ width: 52, height: 52, background: i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(124,58,237,0.08)', color: i % 2 === 0 ? '#2E6DE7' : '#7C3AED' }}>
+              style={{ width: 52, height: 52, background: i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(46, 109, 231,0.08)', color: i % 2 === 0 ? '#2E6DE7' : '#2E6DE7' }}>
               <Icon c="w-5 h-5" />
             </div>
             <p className="font-extrabold leading-none mb-1" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', color: '#0F2A4A' }}>
@@ -619,7 +619,7 @@ export default function Dashboard() {
           <section className="py-16" style={{ borderBottom: '1px solid #E2E8F7' }}>
             <div className="flex items-end justify-between mb-10">
               <div>
-                <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#7C3AED' }} className="uppercase mb-2">What's Happening</p>
+                <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#2E6DE7' }} className="uppercase mb-2">What's Happening</p>
                 <h2 className="serif font-bold" style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', color: '#0F2A4A' }}>Announcements & Events</h2>
               </div>
               <Link href="/events" className="flex items-center gap-1 text-sm font-semibold whitespace-nowrap" style={{ color: '#2E6DE7' }}>
@@ -632,7 +632,7 @@ export default function Dashboard() {
           {/* Explore PCM quick-nav */}
           <section className="py-16" style={{ borderBottom: '1px solid #E2E8F7' }}>
             <div className="mb-10">
-              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#7C3AED' }} className="uppercase mb-2">Navigate</p>
+              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#2E6DE7' }} className="uppercase mb-2">Navigate</p>
               <h2 className="serif font-bold" style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)', color: '#0F2A4A' }}>Explore PCM</h2>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
@@ -640,7 +640,7 @@ export default function Dashboard() {
                 <Link key={href} href={href} className="rounded-xl p-5 flex flex-col items-center gap-3 transition-all duration-200 hover:-translate-y-0.5"
                   style={{ background: 'white', border: '1px solid #E2E8F7' }}>
                   <div className="w-11 h-11 rounded-xl flex items-center justify-center"
-                    style={{ background: i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(124,58,237,0.08)', color: i % 2 === 0 ? '#2E6DE7' : '#7C3AED' }}>
+                    style={{ background: i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(46, 109, 231,0.08)', color: i % 2 === 0 ? '#2E6DE7' : '#2E6DE7' }}>
                     <Icon c="w-5 h-5" />
                   </div>
                   <span className="text-xs font-semibold text-center" style={{ color: '#64748B' }}>{label}</span>

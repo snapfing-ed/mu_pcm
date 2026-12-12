@@ -62,7 +62,7 @@ export default function AboutPage() {
               {/* Vision */}
               {about.vision && (
                 <section style={{ background: '#F5F7FF', borderRadius: 20, padding: 'clamp(1.5rem,4vw,3rem)', border: '1px solid #E2E8F7' }}>
-                  <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#7C3AED', marginBottom: 10 }}>OUR VISION</p>
+                  <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: '#2E6DE7', marginBottom: 10 }}>OUR VISION</p>
                   <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.4rem,2.5vw,1.9rem)', fontWeight: 700, color: '#0F2A4A', marginBottom: 16 }}>Where We Are Going</h2>
                   <p style={{ fontSize: 16, color: '#64748B', lineHeight: 1.85, maxWidth: 680 }}>{about.vision}</p>
                 </section>

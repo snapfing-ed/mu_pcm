@@ -54,11 +54,11 @@ function mapExternalHref(query) {
 // ── Category colours ───────────────────────────────────────────────────────
 const CAT_COLORS = {
   'Worship Services': { bg: 'rgba(46,109,231,0.1)',  text: '#2E6DE7' },
-  'Prayer':           { bg: 'rgba(124,58,237,0.1)',  text: '#7C3AED' },
+  'Prayer':           { bg: 'rgba(46, 109, 231,0.1)',  text: '#2E6DE7' },
   'Bible Studies':    { bg: 'rgba(15,42,74,0.08)',   text: '#0F2A4A' },
   'Community':        { bg: 'rgba(46,109,231,0.08)', text: '#2E6DE7' },
   'Community Service':{ bg: 'rgba(5,150,105,0.1)',   text: '#059669' },
-  'Retreats & Camps': { bg: 'rgba(124,58,237,0.08)', text: '#7C3AED' },
+  'Retreats & Camps': { bg: 'rgba(46, 109, 231,0.08)', text: '#2E6DE7' },
 };
 
 // ── Event Detail Modal ─────────────────────────────────────────────────────

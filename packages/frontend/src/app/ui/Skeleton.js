@@ -74,7 +74,7 @@ export function TextSkeleton({ width = '80%', height = 14 }) {
 /** Announcement card skeleton — badge + title + body + date */
 export function AnnouncementSkeleton() {
   return (
-    <div className="rounded-xl p-5" style={{ border: '1px solid #E2E8F7', background: 'white', borderTop: '3px solid #E2E8F7' }}>
+    <div className="rounded-xl p-5" style={{ border: '1px solid #E2E8F7', background: 'white' }}>
       <div className="flex items-center justify-between mb-3">
         <Skeleton width={80} height={20} rounded={9999} />
         <Skeleton width={60} height={12} rounded={4} />
