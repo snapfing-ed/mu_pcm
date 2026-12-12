@@ -118,7 +118,7 @@ export default function ProgrammingSection({ token }) {
           position: 'fixed', bottom: 24, right: 24, zIndex: 100,
           background: toast.ok ? C.navy : '#DC2626',
           color: 'white', padding: '12px 20px', borderRadius: 12,
-          fontSize: 13, fontWeight: 600, boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
+          fontSize: 13, fontWeight: 600,
           maxWidth: 360,
         }}>
           {toast.msg}
@@ -247,7 +247,7 @@ export default function ProgrammingSection({ token }) {
       {/* ── Add / Edit modal ────────────────────────────────────────────── */}
       {modal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: 'rgba(15,42,74,0.6)', backdropFilter: 'blur(4px)' }}
+          style={{ background: 'rgba(15,42,74,0.6)' }}
           onClick={e => e.target === e.currentTarget && close()}>
           <div style={{ background: 'white', borderRadius: 16, width: '100%', maxWidth: 640, maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', borderBottom: `1px solid ${C.border}`, position: 'sticky', top: 0, background: 'white' }}>

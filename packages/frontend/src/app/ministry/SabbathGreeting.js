@@ -23,12 +23,12 @@ export default function SabbathGreeting({ name = 'Friend' }) {
     if (day === 6) {
       heading    = 'Sabata Yanu Yili Bwino, ' + name + '!';
       subline    = 'Welcome home to your MU SDA PCM Companion. May this Sabbath draw you closer to Jesus.';
-      badge      = 'Happy Sabbath ✦';
+      badge      = 'Happy Sabbath';
       badgeStyle = { background: 'rgba(46,109,231,0.12)', color: '#2E6DE7', border: '1px solid rgba(46,109,231,0.25)' };
     } else if (day === 5 && hour >= 17) {
       heading    = 'Sabbath is Almost Here, ' + name + '!';
       subline    = 'Prepare your heart for rest and worship. The sun is setting on a blessed week.';
-      badge      = 'Sabbath Eve ✦';
+      badge      = 'Sabbath Eve';
       badgeStyle = { background: 'rgba(124,58,237,0.10)', color: '#7C3AED', border: '1px solid rgba(124,58,237,0.25)' };
     } else if (day === 0) {
       heading    = 'Blessed Sunday, ' + name + '!';

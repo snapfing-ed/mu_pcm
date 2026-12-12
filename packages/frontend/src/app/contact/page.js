@@ -15,7 +15,7 @@ const inputStyle = { width: '100%', padding: '11px 14px', borderRadius: 12, font
 
 function InfoCard({ icon, label, value, href }) {
   const inner = (
-    <div className="flex items-start gap-4 p-5 rounded-2xl" style={{ background: 'white', border: `1px solid ${C.border}` }}>
+    <div className="flex items-start gap-4 p-5 rounded-xl" style={{ background: 'white', border: `1px solid ${C.border}` }}>
       <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(46,109,231,0.08)', color: C.primary }}>{icon}</div>
       <div>
         <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#64748B', marginBottom: 3 }}>{label.toUpperCase()}</p>
@@ -48,7 +48,7 @@ function ContactForm({ onSubmit }) {
   };
 
   if (submitted) return (
-    <div className="rounded-2xl p-12 text-center" style={{ background: 'white', border: `1px solid ${C.border}` }}>
+    <div className="rounded-xl p-12 text-center" style={{ background: 'white', border: `1px solid ${C.border}` }}>
       <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5" style={{ background: 'rgba(46,109,231,0.1)', color: C.primary }}><CheckIcon c="w-8 h-8" /></div>
       <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, fontWeight: 700, color: C.navy, marginBottom: 10 }}>Message Sent!</h3>
       <p style={{ fontSize: 14, color: '#64748B', lineHeight: 1.7, maxWidth: 340, margin: '0 auto 28px' }}>Thanks for reaching out, <strong>{form.name}</strong>. We'll get back to you soon.</p>
@@ -57,7 +57,7 @@ function ContactForm({ onSubmit }) {
   );
 
   return (
-    <div className="rounded-2xl p-8" style={{ background: 'white', border: `1px solid ${C.border}` }}>
+    <div className="rounded-xl p-8" style={{ background: 'white', border: `1px solid ${C.border}` }}>
       <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, fontWeight: 700, color: C.navy, marginBottom: 6 }}>Send Us a Message</h2>
       <p style={{ fontSize: 14, color: '#64748B', marginBottom: 28 }}>We'd love to hear from you.</p>
       {error && (
@@ -118,7 +118,7 @@ export default function ContactPage() {
               <InfoCard icon={<PinIcon c="w-5 h-5" />} label="Address" value="PCM OFFICE, Mulungushi University Great North Road Campus , Kapiri" />
               <InfoCard icon={<MailIcon   c="w-5 h-5" />} label="Email"   value="mulungushisdapcmpublicity@gmail.com" href="mailto:mulungushisdapcmpublicity@gmail.com" />
               <InfoCard icon={<PhoneIcon  c="w-5 h-5" />} label="Phone"   value="+260 762 062 641" href="tel:+260762062641" />
-              <div className="rounded-2xl p-5" style={{ background: 'white', border: `1px solid ${C.border}` }}>
+              <div className="rounded-xl p-5" style={{ background: 'white', border: `1px solid ${C.border}` }}>
                 <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#64748B', marginBottom: 14 }}>FOLLOW US</p>
                 <div className="flex gap-3">
                   {[{ label: 'Facebook', href: 'https://facebook.com', color: '#1877F2' }, { label: 'Instagram', href: 'https://instagram.com', color: '#E4405F' }, { label: 'WhatsApp', href: 'https://wa.me/260123456789', color: '#25D366' }].map(({ label, href, color }) => (

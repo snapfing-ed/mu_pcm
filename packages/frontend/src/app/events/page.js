@@ -85,7 +85,7 @@ export default function EventsPage() {
 
               {filter(upcoming).length === 0 && filter(past).length === 0 && (
                 <div className="text-center py-20 px-5">
-                    <div className="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center"
+                    <div className="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center"
                     style={{ background: 'rgba(46,109,231,0.06)', color: '#2E6DE7' }}>
                       <CalendarIcon className="w-7 h-7" />
                     </div>

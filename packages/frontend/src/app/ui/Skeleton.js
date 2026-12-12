@@ -31,7 +31,7 @@ export default function Skeleton({ width = '100%', height = 16, rounded = 6, cla
 /** Standard content card skeleton — image area + text lines */
 export function CardSkeleton({ lines = 3 }) {
   return (
-    <div className="rounded-2xl p-5" style={{ border: '1px solid #E2E8F7', background: 'white' }}>
+    <div className="rounded-xl p-5" style={{ border: '1px solid #E2E8F7', background: 'white' }}>
       <Skeleton width="60%" height={20} rounded={8} className="mb-3" />
       {Array.from({ length: lines }).map((_, i) => (
         <Skeleton key={i} width={`${80 - i * 10}%`} height={12} rounded={4} className="mb-2" />
@@ -43,7 +43,7 @@ export function CardSkeleton({ lines = 3 }) {
 /** Hero card skeleton — tall image area + name + role */
 export function HeroCardSkeleton() {
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #E2E8F7', background: 'white' }}>
+    <div className="rounded-xl overflow-hidden" style={{ border: '1px solid #E2E8F7', background: 'white' }}>
       <Skeleton width="100%" height={240} rounded={0} />
       <div className="p-5">
         <Skeleton width="55%" height={18} rounded={6} className="mb-2" />
@@ -74,7 +74,7 @@ export function TextSkeleton({ width = '80%', height = 14 }) {
 /** Announcement card skeleton — badge + title + body + date */
 export function AnnouncementSkeleton() {
   return (
-    <div className="rounded-2xl p-5" style={{ border: '1px solid #E2E8F7', background: 'white', borderTop: '3px solid #E2E8F7' }}>
+    <div className="rounded-xl p-5" style={{ border: '1px solid #E2E8F7', background: 'white', borderTop: '3px solid #E2E8F7' }}>
       <div className="flex items-center justify-between mb-3">
         <Skeleton width={80} height={20} rounded={9999} />
         <Skeleton width={60} height={12} rounded={4} />

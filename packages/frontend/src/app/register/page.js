@@ -115,7 +115,7 @@ export default function RegisterPage() {
   if (done) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4" style={{ background: '#F5F7FF' }}>
-        <div className="text-center p-8 rounded-2xl bg-white max-w-md" style={{ boxShadow: '0 8px 30px rgba(0,0,0,0.08)' }}>
+        <div className="text-center p-8 rounded-xl bg-white max-w-md" style={{ }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>🎉</div>
           <h2 className="text-2xl font-bold mb-4" style={{ color: '#0F2A4A' }}>Welcome to MU SDA PCM!</h2>
           <p style={{ color: '#475569', lineHeight: 1.7, marginBottom: 24 }}>
@@ -145,7 +145,7 @@ export default function RegisterPage() {
 
   return (
     <main id="main-content" className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: '#F5F7FF' }}>
-      <div className="w-full max-w-4xl rounded-2xl p-8" style={{ background: 'white', boxShadow: '0 8px 30px rgba(0,0,0,0.08)' }}>
+      <div className="w-full max-w-4xl rounded-xl p-8" style={{ background: 'white' }}>
         <h2 className="text-2xl font-bold mb-2 text-center" style={{ color: '#0F2A4A' }}>Join the Community</h2>
         <p className="text-center mb-6" style={{ color: '#475569', fontSize: 13 }}>
           Create your student account to get started.

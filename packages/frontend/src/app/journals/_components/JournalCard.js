@@ -16,10 +16,8 @@ export function JournalCard({ journal }) {
   const colors = categoryColors[category] || { bg: 'rgba(46,109,231,0.08)', text: '#2E6DE7' };
 
   return (
-    <div className="rounded-2xl p-5 flex items-start gap-4 transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.05)' }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = '0 6px 20px rgba(46,109,231,0.1)'}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 4px rgba(46,109,231,0.05)'}>
+    <div className="rounded-xl p-5 flex items-start gap-4 transition-all duration-200 hover:-translate-y-0.5"
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
 
       {/* PDF icon */}
       <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"

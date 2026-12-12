@@ -35,10 +35,8 @@ function JournalCard({ journal, idx, onRead }) {
   const accent = idx % 2 === 0 ? '#2E6DE7' : '#7C3AED';
 
   return (
-    <div className="rounded-2xl p-6 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)', borderTop: `3px solid ${accent}` }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 28px rgba(46,109,231,0.12)'}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 4px rgba(46,109,231,0.06)'}>
+    <div className="rounded-xl p-6 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-0.5"
+      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: `3px solid ${accent}` }}>
 
       <div className="flex items-start justify-between gap-3">
         <span className="text-[10px] font-bold px-2.5 py-1 rounded-full"
@@ -86,10 +84,10 @@ function JournalModal({ journal, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(15,42,74,0.65)', backdropFilter: 'blur(6px)' }}
+      style={{ background: 'rgba(15,42,74,0.65)' }}
       onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl"
-        style={{ background: 'white', boxShadow: '0 24px 60px rgba(15,42,74,0.3)' }}>
+      <div className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl"
+        style={{ background: 'white' }}>
 
         <div className="px-7 pt-7 pb-5 sticky top-0 z-10" style={{ background: 'white', borderBottom: '1px solid #F1F5F9' }}>
           <div className="flex items-start justify-between gap-4">

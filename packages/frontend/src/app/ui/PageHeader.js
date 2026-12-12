@@ -14,7 +14,7 @@ export function PageHeader({ eyebrow, title, subtitle, bg }) {
       <section
         className="py-16 sm:py-20 text-center"
         style={{
-          background: bg || 'linear-gradient(135deg, #0F2A4A 0%, #1a3d68 60%, #2E6DE7 100%)',
+          background: bg || '#0F2A4A',
         }}
       >
         <div className="max-w-3xl mx-auto px-5 sm:px-8">

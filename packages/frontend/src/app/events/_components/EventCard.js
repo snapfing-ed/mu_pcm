@@ -74,7 +74,7 @@ function EventModal({ event, onClose }) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
-      style={{ background: 'rgba(15,42,74,0.65)', backdropFilter: 'blur(6px)' }}
+      style={{ background: 'rgba(15,42,74,0.65)' }}
       onClick={e => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -82,7 +82,6 @@ function EventModal({ event, onClose }) {
         style={{
           background: 'white',
           borderRadius: '20px 20px 0 0',
-          boxShadow: '0 -8px 40px rgba(15,42,74,0.25)',
         }}
       >
         {/* Flyer image – full preview, no cropping */}
@@ -95,19 +94,19 @@ function EventModal({ event, onClose }) {
               onError={e => { e.currentTarget.style.display = 'none'; }}
             />
           ) : (
-            <div style={{ height: 80, background: 'linear-gradient(135deg, #0F2A4A, #2E6DE7)' }} />
+            <div style={{ height: 80, background: '#0F2A4A' }} />
           )}
           <button
             onClick={onClose}
             className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center"
-            style={{ background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.25)', color: 'white' }}
+            style={{ background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.25)', color: 'white' }}
             aria-label="Close dialog"
           >
             <XIcon className="w-4 h-4 text-white" />
           </button>
           <span
             className="absolute bottom-3 left-4 text-[10px] font-bold px-2.5 py-1 rounded-full"
-            style={{ background: colors.bg, color: colors.text, backdropFilter: 'blur(8px)', border: `1px solid ${colors.text}30` }}
+            style={{ background: colors.bg, color: colors.text, border: `1px solid ${colors.text}30` }}
           >
             {category}
           </span>
@@ -127,7 +126,7 @@ function EventModal({ event, onClose }) {
             )}
           </div>
 
-          <div className="flex flex-col gap-2.5 rounded-2xl p-4" style={{ background: '#F5F7FF', border: '1px solid #E2E8F7' }}>
+          <div className="flex flex-col gap-2.5 rounded-xl p-4" style={{ background: '#F5F7FF', border: '1px solid #E2E8F7' }}>
             <div className="flex items-center gap-3" style={{ fontSize: 14, color: '#0F2A4A', fontWeight: 500 }}>
               <span style={{ color: '#2E6DE7' }}><CalendarIcon className="w-4 h-4" /></span>
               {formatDate(date)}
@@ -156,7 +155,7 @@ function EventModal({ event, onClose }) {
           {query && (
             <div>
               <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#64748B', marginBottom: 8 }}>LOCATION</p>
-              <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #E2E8F7', height: 200 }}>
+              <div className="rounded-xl overflow-hidden" style={{ border: '1px solid #E2E8F7', height: 200 }}>
                 <iframe
                   src={mapEmbedSrc(query)}
                   width="100%"
@@ -183,7 +182,7 @@ function EventModal({ event, onClose }) {
             {contactNumber && (
               <a
                 href={telHref(contactNumber)}
-                className="flex items-center justify-center gap-2.5 w-full py-3.5 rounded-2xl text-sm font-bold transition-all"
+                className="flex items-center justify-center gap-2.5 w-full py-3.5 rounded-xl text-sm font-bold transition-all"
                 style={{ background: '#2E6DE7', color: 'white', textDecoration: 'none' }}
                 onMouseEnter={e => e.currentTarget.style.background = '#1d5cd4'}
                 onMouseLeave={e => e.currentTarget.style.background = '#2E6DE7'}
@@ -215,21 +214,18 @@ export default function EventCard({ event }) {
   return (
     <>
       <div
-        className="rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+        className="rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
         style={{
           background: 'white',
           border:     featured ? '1.5px solid rgba(46,109,231,0.35)' : '1px solid #E2E8F7',
-          boxShadow:  featured ? '0 4px 20px rgba(46,109,231,0.12)' : '0 1px 4px rgba(46,109,231,0.06)',
         }}
-        onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 28px rgba(46,109,231,0.14)'}
-        onMouseLeave={e => e.currentTarget.style.boxShadow = featured ? '0 4px 20px rgba(46,109,231,0.12)' : '0 1px 4px rgba(46,109,231,0.06)'}
       >
         {/* Responsive 16:9 image container – cropped */}
         <div
           className="relative overflow-hidden"
           style={{
             aspectRatio: '16 / 9',
-            background: 'linear-gradient(135deg, #0F2A4A, #1a3d68)',
+            background: '#0F2A4A',
           }}
         >
           {image && (
@@ -247,7 +243,7 @@ export default function EventCard({ event }) {
             </span>
           )}
           <span className="absolute top-3 right-3 text-[10px] font-bold px-2.5 py-1 rounded-full"
-            style={{ background: colors.bg, color: colors.text, backdropFilter: 'blur(4px)' }}>
+            style={{ background: colors.bg, color: colors.text }}>
             {category}
           </span>
         </div>

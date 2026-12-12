@@ -105,10 +105,9 @@ export function AdminFeedbackProvider({ children }) {
             <div
               key={t.id}
               role="status"
-              className="pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg border bg-white text-sm transition-all"
+              className="pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border bg-white text-sm transition-all"
               style={{
                 borderColor: isErr ? '#FECACA' : isInfo ? '#BFDBFE' : '#BBF7D0',
-                boxShadow: '0 10px 25px -5px rgba(15, 42, 74, 0.15)',
               }}
             >
               <div
@@ -140,14 +139,14 @@ export function AdminFeedbackProvider({ children }) {
       {dialog && (
         <div
           className="fixed inset-0 z-[80] flex items-center justify-center p-4"
-          style={{ background: 'rgba(15, 42, 74, 0.62)', backdropFilter: 'blur(4px)' }}
+          style={{ background: 'rgba(15, 42, 74, 0.62)' }}
           onClick={() => closeDialog(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="confirm-dialog-title"
-            className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border"
+            className="bg-white rounded-xl w-full max-w-md overflow-hidden border"
             style={{ borderColor: PALETTE.border }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -187,7 +186,7 @@ export function AdminFeedbackProvider({ children }) {
                   type="button"
                   autoFocus
                   onClick={() => closeDialog(true)}
-                  className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
+                  className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white hover:opacity-95 transition-opacity"
                   style={{ background: dialog.tone === 'danger' ? '#DC2626' : PALETTE.primary }}
                 >
                   {dialog.confirmLabel}
@@ -273,7 +272,7 @@ export function SectionHeader({ title, sub, onAdd, addLabel = 'Add New', search,
           <button
             type="button"
             onClick={onAdd}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white hover:opacity-95 active:scale-[0.99] transition-all"
             style={{ background: PALETTE.primary }}
           >
             <UIIcon d={UI_PATHS.plus} size={15} className="text-white" />
@@ -291,8 +290,8 @@ export function DataTable({ cols, rows, onEdit, onDelete, extra, emptyMessage = 
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-2xl border bg-white py-14 px-6 text-center" style={{ borderColor: PALETTE.border }}>
-        <div className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center" style={{ background: PALETTE.surface, color: PALETTE.primary }}>
+      <div className="rounded-xl border bg-white py-14 px-6 text-center" style={{ borderColor: PALETTE.border }}>
+        <div className="w-12 h-12 rounded-xl mx-auto mb-3 flex items-center justify-center" style={{ background: PALETTE.surface, color: PALETTE.primary }}>
           <UIIcon d={UI_PATHS.inbox} size={22} />
         </div>
         <p className="text-sm font-semibold" style={{ color: PALETTE.navy }}>{emptyMessage}</p>
@@ -304,7 +303,7 @@ export function DataTable({ cols, rows, onEdit, onDelete, extra, emptyMessage = 
   return (
     <>
       {/* Desktop Table */}
-      <div className="hidden md:block overflow-x-auto rounded-2xl border bg-white shadow-sm" style={{ borderColor: PALETTE.border }}>
+      <div className="hidden md:block overflow-x-auto rounded-xl border bg-white" style={{ borderColor: PALETTE.border }}>
         <table className="w-full text-sm border-collapse" style={{ fontFamily: "'Noto Sans', sans-serif" }}>
           <thead>
             <tr style={{ background: '#F8FAFC', borderBottom: `1px solid ${PALETTE.border}` }}>
@@ -378,7 +377,7 @@ export function DataTable({ cols, rows, onEdit, onDelete, extra, emptyMessage = 
           const badgeCols = cols.filter((c) => isBadgeCol(c.key));
           const detailCols = cols.slice(1).filter((c) => !isBadgeCol(c.key));
           return (
-            <div key={row.id} className="rounded-2xl border bg-white p-4 shadow-sm" style={{ borderColor: PALETTE.border }}>
+            <div key={row.id} className="rounded-xl border bg-white p-4" style={{ borderColor: PALETTE.border }}>
               <div className="flex items-start justify-between gap-2 mb-2.5">
                 <div className="font-semibold text-sm leading-snug" style={{ color: PALETTE.navy }}>
                   {primaryCol ? (row[primaryCol.key] || '—') : row.id}

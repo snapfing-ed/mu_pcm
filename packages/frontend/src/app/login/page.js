@@ -81,7 +81,7 @@ export default function LoginPage() {
 
   return (
     <main id="main-content" className="min-h-screen flex items-center justify-center px-4" style={{ background: '#F5F7FF' }}>
-      <div className="w-full max-w-sm rounded-2xl p-8" style={{ background: 'white', boxShadow: '0 8px 30px rgba(0,0,0,0.08)' }}>
+      <div className="w-full max-w-sm rounded-xl p-8" style={{ background: 'white' }}>
         <h2 className="text-2xl font-bold mb-2 text-center" style={{ color: '#0F2A4A' }}>Member Login</h2>
         <p className="text-center mb-6" style={{ color: '#475569', fontSize: 13 }}>Sign in to your student account.</p>
 

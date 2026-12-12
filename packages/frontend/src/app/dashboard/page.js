@@ -86,8 +86,8 @@ function isImageUrl(url) {
 // ── Cards ──────────────────────────────────────────────────────────────────
 function VerseCard() {
   return (
-    <div className="rounded-2xl overflow-hidden flex flex-col h-full"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)', borderTop: '3px solid #2E6DE7' }}>
+    <div className="rounded-xl overflow-hidden flex flex-col h-full"
+      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: '3px solid #2E6DE7' }}>
       <div className="px-6 pt-5 pb-3 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(46,109,231,0.1)', color: '#2E6DE7' }}>
           <BookIcon c="w-4 h-4" />
@@ -97,7 +97,7 @@ function VerseCard() {
           <p style={{ fontSize: 11, color: '#64748B' }}>Today's devotion</p>
         </div>
       </div>
-      <div className="flex-1 px-6 py-4" style={{ background: 'linear-gradient(160deg, rgba(46,109,231,0.04) 0%, rgba(46,109,231,0.01) 100%)', borderTop: '1px solid #E2E8F7', borderBottom: '1px solid #E2E8F7' }}>
+      <div className="flex-1 px-6 py-4" style={{ background: '#F5F7FF', borderTop: '1px solid #E2E8F7', borderBottom: '1px solid #E2E8F7' }}>
         <VerseDisplay theme="light" />
       </div>
       <div className="px-6 py-4">
@@ -119,8 +119,8 @@ function EventCard({ nextEvent }) {
 
   if (!nextEvent) {
     return (
-      <div className="rounded-2xl overflow-hidden flex flex-col h-full"
-        style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)', borderTop: '3px solid #0F2A4A' }}>
+      <div className="rounded-xl overflow-hidden flex flex-col h-full"
+        style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: '3px solid #0F2A4A' }}>
         <div className="px-6 pt-5 pb-3 flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(15,42,74,0.08)', color: '#0F2A4A' }}>
             <CalIcon c="w-4 h-4" />
@@ -143,8 +143,8 @@ function EventCard({ nextEvent }) {
   const mediaUrl = getMediaUrl(nextEvent);
 
   return (
-    <div className="rounded-2xl overflow-hidden flex flex-col h-full"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)', borderTop: '3px solid #0F2A4A' }}>
+    <div className="rounded-xl overflow-hidden flex flex-col h-full"
+      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: '3px solid #0F2A4A' }}>
       <div className="px-6 pt-5 pb-3 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(15,42,74,0.08)', color: '#0F2A4A' }}>
           <CalIcon c="w-4 h-4" />
@@ -225,8 +225,8 @@ function EventCard({ nextEvent }) {
 
 function MembershipCard() {
   return (
-    <div className="rounded-2xl overflow-hidden flex flex-col h-full"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)', borderTop: '3px solid #7C3AED' }}>
+    <div className="rounded-xl overflow-hidden flex flex-col h-full"
+      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: '3px solid #7C3AED' }}>
       <div className="px-6 pt-5 pb-3 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(124,58,237,0.1)', color: '#7C3AED' }}>
           <CreditIcon c="w-4 h-4" />
@@ -376,7 +376,7 @@ function WhatsHappeningSection() {
   if (loading) return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {[1,2,3].map(i => (
-        <div key={i} className="rounded-2xl h-48 animate-pulse" style={{ background: '#F1F5F9' }} />
+        <div key={i} className="rounded-xl h-48 animate-pulse" style={{ background: '#F1F5F9' }} />
       ))}
     </div>
   );
@@ -393,10 +393,8 @@ function WhatsHappeningSection() {
 
         return (
           <div key={item.id || idx}
-            className="rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
-            style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)', borderTop: `3px solid ${item.accentColor}` }}
-            onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 24px rgba(46,109,231,0.12)'}
-            onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 4px rgba(46,109,231,0.06)'}>
+            className="rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+            style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: `3px solid ${item.accentColor}` }}>
 
             {showImage && (
               <img
@@ -514,7 +512,7 @@ function StatsSection() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
         {items.map(({ value, suffix, label, Icon }, i) => (
           <div key={label} className="text-center">
-            <div className="rounded-2xl flex items-center justify-center mx-auto mb-4"
+            <div className="rounded-xl flex items-center justify-center mx-auto mb-4"
               style={{ width: 52, height: 52, background: i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(124,58,237,0.08)', color: i % 2 === 0 ? '#2E6DE7' : '#7C3AED' }}>
               <Icon c="w-5 h-5" />
             </div>
@@ -598,7 +596,7 @@ export default function Dashboard() {
 
           {/* Sabbath Greeting */}
           <div className="py-10" style={{ borderBottom: '1px solid #E2E8F7' }}>
-            <div className="rounded-2xl px-6 sm:px-8 py-6" style={{ background: '#F5F7FF', border: '1px solid #E2E8F7' }}>
+            <div className="rounded-xl px-6 sm:px-8 py-6" style={{ background: '#F5F7FF', border: '1px solid #E2E8F7' }}>
               <SabbathGreeting name={userName} />
             </div>
           </div>
@@ -639,8 +637,8 @@ export default function Dashboard() {
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
               {quickLinks.map(({ href, Icon, label }, i) => (
-                <Link key={href} href={href} className="rounded-2xl p-5 flex flex-col items-center gap-3 transition-all duration-200 hover:-translate-y-0.5"
-                  style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 3px rgba(46,109,231,0.05)' }}>
+                <Link key={href} href={href} className="rounded-xl p-5 flex flex-col items-center gap-3 transition-all duration-200 hover:-translate-y-0.5"
+                  style={{ background: 'white', border: '1px solid #E2E8F7' }}>
                   <div className="w-11 h-11 rounded-xl flex items-center justify-center"
                     style={{ background: i % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(124,58,237,0.08)', color: i % 2 === 0 ? '#2E6DE7' : '#7C3AED' }}>
                     <Icon c="w-5 h-5" />
@@ -653,7 +651,7 @@ export default function Dashboard() {
 
           {/* Scripture Banner */}
           <section className="py-16">
-            <div className="relative rounded-2xl overflow-hidden" style={{ background: 'linear-gradient(135deg, #0F2A4A 0%, #1a3d68 50%, #2E6DE7 100%)' }}>
+            <div className="relative rounded-xl overflow-hidden" style={{ background: '#0F2A4A' }}>
               <div className="absolute right-8 sm:right-16 top-1/2 -translate-y-1/2 pointer-events-none" style={{ opacity: 0.05 }}>
                 <CrossIcon c="w-48 h-48 sm:w-56 sm:h-56" />
               </div>

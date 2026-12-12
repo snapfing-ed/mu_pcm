@@ -151,11 +151,11 @@ export default function ActivityLogsSection({ token }) {
       {loading ? (
         <div className="p-10 text-center text-sm" style={{ color: '#64748B' }}>Loading audit logs…</div>
       ) : filtered.length === 0 ? (
-        <div className="p-10 text-center rounded-2xl border bg-white text-sm" style={{ borderColor: '#E2E8F7', color: '#64748B' }}>
+        <div className="p-10 text-center rounded-xl border bg-white text-sm" style={{ borderColor: '#E2E8F7', color: '#64748B' }}>
           No activity logs recorded yet. Admin actions (creating/updating content, inviting users, approving students, sending replies) will appear here automatically.
         </div>
       ) : (
-        <div className="rounded-2xl border bg-white overflow-hidden" style={{ borderColor: '#E2E8F7' }}>
+        <div className="rounded-xl border bg-white overflow-hidden" style={{ borderColor: '#E2E8F7' }}>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>

@@ -6,7 +6,7 @@ import Link from 'next/link';
 //import Navbar from '@/app/ui/Navbar';
 import Footer from '@/app/ui/Footer';
 import {
-  ShieldIcon, SparklesIcon, CheckCircle2Icon, ChevronRightIcon,
+  ShieldIcon, CheckCircle2Icon, ChevronRightIcon,
   CompassIcon, FeatherIcon, UtensilsIcon, MusicIcon,
   AwardIcon, BookOpenIcon, UsersIcon, PlayIcon,
   HeartPulseIcon, ArrowRightIcon, HelpCircleIcon,
@@ -71,8 +71,7 @@ useEffect(() => {
       ) : (
         <div className="absolute inset-0 bg-[#0F2A4A]">
           <div className="absolute inset-0 opacity-20 bg-radial-[circle_at_center,rgba(46,109,231,0.3)_0%,transparent_70%]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#1e3b5c_0%,transparent_50%)]" />
-        </div>
+          </div>
       )}
 
       <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#2E6DE7]/20 rounded-full blur-[100px]" />
@@ -107,7 +106,7 @@ useEffect(() => {
             {isLoggedIn ? (
               <Link
                 href="/dashboard"
-                className="w-full sm:w-auto bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 group"
+                className="w-full sm:w-auto bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white font-bold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2 group"
               >
                 Go to Dashboard
                 <ArrowRightIcon className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -116,7 +115,7 @@ useEffect(() => {
               <>
                 <Link
                   href="/dashboard"
-                  className="w-full sm:w-auto bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 group"
+                  className="w-full sm:w-auto bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white font-bold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2 group"
                 >
                   Continue as Guest
                   <ArrowRightIcon className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -239,8 +238,7 @@ export default function LandingPage() {
       <section className="relative flex items-center justify-center overflow-hidden min-h-screen">
         <div className="absolute inset-0 bg-[#0F2A4A]">
           <div className="absolute inset-0 opacity-20 bg-radial-[circle_at_center,rgba(46,109,231,0.3)_0%,transparent_70%]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#1e3b5c_0%,transparent_50%)]" />
-        </div>
+          </div>
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#2E6DE7]/20 rounded-full blur-[100px]" />
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-[#7C3AED]/15 rounded-full blur-[120px]" />
 
@@ -263,7 +261,7 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               href="/dashboard"
-              className="w-full sm:w-auto bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 group"
+              className="w-full sm:w-auto bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white font-bold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2 group"
             >
               Continue as Guest
               <ArrowRightIcon className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -312,8 +310,7 @@ export default function LandingPage() {
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-1 bg-gradient-to-r from-[#2E6DE7] to-[#7C3AED] rounded-2xl blur-lg opacity-20" />
-            <div className="relative bg-gradient-to-br from-[#0F2A4A] to-[#1E3E6B] text-white rounded-2xl p-8 sm:p-10 shadow-xl overflow-hidden border border-white/10">
+            <div className="relative bg-[#0F2A4A] text-white rounded-xl p-8 sm:p-10 overflow-hidden border border-white/10">
               <div className="absolute top-0 right-0 transform translate-x-12 -translate-y-12 w-48 h-48 bg-[#2E6DE7]/15 rounded-full blur-2xl" />
               <span className="text-[10px] text-white/50 tracking-widest font-bold uppercase block mb-2">Our Foundation</span>
               <h3 className="font-serif text-2xl font-bold mb-4">The Constitutional Supremacy Accord</h3>
@@ -388,10 +385,10 @@ export default function LandingPage() {
                 key={idx}
                 onMouseEnter={() => setHoveredObjective(idx)}
                 onMouseLeave={() => setHoveredObjective(null)}
-                className={`p-6 rounded-2xl border transition-all duration-300 ${
+                className={`p-6 rounded-xl border transition-all duration-300 ${
                   hoveredObjective === idx
-                    ? 'bg-white border-[#2E6DE7] shadow-xl translate-y-[-4px]'
-                    : 'bg-white/80 border-[#E2E8F7] shadow-sm'
+                    ? 'bg-white border-[#2E6DE7]  translate-y-[-4px]'
+                    : 'bg-white/80 border-[#E2E8F7] '
                 }`}
               >
                 <div className="font-serif text-3xl font-extrabold text-[#2E6DE7]/30 mb-4">{obj.num}</div>
@@ -411,7 +408,7 @@ export default function LandingPage() {
 
       {/* ── Interactive Membership Category Assessment (Article 7) ───────── */}
       <section className="py-24 px-6 bg-white border-b border-gray-100">
-        <div className="max-w-4xl mx-auto bg-[#F5F7FF] rounded-3xl border border-[#E2E8F7] p-8 sm:p-12 relative overflow-hidden shadow-sm">
+        <div className="max-w-4xl mx-auto bg-[#F5F7FF] rounded-xl border border-[#E2E8F7] p-8 sm:p-12 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#2E6DE7]/5 rounded-bl-full" />
           <div className="text-center max-w-xl mx-auto mb-10">
             <span className="text-xs bg-[#2E6DE7]/10 text-[#2E6DE7] px-3 py-1 rounded-full font-bold uppercase tracking-wider">
@@ -427,7 +424,7 @@ export default function LandingPage() {
 
           {!showResult ? (
             <div className="space-y-6">
-              <div className="bg-white p-5 rounded-2xl border border-[#E2E8F7]">
+              <div className="bg-white p-5 rounded-xl border border-[#E2E8F7]">
                 <label className="block text-sm font-bold text-[#0F2A4A] mb-3">
                   1. Are you baptized and practicing member of the Seventh-day Adventist faith?
                 </label>
@@ -442,7 +439,7 @@ export default function LandingPage() {
               </div>
 
               {isAdventist === true && (
-                <div className="bg-white p-5 rounded-2xl border border-[#E2E8F7] animate-fade-in">
+                <div className="bg-white p-5 rounded-xl border border-[#E2E8F7] animate-fade-in">
                   <label className="block text-sm font-bold text-[#0F2A4A] mb-3">
                     2. Are you currently enrolled as a student or active employee at Mulungushi University?
                   </label>
@@ -461,7 +458,7 @@ export default function LandingPage() {
               )}
 
               {isAdventist === true && isEnrolled === false && isEmployee === false && (
-                <div className="bg-white p-5 rounded-2xl border border-[#E2E8F7] animate-fade-in">
+                <div className="bg-white p-5 rounded-xl border border-[#E2E8F7] animate-fade-in">
                   <label className="block text-sm font-bold text-[#0F2A4A] mb-3">
                     3. What is your age demographic?
                   </label>
@@ -476,12 +473,12 @@ export default function LandingPage() {
                 </div>
               )}
 
-              <button disabled={isAdventist === null} onClick={() => setShowResult(true)} className={`w-full py-4 rounded-xl font-bold transition-all text-sm shadow-md mt-4 cursor-pointer ${isAdventist === null ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-[#2E6DE7] text-white hover:bg-[#2E6DE7]/95'}`}>
+              <button disabled={isAdventist === null} onClick={() => setShowResult(true)} className={`w-full py-4 rounded-xl font-bold transition-all text-sm  mt-4 cursor-pointer ${isAdventist === null ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-[#2E6DE7] text-white hover:bg-[#2E6DE7]/95'}`}>
                 Determine My Category & Rights
               </button>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-blue-100 text-center animate-fade-in">
+            <div className="bg-white rounded-xl p-6 sm:p-8 border border-blue-100 text-center animate-fade-in">
               <AwardIcon className="w-12 h-12 text-[#2E6DE7] mx-auto mb-4" />
               <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">Calculated Affiliation</p>
               <h3 className="text-2xl font-extrabold text-[#0F2A4A] mt-1 mb-4">{calculatedCategory}</h3>
@@ -492,7 +489,7 @@ export default function LandingPage() {
                 <button onClick={handleResetFinder} className="flex-1 py-3 px-4 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-colors">
                   Test Another Profile
                 </button>
-                <Link href="/register" className="flex-1 py-3 px-4 rounded-xl bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center">
+                <Link href="/register" className="flex-1 py-3 px-4 rounded-xl bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white text-xs font-bold transition-all flex items-center justify-center">
                   Create Member Account
                 </Link>
               </div>
@@ -526,18 +523,18 @@ export default function LandingPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveBandTab(tab.id)}
-                className={`px-5 py-2.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${activeBandTab === tab.id ? 'bg-[#0F2A4A] text-white border-[#0F2A4A] shadow-sm' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}
+                className={`px-5 py-2.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${activeBandTab === tab.id ? 'bg-[#0F2A4A] text-white border-[#0F2A4A] ' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}
               >
                 {tab.label}
               </button>
             ))}
           </div>
 
-          <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#E2E8F7] shadow-sm min-h-[300px] flex flex-col justify-between">
+          <div className="bg-white rounded-xl p-8 sm:p-10 border border-[#E2E8F7] min-h-[300px] flex flex-col justify-between">
             {activeBandTab === 'witness' && (
               <div className="animate-fade-in">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600">
+                  <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600">
                     <CompassIcon className="w-6 h-6" />
                   </div>
                   <div>
@@ -569,7 +566,7 @@ export default function LandingPage() {
             {activeBandTab === 'prayer' && (
               <div className="animate-fade-in">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+                  <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
                     <FeatherIcon className="w-6 h-6" />
                   </div>
                   <div>
@@ -600,7 +597,7 @@ export default function LandingPage() {
             {activeBandTab === 'health' && (
               <div className="animate-fade-in">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600">
+                  <div className="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
                     <UtensilsIcon className="w-6 h-6" />
                   </div>
                   <div>
@@ -631,7 +628,7 @@ export default function LandingPage() {
             {activeBandTab === 'education' && (
               <div className="animate-fade-in">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600">
+                  <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600">
                     <BookOpenIcon className="w-6 h-6" />
                   </div>
                   <div>
@@ -714,7 +711,7 @@ export default function LandingPage() {
             ].map((ev, idx) => (
               <div
                 key={idx}
-                className="flex flex-col md:flex-row hover:bg-gray-50 border border-gray-100 p-6 rounded-2xl transition-all"
+                className="flex flex-col md:flex-row hover:bg-gray-50 border border-gray-100 p-6 rounded-xl transition-all"
               >
                 <div className="md:w-1/4 mb-2 md:mb-0">
                   <span className="text-xs bg-[#2E6DE7]/10 text-[#2E6DE7] font-semibold uppercase px-2.5 py-1 rounded">
@@ -736,8 +733,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── Call to Action ──────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-br from-[#0F2A4A] to-[#1E3E6B] py-24 px-6 text-center text-white relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_bottom_right,#2e6de7_0%,transparent_60%)] opacity-35" />
+      <section className="bg-[#0F2A4A] py-24 px-6 text-center text-white relative overflow-hidden">
         <div className="relative z-10 max-w-4xl mx-auto">
           <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight mb-6">
             Ready to Deepen Your Spiritual Leadership?
@@ -746,7 +742,7 @@ export default function LandingPage() {
             Register your student record today to access the full member dashboard, submit prayer requests, propose constitutional amendments, and join localized study cohorts.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href="/register" className="w-full sm:w-auto bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:translate-y-[-2px] transition-all cursor-pointer">
+            <Link href="/register" className="w-full sm:w-auto bg-[#2E6DE7] hover:bg-[#2E6DE7]/90 text-white font-bold px-8 py-4 rounded-xl hover:translate-y-[-2px] transition-all cursor-pointer">
               Get Started (Sign Up)
             </Link>
             <Link href="/dashboard" className="w-full sm:w-auto bg-white/10 hover:bg-white/15 text-white font-bold px-8 py-4 rounded-xl border border-white/20 transition-all cursor-pointer font-serif">

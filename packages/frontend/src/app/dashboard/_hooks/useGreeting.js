@@ -25,7 +25,7 @@ export function useGreeting(name = 'Friend') {
     return {
       heading:    `Blessed Sabbath, ${name}!`,
       subline:    'Welcome home to your MU SDA PCM Companion. May this Sabbath draw you closer to Jesus.',
-      badge:      'Happy Sabbath ✦',
+      badge:      'Happy Sabbath',
       badgeStyle: { background: 'rgba(46,109,231,0.12)', color: '#2E6DE7', border: '1px solid rgba(46,109,231,0.25)' },
     };
   }
@@ -33,7 +33,7 @@ export function useGreeting(name = 'Friend') {
     return {
       heading:    `Sabbath is Almost Here, ${name}!`,
       subline:    'Prepare your heart for rest and worship. The sun is setting on a blessed week.',
-      badge:      'Sabbath Eve ✦',
+      badge:      'Sabbath Eve',
       badgeStyle: { background: 'rgba(124,58,237,0.10)', color: '#7C3AED', border: '1px solid rgba(124,58,237,0.25)' },
     };
   }

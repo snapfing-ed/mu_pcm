@@ -16,7 +16,7 @@ export default function AboutPage() {
 
         <main id="main-content">
 {/* Hero */}
-        <div style={{ background: 'linear-gradient(135deg, #0F2A4A 0%, #2E6DE7 100%)', padding: 'clamp(4rem,10vw,7rem) 1.5rem', textAlign: 'center' }}>
+        <div style={{ background: '#0F2A4A', padding: 'clamp(4rem,10vw,7rem) 1.5rem', textAlign: 'center' }}>
           <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', color: 'rgba(255,255,255,0.55)', marginBottom: 16 }}>ABOUT US</p>
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(2rem,5vw,3.5rem)', fontWeight: 700, color: 'white', marginBottom: 20, lineHeight: 1.2 }}>
             MU SDA PCM
@@ -53,7 +53,7 @@ export default function AboutPage() {
                     </h2>
                     <p style={{ fontSize: 16, color: '#64748B', lineHeight: 1.85 }}>{about.mission}</p>
                   </div>
-                  <div className="rounded-2xl p-8 flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(46,109,231,0.06), rgba(124,58,237,0.06))', border: '1px solid #E2E8F7', minHeight: 180 }}>
+                  <div className="rounded-xl p-8 flex items-center justify-center" style={{ background: '#F5F7FF', border: '1px solid #E2E8F7', minHeight: 180 }}>
                     <span style={{ fontSize: 64 }}>✝️</span>
                   </div>
                 </section>
@@ -84,19 +84,19 @@ export default function AboutPage() {
                   <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.4rem,2.5vw,1.9rem)', fontWeight: 700, color: '#0F2A4A', marginBottom: 20 }}>Contact Information</h2>
                   <div className="grid sm:grid-cols-3 gap-4">
                     {about.address && (
-                      <div className="rounded-2xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
+                      <div className="rounded-xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
                         <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#64748B', marginBottom: 8 }}>ADDRESS</p>
                         <p style={{ fontSize: 14, color: '#0F2A4A', lineHeight: 1.6 }}>{about.address}</p>
                       </div>
                     )}
                     {about.email && (
-                      <div className="rounded-2xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
+                      <div className="rounded-xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
                         <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#64748B', marginBottom: 8 }}>EMAIL</p>
                         <a href={`mailto:${about.email}`} style={{ fontSize: 14, color: '#2E6DE7', textDecoration: 'none' }}>{about.email}</a>
                       </div>
                     )}
                     {about.phone && (
-                      <div className="rounded-2xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
+                      <div className="rounded-xl p-5" style={{ background: 'white', border: '1px solid #E2E8F7' }}>
                         <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#64748B', marginBottom: 8 }}>PHONE</p>
                         <a href={`tel:${about.phone}`} style={{ fontSize: 14, color: '#2E6DE7', textDecoration: 'none' }}>{about.phone}</a>
                       </div>
@@ -107,7 +107,7 @@ export default function AboutPage() {
 
               {/* Social */}
               {(about.facebook || about.instagram) && (
-                <section className="rounded-2xl p-8 text-center" style={{ background: 'linear-gradient(135deg, #0F2A4A, #2E6DE7)', color: 'white' }}>
+                <section className="rounded-xl p-8 text-center" style={{ background: '#0F2A4A', color: 'white' }}>
                   <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: 'rgba(255,255,255,0.55)', marginBottom: 12 }}>FOLLOW US</p>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.2rem,2vw,1.6rem)', fontWeight: 700, marginBottom: 20 }}>Stay Connected</h3>
                   <div className="flex gap-4 justify-center flex-wrap">

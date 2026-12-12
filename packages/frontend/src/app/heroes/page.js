@@ -18,10 +18,8 @@ function HeroCard({ hero, idx }) {
   const accentBg = idx % 2 === 0 ? 'rgba(46,109,231,0.08)' : 'rgba(124,58,237,0.08)';
 
   return (
-    <div className="rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)' }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 28px rgba(46,109,231,0.12)'}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 4px rgba(46,109,231,0.06)'}>
+    <div className="rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
 
       {/* Photo */}
       <div className="relative overflow-hidden" style={{ height: 200, background: accentBg }}>

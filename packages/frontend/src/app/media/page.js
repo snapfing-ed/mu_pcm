@@ -112,10 +112,8 @@ function MediaCard({ item, idx, onPlay }) {
   const thumbFailed = info.kind === 'youtube' && thumbIdx >= candidates.length;
 
   return (
-    <div className="rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)' }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 28px rgba(46,109,231,0.12)'}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 4px rgba(46,109,231,0.06)'}>
+    <div className="rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
 
       <div className="relative overflow-hidden flex items-center justify-center cursor-pointer"
         style={{ height: 180, background: accentBg }}
@@ -345,9 +343,9 @@ function MediaModal({ items, index, onClose, onNavigate }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(15,42,74,0.85)', backdropFilter: 'blur(6px)' }}
+      style={{ background: 'rgba(15,42,74,0.85)' }}
       onClick={onClose}>
-      <div className="w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl relative"
+      <div className="w-full max-w-3xl rounded-xl overflow-hidden relative"
         onClick={e => e.stopPropagation()}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}>

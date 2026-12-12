@@ -195,7 +195,7 @@ export default function StudentRegistrationsSection({ token }) {
           position: 'fixed', bottom: 24, right: 24, zIndex: 100,
           background: toast.ok ? '#0F2A4A' : '#DC2626',
           color: 'white', padding: '12px 20px', borderRadius: 12,
-          fontSize: 13, fontWeight: 600, boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
+          fontSize: 13, fontWeight: 600,
           maxWidth: 360,
         }}>
           {toast.msg}
@@ -416,13 +416,12 @@ export default function StudentRegistrationsSection({ token }) {
           onClick={e => e.target === e.currentTarget && setSelected(null)}
           style={{
             position: 'fixed', inset: 0, zIndex: 50,
-            background: 'rgba(15,42,74,0.55)', backdropFilter: 'blur(4px)',
+            background: 'rgba(15,42,74,0.55)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
           }}>
           <div style={{
             background: 'white', borderRadius: 20, width: '100%', maxWidth: 540,
             maxHeight: '90vh', overflowY: 'auto',
-            boxShadow: '0 24px 60px rgba(0,0,0,0.22)',
           }}>
 
             {/* Modal header */}
@@ -450,7 +449,7 @@ export default function StudentRegistrationsSection({ token }) {
             {/* Applicant hero row */}
             <div style={{
               padding: '20px 24px',
-              background: `linear-gradient(135deg, ${C.navy} 0%, #1a3a5c 100%)`,
+              background: `${C.navy}`,
               display: 'flex', alignItems: 'center', gap: 16,
             }}>
               <div style={{

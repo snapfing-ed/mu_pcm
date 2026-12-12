@@ -260,7 +260,7 @@ function ResetPasswordHandler() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: C.navy }}>
-      <div className="w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden" style={{ background: "white" }}>
+      <div className="w-full max-w-sm rounded-xl overflow-hidden" style={{ background: "white" }}>
         <div className="px-8 py-8 text-center" style={{ background: C.navy }}>
           <div className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ background: C.primary }}>
             <Icon d={Icons.lock} size={22} className="text-white" />
@@ -319,7 +319,7 @@ function LoginGate({ onLogin }) {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: C.navy }}>
-      <div className="w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden" style={{ background: "white" }}>
+      <div className="w-full max-w-sm rounded-xl overflow-hidden" style={{ background: "white" }}>
         <div className="px-8 py-8 text-center" style={{ background: C.navy }}>
           <div className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ background: C.primary }}>
             <Icon d={Icons.lock} size={22} className="text-white" />
@@ -359,8 +359,8 @@ const Badge = ({ text }) => <StatusBadge text={text} />;
 
 // ── Modal ──────────────────────────────────────────────────────────────────
 const Modal = ({ title, children, onClose, wide = false }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(15,42,74,0.6)", backdropFilter: "blur(4px)" }}>
-    <div className={`bg-white rounded-2xl shadow-2xl w-full ${wide ? "max-w-2xl" : "max-w-lg"} max-h-[90vh] overflow-y-auto`}>
+  <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(15,42,74,0.6)" }}>
+    <div className={`bg-white rounded-xl  w-full ${wide ? "max-w-2xl" : "max-w-lg"} max-h-[90vh] overflow-y-auto`}>
       <div className="flex items-center justify-between px-6 py-4 border-b sticky top-0 bg-white z-10" style={{ borderColor: C.border }}>
         <h3 style={{ fontFamily: "'Playfair Display',serif", color: C.navy, fontSize: 17, fontWeight: 700 }}>{title}</h3>
         <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100">
@@ -1197,20 +1197,20 @@ function AboutEditor({ about, setAbout }) {
     <div>
       <SHead title="About Page Editor" sub="Mission, vision, contact info & social links" />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="rounded-2xl border p-5 bg-white" style={{ borderColor: C.border }}>
+        <div className="rounded-xl border p-5 bg-white" style={{ borderColor: C.border }}>
           <p className="text-xs font-semibold mb-4 tracking-widest" style={{ color: C.navy }}>CONTENT</p>
           <Field label="Mission Statement"><Textarea value={form.mission} onChange={f("mission")} rows={3} /></Field>
           <Field label="Vision"><Textarea value={form.vision} onChange={f("vision")} rows={3} /></Field>
           <Field label="History / Background"><Textarea value={form.history} onChange={f("history")} rows={4} /></Field>
         </div>
         <div className="space-y-5">
-          <div className="rounded-2xl border p-5 bg-white" style={{ borderColor: C.border }}>
+          <div className="rounded-xl border p-5 bg-white" style={{ borderColor: C.border }}>
             <p className="text-xs font-semibold mb-4 tracking-widest" style={{ color: C.navy }}>CONTACT INFO</p>
             <Field label="Address"><Input value={form.address} onChange={f("address")} /></Field>
             <Field label="Email"><Input type="email" value={form.email} onChange={f("email")} /></Field>
             <Field label="Phone"><Input value={form.phone} onChange={f("phone")} /></Field>
           </div>
-          <div className="rounded-2xl border p-5 bg-white" style={{ borderColor: C.border }}>
+          <div className="rounded-xl border p-5 bg-white" style={{ borderColor: C.border }}>
             <p className="text-xs font-semibold mb-4 tracking-widest" style={{ color: C.navy }}>SOCIAL LINKS</p>
             <Field label="Facebook"><Input value={form.facebook} onChange={f("facebook")} placeholder="https://facebook.com/…" /></Field>
             <Field label="Instagram"><Input value={form.instagram} onChange={f("instagram")} placeholder="https://instagram.com/…" /></Field>
@@ -1359,7 +1359,7 @@ function OverviewSection({ setSection, role }) {
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {stats.map((s) => (
-          <div key={s.key} onClick={() => setSection(s.key)} className="rounded-2xl p-4 cursor-pointer hover:shadow-md transition-all group bg-white" style={{ border: `1px solid ${C.border}` }}>
+          <div key={s.key} onClick={() => setSection(s.key)} className="rounded-xl p-4 cursor-pointer transition-all group bg-white" style={{ border: `1px solid ${C.border}` }}>
             <div className="flex items-center justify-between mb-3">
               <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: s.color + "18" }}>
                 <Icon d={s.icon} size={18} style={{ color: s.color }} />
@@ -1371,7 +1371,7 @@ function OverviewSection({ setSection, role }) {
           </div>
         ))}
       </div>
-      <div className="rounded-2xl border p-4 bg-blue-50" style={{ borderColor: "#BFDBFE" }}>
+      <div className="rounded-xl border p-4 bg-blue-50" style={{ borderColor: "#BFDBFE" }}>
         <p className="text-sm font-semibold mb-1" style={{ color: C.primary }}>💡 Live backend sync</p>
         <p className="text-xs leading-relaxed" style={{ color: "#1E40AF" }}>All data is read from and written to your Express + Firestore backend in real time.</p>
       </div>

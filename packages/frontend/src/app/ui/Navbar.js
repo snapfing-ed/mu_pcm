@@ -131,7 +131,6 @@ export default function Navbar({ activePath = '' }) {
               style={{
                 background:     open ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.08)',
                 border:         '1px solid rgba(255,255,255,0.14)',
-                backdropFilter: 'blur(8px)',
               }}
               aria-label="Toggle navigation"
               aria-expanded={open}
@@ -151,7 +150,6 @@ export default function Navbar({ activePath = '' }) {
         className="fixed inset-0 z-40 lg:hidden"
         style={{
           background:  'rgba(5,15,30,0.55)',
-          backdropFilter: 'blur(3px)',
           opacity:     open ? 1 : 0,
           pointerEvents: open ? 'auto' : 'none',
           transition:  'opacity 0.3s ease',
@@ -164,9 +162,7 @@ export default function Navbar({ activePath = '' }) {
         style={{
           width:      'min(52vw, 320px)',
           background: 'rgba(10,26,46,0.97)',
-          backdropFilter: 'blur(20px)',
           borderLeft: '1px solid rgba(255,255,255,0.08)',
-          boxShadow:  '-8px 0 40px rgba(0,0,0,0.4)',
           transform:  open ? 'translateX(0)' : 'translateX(105%)',
           transition: 'transform 0.35s cubic-bezier(0.4,0,0.2,1)',
         }}>

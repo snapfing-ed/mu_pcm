@@ -394,7 +394,7 @@ export default function FileUpload({
             }}>
               <div style={{
                 height: '100%', width: `${progress}%`,
-                background: 'linear-gradient(90deg,#2E6DE7,#7C3AED)',
+                background: '#2E6DE7',
                 borderRadius: 3, transition: 'width 0.15s ease',
               }} />
             </div>

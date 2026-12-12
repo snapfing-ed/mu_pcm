@@ -26,15 +26,12 @@ export default function ResourceCard({ resource, idx = 0 }) {
 
   return (
     <div
-      className="rounded-2xl p-6 flex gap-4 transition-all duration-200 hover:-translate-y-0.5"
+      className="rounded-xl p-6 flex gap-4 transition-all duration-200 hover:-translate-y-0.5"
       style={{
         background:  'white',
         border:      '1px solid #E2E8F7',
-        boxShadow:   '0 1px 4px rgba(46,109,231,0.06)',
         borderLeft:  `3px solid ${accent}`,
       }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 28px rgba(46,109,231,0.12)'}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 4px rgba(46,109,231,0.06)'}
     >
       <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
         style={{ background: `${fileColor}18`, color: fileColor }}>

@@ -42,7 +42,7 @@ export default function PrayerForm() {
   };
 
   if (submitted) return (
-    <div className="rounded-2xl p-8 text-center flex flex-col items-center gap-4"
+    <div className="rounded-xl p-8 text-center flex flex-col items-center gap-4"
       style={{ background: '#F5F7FF', border: '1px solid #E2E8F7' }}>
         <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: 'rgba(46,109,231,0.12)' }}>
           <CheckIcon className="w-7 h-7 text-[#2E6DE7]" />
@@ -58,8 +58,8 @@ export default function PrayerForm() {
   );
 
   return (
-    <div className="rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 6px rgba(46,109,231,0.07)' }}>
+    <div className="rounded-xl p-6 sm:p-8 flex flex-col gap-5"
+      style={{ background: 'white', border: '1px solid #E2E8F7' }}>
       {error && (
         <div className="rounded-xl px-4 py-3 text-sm"
           style={{ background: 'rgba(239,68,68,0.08)', color: '#dc2626', border: '1px solid rgba(239,68,68,0.2)' }}>

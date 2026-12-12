@@ -20,7 +20,7 @@ export default class ErrorBoundary extends Component {
     if (this.state.hasError) {
       return this.props.fallback || (
         <div className="text-center py-16 px-5">
-          <div className="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center"
+          <div className="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center"
             style={{ background: 'rgba(239,68,68,0.08)', color: '#EF4444' }}>
             <AlertIcon className="w-6 h-6" />
           </div>

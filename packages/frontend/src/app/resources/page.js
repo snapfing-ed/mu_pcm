@@ -24,10 +24,8 @@ function ResourceCard({ resource, idx }) {
   const catColors = CAT_COLORS[category] || CAT_COLORS.General;
   const fileColor = { PDF: '#EF4444', DOCX: '#2E6DE7', XLSX: '#059669', Link: '#7C3AED' }[fileType] || '#64748B';
   return (
-    <div className="rounded-2xl p-6 flex gap-4 transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)', borderLeft: `3px solid ${accent}` }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 28px rgba(46,109,231,0.12)'}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 4px rgba(46,109,231,0.06)'}>
+    <div className="rounded-xl p-6 flex gap-4 transition-all duration-200 hover:-translate-y-0.5"
+      style={{ background: 'white', border: '1px solid #E2E8F7', borderLeft: `3px solid ${accent}` }}>
       <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={{ background: `${fileColor}18`, color: fileColor }}>
         <DocumentIcon className="w-5 h-5" />
       </div>
@@ -96,7 +94,7 @@ export default function ResourcesPage() {
             <ErrorBoundary>
               {filtered.length === 0 ? (
                 <div className="text-center py-20 px-5">
-                  <div className="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center"
+                  <div className="w-16 h-16 rounded-xl mx-auto mb-5 flex items-center justify-center"
                     style={{ background: 'rgba(46,109,231,0.06)', color: '#2E6DE7' }}>
                     <DocumentIcon className="w-7 h-7" />
                   </div>

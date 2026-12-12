@@ -17,11 +17,9 @@ export default function HeroCard({ hero }) {
   const optimizedImage = optimizeCloudinaryUrl(image);
 
   return (
-    <div className="rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: "white", border: "1px solid #E2E8F7", boxShadow: "0 1px 4px rgba(46,109,231,0.06)" }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = "0 8px 28px rgba(46,109,231,0.12)"}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = "0 1px 4px rgba(46,109,231,0.06)"}>
-      <div className="relative" style={{ height: 200, background: "linear-gradient(135deg, #0F2A4A, #2E6DE7)" }}>
+    <div className="rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+      style={{ background: "white", border: "1px solid #E2E8F7" }}>
+      <div className="relative" style={{ height: 200, background: "#0F2A4A" }}>
         {optimizedImage
           ? <img src={optimizedImage} alt={name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
           : (
@@ -34,7 +32,7 @@ export default function HeroCard({ hero }) {
           )
         }
         <span className="absolute bottom-3 left-4 text-[10px] font-bold px-2.5 py-1 rounded-full"
-          style={{ background: "rgba(255,255,255,0.15)", color: "white", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.2)" }}>
+          style={{ background: "rgba(255,255,255,0.15)", color: "white", border: "1px solid rgba(255,255,255,0.2)" }}>
           {role}
         </span>
       </div>

@@ -44,10 +44,8 @@ function GroupCard({ group, idx, onJoin }) {
   const isOpen = isGroupOpen(acceptingJoins);
 
   return (
-    <div className="rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
-      style={{ background: 'white', border: '1px solid #E2E8F7', boxShadow: '0 1px 4px rgba(46,109,231,0.06)', borderTop: `3px solid ${accent}` }}
-      onMouseEnter={e => e.currentTarget.style.boxShadow = '0 8px 28px rgba(46,109,231,0.12)'}
-      onMouseLeave={e => e.currentTarget.style.boxShadow = '0 1px 4px rgba(46,109,231,0.06)'}>
+    <div className="rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+      style={{ background: 'white', border: '1px solid #E2E8F7', borderTop: `3px solid ${accent}` }}>
 
       <div className="p-6 flex flex-col gap-4 flex-1">
         {/* Header */}
@@ -159,8 +157,8 @@ function JoinModal({ group, onClose }) {
 
   if (submitted) return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(15,42,74,0.6)', backdropFilter: 'blur(4px)' }}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 text-center">
+      style={{ background: 'rgba(15,42,74,0.6)' }}>
+      <div className="bg-white rounded-xl w-full max-w-md p-8 text-center">
         <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
           style={{ background: 'rgba(46,109,231,0.1)', color: '#2E6DE7' }}>
           <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -179,8 +177,8 @@ function JoinModal({ group, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(15,42,74,0.6)', backdropFilter: 'blur(4px)' }}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      style={{ background: 'rgba(15,42,74,0.6)' }}>
+      <div className="bg-white rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between px-6 py-4 sticky top-0 bg-white"
           style={{ borderBottom: '1px solid #E2E8F7' }}>
           <div>
@@ -281,7 +279,7 @@ export default function GroupsPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
 
           {/* Stats strip */}
-          <div className="rounded-2xl p-6 mb-12 grid grid-cols-3 gap-6 text-center"
+          <div className="rounded-xl p-6 mb-12 grid grid-cols-3 gap-6 text-center"
             style={{ background: '#F5F7FF', border: '1px solid #E2E8F7' }}>
             {[
               { value: active.length,   label: 'Active Groups'  },
@@ -343,8 +341,8 @@ export default function GroupsPage() {
           )}
 
           {/* Propose CTA */}
-          <div className="rounded-2xl p-8 text-center"
-            style={{ background: 'linear-gradient(135deg, #0F2A4A, #2E6DE7)', color: 'white' }}>
+          <div className="rounded-xl p-8 text-center"
+            style={{ background: '#0F2A4A', color: 'white' }}>
             <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', color: 'rgba(255,255,255,0.6)' }} className="uppercase mb-3">Don't See Your Niche?</p>
             <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.3rem,2.5vw,1.8rem)', fontWeight: 700, marginBottom: 12 }}>
               Propose a New Group

@@ -144,8 +144,8 @@ export default function MinutesSection({ token }) {
 
       {/* Modal */}
       {modal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(15,42,74,0.6)', backdropFilter: 'blur(4px)' }} onClick={e => e.target === e.currentTarget && setModal(null)}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(15,42,74,0.6)' }} onClick={e => e.target === e.currentTarget && setModal(null)}>
+          <div className="bg-white rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between px-6 py-4 border-b sticky top-0 bg-white z-10" style={{ borderColor: '#E2E8F7' }}>
               <h3 style={{ fontFamily: "'Playfair Display',serif", color: '#0F2A4A', fontSize: 17, fontWeight: 700 }}>
                 {modal === 'add' ? 'Add Minutes' : 'Edit Minutes'}

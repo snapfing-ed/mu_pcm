@@ -63,7 +63,7 @@ export default function ResetPasswordPage() {
 
   return (
     <main id="main-content" className="min-h-screen flex items-center justify-center px-4" style={{ background: '#F5F7FF' }}>
-      <div className="w-full max-w-sm rounded-2xl p-8" style={{ background: 'white', boxShadow: '0 8px 30px rgba(0,0,0,0.08)' }}>
+      <div className="w-full max-w-sm rounded-xl p-8" style={{ background: 'white' }}>
         <h2 className="text-2xl font-bold mb-4 text-center" style={{ color: '#0F2A4A' }}>Reset Password</h2>
         {error && (
           <div className="rounded-lg p-3 mb-4 text-sm" style={{ background: '#FEF2F2', color: '#DC2626', border: '1px solid #FEE2E2' }}>
